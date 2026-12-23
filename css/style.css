@@ -14,7 +14,7 @@
   --bg-nav: rgba(10, 10, 10, 0.92);
   --text-primary: #f0f0f0;
   --text-secondary: #9a9a9a;
-  --text-muted: #5a5a5a;
+  --text-muted: #858585;
   --border: #222222;
   --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
 }
@@ -2009,43 +2009,6 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   z-index: 1;
 }
 
-/* ===== TERMINAL (404 page) ===== */
-
-.terminal {
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto 2rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: left;
-}
-
-.terminal-bar {
-  display: flex;
-  gap: 6px;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.terminal-bar span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--text-muted);
-}
-
-.terminal-body {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.9;
-  color: var(--text-secondary);
-  padding: 1.1rem 1.25rem;
-}
-
-.terminal-body .prompt { color: var(--accent); }
-
 /* ===== REDUCED MOTION ===== */
 
 /* ===== CARD CONSISTENCY =====
@@ -2543,3 +2506,251 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .pub-card .pub-summary { color: var(--text-secondary); line-height: 1.65; margin: 0.5rem 0 0; max-width: 80ch; }
 .hero-actions { flex-wrap: wrap; }
 .hero-actions .btn { padding-left: 1.4rem; padding-right: 1.4rem; }
+
+/* ===== SCROLL 3D SCENES =====
+   js/scroll3d.js sets --p (0 to 1) on each [data-scroll3d]. Default is 1, the finished
+   state, which is also what no-JS and reduced-motion visitors see. Transform and opacity only. */
+[data-scroll3d] { --p: 1; }
+:root { --paper: #f3ead6; --paper-ink: #1d1b16; --paper-line: #cbbb98; --rust: #a8432a; }
+
+/* --- 1. Hero: exploded portrait --- */
+.strata { --size: 280px; width: var(--size); margin: 1rem auto 0; padding-top: 130px; perspective: 1300px; }
+.strata-stack {
+  position: relative;
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform:
+    translate3d(-18px, calc(26px * var(--p)), 0)
+    rotateX(calc(-4deg - 6deg * var(--p)))
+    rotateY(calc(-10deg - 20deg * var(--p)));
+}
+.strata-layer, .strata-photo { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 18px; }
+.strata-photo { box-shadow: none; border: 2px solid rgba(var(--accent-rgb), 0.55); }
+.strata-layer {
+  background: #121212;
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  transform: translate3d(
+    calc(var(--i) * 5px),
+    calc(var(--i) * (-31px - 9px * var(--p))),
+    calc(var(--i) * (-14px - 34px * var(--p))));
+}
+.strata-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 34px;
+  padding: 0 0.9rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.strata-band b { font-weight: 400; color: var(--text-secondary); margin-left: 0.25rem; }
+.strata-band em { font-style: normal; font-size: 0.66rem; }
+.strata-band svg { width: 120px; height: 24px; flex-shrink: 0; }
+.strata-band path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.strata-ticket { background: var(--paper); border-color: var(--paper); }
+.strata-ticket .strata-band { color: var(--paper-ink); }
+.strata figcaption, .comic figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.strata figcaption { margin-top: 3.6rem; }
+
+/* --- 2. Home, Research: the two-column page --- */
+.feature3d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.feature3d h3 { font-size: 1.7rem; line-height: 1.25; margin-bottom: 1rem; }
+.feature3d-text p { font-size: 1rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 0.9rem; }
+.feature3d-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
+.feature3d-links .btn { padding: 0.6rem 1.3rem; }
+.ard { display: flex; gap: 2.5rem; margin: 1.3rem 0 0.5rem; }
+.ard dt { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; color: var(--text-secondary); }
+.ard dd { margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 2.1rem; line-height: 1.2; color: var(--text-secondary); }
+.ard-good dd { color: var(--accent); }
+.feature3d-text .ard-note { font-size: 0.82rem; }
+
+.folio { perspective: 1200px; }
+.folio-page {
+  position: relative;
+  width: 300px;
+  height: 360px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 4px;
+  transform-style: preserve-3d;
+  transform:
+    scale(var(--s, 1))
+    rotateX(calc(50deg - 44deg * var(--p)))
+    rotateY(calc(-10deg * var(--p)))
+    rotateZ(calc(-30deg + 31deg * var(--p)));
+}
+.folio-page::before { /* the sheet's shadow, sliding away as it stands up */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  border-radius: 4px;
+  opacity: 0.55;
+  transform: translate3d(-22px, 26px, -46px);
+}
+.folio-page::after { content: ""; position: absolute; inset: 0; background: var(--paper); border-radius: 4px; }
+.folio-head { position: absolute; z-index: 1; top: 20px; left: 90px; right: 90px; height: 7px; border-radius: 4px; background: var(--paper-ink); opacity: 0.75; transform: translateZ(1px); }
+.folio-path { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; transform: translateZ(1px); }
+.folio-path polyline { fill: none; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.path-wrong { stroke: var(--rust); opacity: calc(1 - 3 * var(--p)); }
+.path-right { stroke: var(--paper-ink); stroke-dasharray: 3 4; opacity: calc(4 * var(--p) - 3); }
+.folio-lines { position: absolute; z-index: 2; inset: 0; transform-style: preserve-3d; }
+.fl {
+  /* --q: this line's own progress, staggered in reading order */
+  --q: clamp(0, (var(--p) - 0.12 - var(--n) * 0.042) * 5, 1);
+  position: absolute;
+  left: calc(12px + var(--c) * 134px);
+  top: calc(49px + var(--r) * 42px);
+  width: 142px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(2px + 240px * var(--q) * (1 - var(--q))));
+}
+.fl s {
+  flex: 1;
+  height: 8px;
+  margin-right: 14px;
+  background: repeating-linear-gradient(90deg, var(--paper-ink) 0 19px, transparent 19px 23px, var(--paper-ink) 23px 34px, transparent 34px 38px, var(--paper-ink) 38px 64px, transparent 64px 68px) calc(var(--o) * -1) 0;
+  border-radius: 3px;
+  max-width: calc(var(--w) - 36px);
+  opacity: 0.72;
+}
+.flip { position: relative; width: 22px; height: 22px; flex-shrink: 0; transform-style: preserve-3d; transform: rotateX(calc(180deg * var(--q))); }
+.flip b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: var(--rust);
+  color: #fff;
+}
+.flip b + b { background: var(--accent); color: #0a0a0a; transform: rotateX(180deg); }
+.folio-cap { position: relative; height: 1.4em; margin: 1.6rem 0 0; text-align: center; font-family: var(--font-mono); font-size: 0.75rem; }
+.folio-cap span { position: absolute; left: 0; right: 0; color: var(--text-secondary); opacity: calc(1 - 3 * var(--p)); }
+.folio-cap span + span { color: var(--accent); opacity: calc(4 * var(--p) - 3); }
+
+/* --- 3. Chika page: a comic that reads itself --- */
+.comic { margin: 0; perspective: 1100px; }
+.comic-page {
+  display: grid;
+  grid-template: 1fr 1fr 1fr / repeat(12, 1fr);
+  gap: 9px;
+  width: 330px;
+  max-width: 86%;
+  aspect-ratio: 33 / 40;
+  margin: 1rem auto 1.6rem;
+  padding: 12px;
+  background: var(--paper);
+  border-radius: 4px;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(24deg - 18deg * var(--p))) rotateY(calc(26deg - 18deg * var(--p))) rotateZ(calc(-5deg + 4deg * var(--p)));
+}
+.panel {
+  /* --q runs 0 to 1 while this panel is being read */
+  --q: clamp(0, var(--p) * 5.2 - var(--n), 1);
+  position: relative;
+  border: 2.5px solid var(--paper-ink);
+  background: var(--paper);
+  opacity: calc(0.35 + 2.6 * var(--q));
+  transform: translateZ(calc(1px + 380px * var(--q) * (1 - var(--q)) + 14px * var(--q)));
+}
+.panel svg { display: block; width: 100%; height: 100%; }
+.panel text { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 19px; fill: #1d1b16; }
+.panel text.n { font-family: var(--font-mono); font-size: 11px; fill: var(--rust); }
+.panel text.s { font-size: 11px; }
+.panel b {
+  position: absolute;
+  top: -2.5px;
+  left: -2.5px;
+  min-width: 22px;
+  padding: 1px 6px;
+  background: var(--accent);
+  color: #0a0a0a;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+}
+.panel-1 { grid-column: 1 / 8; } .panel-2 { grid-column: 8 / 13; }
+.panel-3 { grid-column: 1 / 13; }
+.panel-4 { grid-column: 1 / 6; } .panel-5 { grid-column: 6 / 13; }
+.panel svg { position: absolute; inset: 0; }
+.comic figcaption { max-width: 340px; margin: 0 auto; text-align: center; }
+
+@media (max-width: 991px) {
+  .strata { --size: 230px; margin-top: 2rem; }
+  .strata-band svg { width: 84px; }
+  .strata-band { font-size: 0.66rem; padding: 0 0.7rem; }
+  .feature3d { grid-template-columns: 1fr; padding: 1.5rem; }
+}
+@media (max-width: 575px) {
+  .folio-page { --s: 0.8; margin: -28px 50%; left: -150px; }
+  .strata { --size: 215px; }
+  .strata-stack { left: -10px; }
+}
+
+/* ===== SMALL TOUCHES ===== */
+.noscript-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; justify-content: center; padding: 1.2rem 1rem; border-bottom: 1px solid var(--border); }
+
+.footer-theme { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+.theme-now { color: var(--accent); }
+.theme-next { padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.theme-next:hover { color: var(--accent); }
+
+:where(a, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* The arrow in "Open Drive" was picking up the big folder-icon size */
+.video-browse-inner .card-cta i { font-size: 0.7rem; margin: 0 0 0 0.3rem; opacity: 1; }
+
+/* ===== 404: a kitchen docket ===== */
+.lost { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem 1.25rem; }
+.lost h1 { margin: 0 0 1.8rem; font-size: clamp(4.5rem, 16vw, 7rem); font-weight: 800; line-height: 1; }
+.docket {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 1.6rem 1.5rem 2rem;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  transform: rotate(-1.6deg);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+.docket p { margin-top: 0; margin-bottom: 0; }
+.docket .docket-head { display: flex; justify-content: space-between; padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 1px dashed var(--paper-ink); }
+.docket-item { overflow-wrap: anywhere; font-weight: 500; text-decoration: line-through; text-decoration-color: var(--rust); text-decoration-thickness: 2px; }
+.docket .docket-86 { margin: 0.2rem 0 0.9rem; color: var(--rust); }
+.docket ul { list-style: none; margin: 0.3rem 0 0; padding: 0.7rem 0 0; border-top: 1px dashed var(--paper-ink); }
+.docket a { display: flex; justify-content: space-between; padding: 0.2rem 0; color: var(--paper-ink); font-weight: 500; }
+.docket a:hover, .docket a:focus-visible { background: var(--paper-ink); color: var(--paper); box-shadow: 0 0 0 5px var(--paper-ink); outline: none; }

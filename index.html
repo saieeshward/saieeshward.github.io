@@ -17,12 +17,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="css/style.css?v=20261123o" rel="stylesheet" />
-  <script src="js/components.js?v=20261123o"></script>
+  <link href="css/style.css?v=20261223a" rel="stylesheet" />
+  <script src="js/components.js?v=20261223a"></script>
 </head>
 <body>
 
   <script>document.write(getNavbar('home'));</script>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Main">
+      <a href="index.html">Home</a> <a href="projects.html">Projects</a> <a href="experience.html">Experience</a> <a href="research.html">Research</a> <a href="contact.html">Contact</a> <a href="assets/reports/Resume_Sai_Eeshwar_D.pdf">Resume</a>
+    </nav>
+  </noscript>
   <main id="main">
 
   <!-- ========== HERO ========== -->
@@ -32,7 +37,7 @@
         <div class="col-lg-7">
           <p class="hero-greeting">Hello, I'm</p>
           <h1 class="hero-name">Sai Eeshwar <span class="text-accent">D</span></h1>
-          <p class="hero-typed">I'm <span id="typed"></span></p>
+          <p class="hero-typed">I'm <span id="typed">an AI Engineer</span></p>
           <p class="status-line" aria-label="Current status">
             <span class="status-prompt">&gt;</span> AI Engineer @ Napkin Studio &middot; Dublin<span class="status-cursor"></span>
           </p>
@@ -50,8 +55,18 @@
             <a href="mailto:saieeshwar03@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
           </div>
         </div>
-        <div class="col-lg-5 d-none d-lg-block text-center">
-          <img class="hero-profile" src="assets/profile.jpg" alt="Sai Eeshwar D, smiling in sunglasses on a headland, with the sea and a lighthouse behind him" />
+        <div class="col-lg-5 text-center">
+          <!-- Scroll 3D: exploded portrait. Oldest layer at the back. Motion lives in css/style.css (.strata), driven by --p from js/scroll3d.js -->
+          <figure class="strata" data-scroll3d data-from="0.95" data-to="0.45">
+            <div class="strata-stack">
+              <div class="strata-layer" style="--i:4" aria-hidden="true"><div class="strata-band"><span>whale songs <b>2023</b></span><svg viewBox="0 0 150 26" preserveAspectRatio="xMaxYMid meet"><path d="M0 13.0 1 12.6 2 12.6 3 13.0 5 13.7 6 13.8 7 12.8 8 11.8 9 11.9 10 13.6 12 15.1 13 14.2 14 11.2 15 9.8 16 12.5 17 16.7 18 16.6 20 11.2 21 7.1 22 10.9 23 18.6 24 19.4 25 10.6 27 4.1 28 10.3 29 21.5 30 20.7 31 7.7 32 2.0 33 13.4 35 24.8 36 17.6 37 2.7 38 4.4 39 20.2 40 23.9 42 9.4 43 1.5 44 13.3 45 23.9 46 15.1 47 3.5 48 9.4 50 20.9 51 17.2 52 6.7 53 8.8 54 18.0 55 16.7 57 9.0 58 10.0 59 16.3 60 15.2 61 10.3 62 11.7 63 15.3 65 13.5 66 11.2 67 13.2 68 14.2 69 12.1 70 12.7 72 14.2 73 12.3 74 12.1 75 14.7 76 12.9 77 10.8 78 14.8 80 14.5 81 9.6 82 13.9 83 16.4 84 9.1 85 12.2 87 18.1 88 9.3 89 10.6 90 19.5 91 9.3 92 9.6 93 20.5 95 8.8 96 9.5 97 21.3 98 7.5 99 10.7 100 21.3 102 5.5 103 13.6 104 19.7 105 4.0 106 17.7 107 15.7 108 5.0 110 20.9 111 10.0 112 9.6 113 20.4 114 6.0 115 16.0 117 15.0 118 7.4 119 19.1 120 9.0 121 13.5 122 15.7 123 8.6 125 17.2 126 10.3 127 13.5 128 14.4 129 10.5 130 15.7 132 10.8 133 14.2 134 12.8 135 12.4 136 14.1 137 11.7 138 14.2 140 12.1 141 13.5 142 12.8 143 13.0 144 13.2 145 12.7 147 13.3 148 12.7 149 13.3 150 12.8"/></svg></div></div>
+              <div class="strata-layer" style="--i:3" aria-hidden="true"><div class="strata-band"><span>heartbeats <b>2025</b></span><svg viewBox="0 0 150 26" preserveAspectRatio="xMaxYMid meet"><path d="M0 13.0 1 13.0 2 13.0 3 13.0 4 13.0 5 13.0 6 13.0 7 13.0 8 13.1 9 13.2 10 12.6 11 12.2 12 14.5 13 15.4 14 8.7 15 8.2 16 21.2 17 19.6 18 2.6 19 6.9 20 21.8 21 16.7 22 8.0 23 11.5 24 14.9 25 13.4 26 12.5 27 12.9 28 13.1 29 12.8 30 13.5 31 13.5 32 10.0 33 14.6 34 18.1 35 7.0 36 11.4 37 17.8 38 11.8 39 11.9 40 13.5 41 13.0 42 12.9 43 13.0 44 13.0 45 13.0 46 13.0 47 13.0 48 13.0 49 13.0 50 13.0 51 13.0 52 13.0 53 13.0 54 13.0 55 13.0 56 13.0 57 13.0 58 13.1 59 13.2 60 12.6 61 12.2 62 14.5 63 15.4 64 8.7 65 8.2 66 21.2 67 19.6 68 2.6 69 6.9 70 21.8 71 16.7 72 8.0 73 11.5 74 14.9 75 13.4 76 12.5 77 12.9 78 13.1 79 12.8 80 13.5 81 13.5 82 10.0 83 14.6 84 18.1 85 7.0 86 11.4 87 17.8 88 11.8 89 11.9 90 13.5 91 13.0 92 12.9 93 13.0 94 13.0 95 13.0 96 13.0 97 13.0 98 13.0 99 13.0 100 13.0 101 13.0 102 13.0 103 13.0 104 13.0 105 13.0 106 13.0 107 13.0 108 13.1 109 13.2 110 12.6 111 12.2 112 14.5 113 15.4 114 8.7 115 8.2 116 21.2 117 19.6 118 2.6 119 6.9 120 21.8 121 16.7 122 8.0 123 11.5 124 14.9 125 13.4 126 12.5 127 12.9 128 13.1 129 12.8 130 13.5 131 13.5 132 10.0 133 14.6 134 18.1 135 7.0 136 11.4 137 17.8 138 11.8 139 11.9 140 13.5 141 13.0 142 12.9 143 13.0 144 13.0 145 13.0 146 13.0 147 13.0 148 13.0 149 13.0 150 13.0"/></svg></div></div>
+              <div class="strata-layer strata-ticket" style="--i:2" aria-hidden="true"><div class="strata-band"><span>brunch orders</span><em>1 x eggs benedict</em></div></div>
+              <div class="strata-layer" style="--i:1" aria-hidden="true"><div class="strata-band"><span>handwriting <b>2026</b></span><svg viewBox="0 0 150 26" preserveAspectRatio="xMaxYMid meet"><path d="M2 17c3 -1 6 -7 4 -7s-3 7 0 7q2 1 3 0c3 -1 6 -6 4 -6s-3 6 0 6q2 1 3 0c3 -1 6 -11 4 -11s-3 11 0 11q2 1 3 0c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0m5 1c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0c3 -1 6 -7 4 -7s-3 7 0 7q2 1 3 0c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0c3 -1 6 -6 4 -6s-3 6 0 6q2 1 3 0m5 1c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0c3 -1 6 -11 4 -11s-3 11 0 11q2 1 3 0c3 -1 6 -11 4 -11s-3 11 0 11q2 1 3 0c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0c3 -1 6 -6 4 -6s-3 6 0 6q2 1 3 0m5 1c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0c3 -1 6 -11 4 -11s-3 11 0 11q2 1 3 0c3 -1 6 -5 4 -5s-3 5 0 5q2 1 3 0m5 1"/></svg></div></div>
+              <img class="hero-profile strata-photo" src="assets/profile.jpg" width="600" height="600" alt="Sai Eeshwar D, smiling in sunglasses on a headland, with the sea and a lighthouse behind him" />
+            </div>
+            <figcaption>Fig. 1. One AI engineer, exploded view.</figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -62,7 +77,7 @@
     <div class="container">
       <div class="section-header section-header-stacked">
         <h2 class="section-heading">Latest Work<span class="text-accent">.</span></h2>
-        <p class="page-subtitle">Four recent ones. Each links to something you can open: a game, a tool, an app or the code.</p>
+        <p class="page-subtitle">Four recent ones, each with something you can open.</p>
       </div>
 
       <!-- Auto-populated from the top of projects.html by js/main.js (populateLatestWork). Cards below are a fallback. -->
@@ -143,6 +158,51 @@
         <h2 class="section-heading">Research<span class="text-accent">.</span></h2>
       </div>
 
+      <!-- Scroll 3D: a two-column page read across (wrong), then down (right). Same idea as Figure 6.1 in the dissertation. -->
+      <div class="feature3d">
+        <div class="feature3d-text">
+          <span class="work-type">MSc dissertation &middot; Distinction</span>
+          <h3>Teaching software to read down the column<span class="text-accent">.</span></h3>
+          <p>Give transcription software a page with two columns and it often reads straight across both. Every line is there, in the wrong order.</p>
+          <p>My layout engine finds the columns and puts the lines back. On two-column pages, the average line went from about 22 places out of order to about a third of one.</p>
+          <dl class="ard">
+            <div><dt>Read across</dt><dd>22.49</dd></div>
+            <div class="ard-good"><dt>Read down</dt><dd>0.34</dd></div>
+          </dl>
+          <p class="ard-note">Average Relative Distance, lower is better. Worked on with the Virtual Record Treasury of Ireland.</p>
+          <div class="feature3d-links">
+            <a href="seanc-has/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Try the tool</a>
+            <a href="assets/reports/image-to-transcription-dissertation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-accent">Read the dissertation</a>
+          </div>
+        </div>
+        <div class="folio" data-scroll3d data-from="0.85" data-to="0.4" role="img" aria-label="Diagram: a two-column page. Read across, line numbers jump between the columns. Read down, they run 1 to 7 in the first column and 8 to 14 in the second.">
+          <div class="folio-page" aria-hidden="true">
+            <svg class="folio-path" viewBox="0 0 300 360" preserveAspectRatio="none">
+              <polyline class="path-wrong" points="23,60 157,60 23,102 157,102 23,144 157,144 23,186 157,186 23,228 157,228 23,270 157,270 23,312 157,312"/>
+              <polyline class="path-right" points="23,60 23,102 23,144 23,186 23,228 23,270 23,312 157,60 157,102 157,144 157,186 157,228 157,270 157,312"/>
+            </svg>
+            <div class="folio-head"></div>
+            <div class="folio-lines">
+                <div class="fl" style="--n:0;--c:0;--r:0"><span class="flip"><b>1</b><b>1</b></span><s style="--w:94%;--o:37px"></s></div>
+                <div class="fl" style="--n:1;--c:0;--r:1"><span class="flip"><b>3</b><b>2</b></span><s style="--w:91%;--o:8px"></s></div>
+                <div class="fl" style="--n:2;--c:0;--r:2"><span class="flip"><b>5</b><b>3</b></span><s style="--w:100%;--o:58px"></s></div>
+                <div class="fl" style="--n:3;--c:0;--r:3"><span class="flip"><b>7</b><b>4</b></span><s style="--w:91%;--o:30px"></s></div>
+                <div class="fl" style="--n:4;--c:0;--r:4"><span class="flip"><b>9</b><b>5</b></span><s style="--w:91%;--o:4px"></s></div>
+                <div class="fl" style="--n:5;--c:0;--r:5"><span class="flip"><b>11</b><b>6</b></span><s style="--w:91%;--o:0px"></s></div>
+                <div class="fl" style="--n:6;--c:0;--r:6"><span class="flip"><b>13</b><b>7</b></span><s style="--w:58%;--o:58px"></s></div>
+                <div class="fl" style="--n:7;--c:1;--r:0"><span class="flip"><b>2</b><b>8</b></span><s style="--w:97%;--o:16px"></s></div>
+                <div class="fl" style="--n:8;--c:1;--r:1"><span class="flip"><b>4</b><b>9</b></span><s style="--w:91%;--o:14px"></s></div>
+                <div class="fl" style="--n:9;--c:1;--r:2"><span class="flip"><b>6</b><b>10</b></span><s style="--w:94%;--o:45px"></s></div>
+                <div class="fl" style="--n:10;--c:1;--r:3"><span class="flip"><b>8</b><b>11</b></span><s style="--w:97%;--o:34px"></s></div>
+                <div class="fl" style="--n:11;--c:1;--r:4"><span class="flip"><b>10</b><b>12</b></span><s style="--w:91%;--o:30px"></s></div>
+                <div class="fl" style="--n:12;--c:1;--r:5"><span class="flip"><b>12</b><b>13</b></span><s style="--w:97%;--o:40px"></s></div>
+                <div class="fl" style="--n:13;--c:1;--r:6"><span class="flip"><b>14</b><b>14</b></span><s style="--w:58%;--o:55px"></s></div>
+            </div>
+          </div>
+          <p class="folio-cap" aria-hidden="true"><span>before: read across</span><span>after: read down</span></p>
+        </div>
+      </div>
+
       <div class="row">
         <div class="col-md-6 mb-4">
           <div class="pub-card">
@@ -186,7 +246,7 @@
       <div class="section-header">
         <h2 class="section-heading">Experience<span class="text-accent">.</span></h2>
       </div>
-      <div class="featured-role fade-up"><span class="featured-role-label">Now</span><h3>AI Engineer</h3><p class="featured-role-company">Napkin Studio &middot; Dublin</p><div class="stat-chips" aria-label="Highlights"><span class="stat-chip"><strong>~60%</strong> lower model price per token</span><span class="stat-chip"><strong>~93%</strong> of input tokens served from cache in testing</span><span class="stat-chip"><strong>~$1</strong> model cost per pitch-deck draft</span><span class="stat-chip"><strong>53</strong> automated end-to-end tests</span></div><p>Napkin is an Irish AI creative studio. I work with the team on its agency platform: the tools that turn a client brief into research, a structured brief, a pitch deck and a production plan. Agents do the drafting, and people approve every step.</p><p>Shipped the redesigned Deck Maker, where agents draft and people approve at three points. Cut the model price per token by about 60% by picking a model for each step and caching prompts. Where a cheaper model dropped facts, the stronger one stayed.</p></div>
+      <div class="featured-role fade-up"><span class="featured-role-label">Now</span><h3>AI Engineer</h3><p class="featured-role-company">Napkin Studio &middot; Dublin</p><div class="stat-chips" aria-label="Highlights"><span class="stat-chip"><strong>~60%</strong> lower model price per token</span><span class="stat-chip"><strong>~93%</strong> of input tokens cached in testing</span><span class="stat-chip"><strong>~$1</strong> model cost per pitch-deck draft</span><span class="stat-chip"><strong>53</strong> automated end-to-end tests</span></div><p>Napkin is an Irish AI creative studio. I work with the team on its agency platform: the tools that turn a client brief into research, a structured brief, a pitch deck and a production plan. Agents do the drafting, and people approve every step.</p><p>Shipped the redesigned Deck Maker, where agents draft and people approve at three points. Cut the model price per token by about 60% by picking a model for each step and caching prompts. Where a cheaper model dropped facts, the stronger one stayed.</p></div>
       <div class="h-timeline-wrapper">
         <div class="h-timeline">
           <div class="h-timeline-line"></div>
@@ -361,7 +421,8 @@
   <script src="vendor/jquery/jquery.min.js"></script>
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="vendor/typed.js/typed.min.js"></script>
-  <script src="js/neural-bg.js?v=20261123o"></script>
-  <script src="js/main.js?v=20261123o"></script>
+  <script src="js/neural-bg.js?v=20261223a"></script>
+  <script src="js/scroll3d.js?v=20261223a"></script>
+  <script src="js/main.js?v=20261223a"></script>
 </body>
 </html>
