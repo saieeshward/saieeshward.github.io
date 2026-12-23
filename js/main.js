@@ -203,6 +203,13 @@
       return { src: img.getAttribute("data-full"), alt: alt };
     });
     strip.addEventListener("focusout", function () { strip.style.removeProperty("--angle"); });
+    // Safari loads a lazy photo only when it swings into view, which leaves gaps on the board.
+    // Load all twelve together as the board comes near.
+    new IntersectionObserver(function (entries, observer) {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      strip.querySelectorAll("img").forEach(function (img) { img.loading = "eager"; });
+    }, { rootMargin: "900px" }).observe(strip);
 
     var lightbox = document.createElement("div");
     lightbox.className = "lightbox";
