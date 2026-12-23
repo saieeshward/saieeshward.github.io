@@ -8,14 +8,15 @@
   // --- Typed.js (Home page only) ---
   if (document.getElementById("typed")) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.getElementById("typed").textContent = "an AI Engineer";
+      // The markup already says "an AI Engineer"; leave it still.
     } else {
       new Typed("#typed", {
         strings: [
-          "an AI Engineer ^3000",
+          "an AI Engineer",
           "an ML Researcher",
           "an Agent Builder"
         ],
+        startDelay: 3000, // hold the role that is already in the markup, then start typing
         typeSpeed: 55,
         backSpeed: 30,
         backDelay: 2000,
@@ -56,7 +57,7 @@
 
   // --- Latest Work auto-populate (Home page) ---
   // Single source of truth = projects.html (ordered newest-first). Takes the
-  // top 3 project cards and renders them as Latest Work cards. The static cards
+  // top 4 project cards and renders them as Latest Work cards. The static cards
   // in #latestWork are a fallback if the fetch/parse fails (e.g. file://).
   function populateLatestWork() {
     var container = document.getElementById("latestWork");
@@ -367,7 +368,7 @@
     var text = btn.classList.contains("cite-btn") ? BIBTEX[btn.getAttribute("data-cite")] : btn.getAttribute("data-copy");
     if (!text) return;
     copyText(text).then(function () {
-      flash(btn, btn.classList.contains("cite-btn") ? '<i class="fas fa-check"></i> BibTeX copied' : '<i class="fas fa-check"></i> Copied');
+      flash(btn, btn.classList.contains("cite-btn") ? '<i class="fas fa-check"></i> BibTeX copied' : '<i class="fas fa-check"></i> Copied, talk soon');
     }, function () { flash(btn, "Copy failed"); });
   });
 

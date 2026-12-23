@@ -68,6 +68,7 @@
   function draw(step) {
     ctx.clearRect(0, 0, width, height);
     var i, j, a, b, d, dx, dy, alpha;
+    var accent = accentRgb(); // once per frame, not once per node
 
     for (i = 0; i < nodes.length; i++) {
       a = nodes[i];
@@ -90,7 +91,7 @@
       }
       ctx.beginPath();
       ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(" + accentRgb() + ", 0.30)";
+      ctx.fillStyle = "rgba(" + accent + ", 0.30)";
       ctx.fill();
     }
 
@@ -106,7 +107,7 @@
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = "rgba(" + accentRgb() + ", " + alpha.toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(" + accent + ", " + alpha.toFixed(3) + ")";
           ctx.stroke();
         }
       }
@@ -118,7 +119,7 @@
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(pointer.x, pointer.y);
-        ctx.strokeStyle = "rgba(" + accentRgb() + ", " + alpha.toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(" + accent + ", " + alpha.toFixed(3) + ")";
         ctx.stroke();
       }
     }

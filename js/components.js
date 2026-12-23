@@ -21,6 +21,24 @@ var SITE_THEMES = [
   }
   document.documentElement.setAttribute("data-theme", theme);
 
+  function themeName(id) { return SITE_THEMES[ids.indexOf(id)].name.toLowerCase(); }
+
+  // Footer button: "Served in mint today. Send it back." picks the next colour.
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.querySelector(".theme-next");
+    if (!btn) return;
+    var label = document.querySelector(".theme-now");
+    var now = function () { return document.documentElement.getAttribute("data-theme"); };
+    label.textContent = themeName(now());
+    btn.parentNode.hidden = false;
+    btn.addEventListener("click", function () {
+      var next = ids[(ids.indexOf(now()) + 1) % ids.length];
+      document.documentElement.setAttribute("data-theme", next);
+      try { sessionStorage.setItem("siteTheme", next); } catch (e) {}
+      label.textContent = themeName(next);
+    });
+  });
+
   // Local preview only: a picker to try each theme.
   var host = location.hostname;
   var showPicker = host === "localhost" || host === "127.0.0.1" || /[?&]themes\b/.test(location.search);
@@ -93,6 +111,7 @@ function getFooter() {
       <div class="row align-items-center">
         <div class="col-md-6">
           <p class="footer-text"><span class="brand-name-sm">sheesh<span class="text-accent">.</span></span> &copy; ${new Date().getFullYear()} Sai Eeshwar D. Built by hand. Static HTML, no build step.</p>
+          <p class="footer-theme" hidden>Served in <span class="theme-now" aria-live="polite">mint</span> today. <button type="button" class="theme-next">Send it back, try another colour</button></p>
         </div>
         <div class="col-md-6 text-md-right">
           <div class="social-icons social-icons-sm">
