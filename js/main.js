@@ -207,7 +207,7 @@
       if (isPdf && !canPreview()) return;
       e.preventDefault();
       var card = a.closest(".project-card, .pub-card, .patent-card, .work-card");
-      var heading = card && card.querySelector("h3, h4");
+      var heading = card && card.querySelector("h2, h3, h4");
       var title = heading ? heading.textContent.trim() : (a.textContent.trim() || "Document");
       open(href, title, isPdf);
     });
@@ -428,12 +428,11 @@
       bodyContainer.innerHTML = "";
       var clone = cardElement.cloneNode(true);
       clone.className += " qv-card";
-      clone.removeAttribute("tabindex");
-      clone.removeAttribute("role");
-      clone.removeAttribute("aria-label");
       clone.removeAttribute("data-qv");
-      var h4 = clone.querySelector("h4");
-      if (h4) h4.id = "qvTitle";
+      var title = clone.querySelector("h3, h4");
+      if (title) title.id = "qvTitle";
+      var opener = clone.querySelector(".card-details");
+      if (opener) opener.remove();
       bodyContainer.appendChild(clone);
       // Links go in a bar pinned to the bottom of the overlay so they are always visible.
       var bar = panel.querySelector(".qv-actions");
@@ -457,22 +456,27 @@
   })();
 
   // --- Project cards open their details view ---
-  // Clicking (or Enter/Space on) a project card opens the full details overlay,
-  // where the visitor picks a link. Links inside a card still work directly.
-  function cardTitle(card) { var h = card.querySelector("h4"); return h ? h.textContent.trim() : "project"; }
+  // Clicking a project card opens the full details overlay, where the visitor picks a
+  // link. Links inside a card still work directly. Keyboard users, screen readers and
+  // browser agents get a real button instead: role="button" on the whole card would
+  // hide its text and links from the accessibility tree.
+  function cardTitle(card) { var h = card.querySelector("h3, h4"); return h ? h.textContent.trim() : "project"; }
   function prepCards(root) {
     (root || document).querySelectorAll(".project-card").forEach(function (card) {
-      if (card.closest(".qv-modal") || card.hasAttribute("tabindex")) return;
-      card.setAttribute("tabindex", "0");
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-label", "Open details: " + cardTitle(card));
+      if (card.closest(".qv-modal") || card.querySelector(".card-details")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card-details";
+      btn.textContent = "Details: " + cardTitle(card);
+      btn.addEventListener("click", function () { openCard(card, btn); });
+      card.insertBefore(btn, card.firstChild);
     });
   }
-  function openCard(card) {
+  function openCard(card, trigger) {
     if (!window.openProjectQuickView) return;
     var full = card.hasAttribute("data-qv") && window.__qvFullCards
       ? window.__qvFullCards[+card.getAttribute("data-qv")] : card;
-    window.openProjectQuickView(full, card);
+    window.openProjectQuickView(full, trigger || null);
   }
   prepCards();
   // Home cards are rendered later from projects.html; prepare them when they appear.
@@ -509,12 +513,6 @@
     }
     if (card.closest(".qv-modal")) return;
     openCard(card);
-  });
-  document.addEventListener("keydown", function (e) {
-    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("project-card") && !e.target.closest(".qv-modal")) {
-      e.preventDefault();
-      openCard(e.target);
-    }
   });
 
 })(jQuery);

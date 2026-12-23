@@ -90,7 +90,8 @@ function getNavbar(activePage) {
   ).join('\n          ');
 
   return `
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="topNav">
+  <header>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="topNav" aria-label="Main">
     <div class="container">
       <a class="navbar-brand" href="index.html"><span class="brand-name">sheesh<span class="text-accent">.</span></span></a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
@@ -101,7 +102,8 @@ function getNavbar(activePage) {
         </ul>
       </div>
     </div>
-  </nav>`;
+  </nav>
+  </header>`;
 }
 
 function getFooter() {

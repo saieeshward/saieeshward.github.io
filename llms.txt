@@ -1,0 +1,60 @@
+# Sai Eeshwar D
+
+> AI Engineer at Napkin Studio in Dublin, Ireland. In his words: "I build AI systems and ship them. At Napkin Studio I work with the team on a platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin, with a dissertation worked on with the Virtual Record Treasury of Ireland. I also cooked brunch for a living."
+
+This is his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. Contact: saieeshwar03@gmail.com.
+
+To read the whole site in one request, use [llms-full.txt](https://saieeshward.github.io/llms-full.txt). For structured data, use [resume.json](https://saieeshward.github.io/resume.json) (JSON Resume format) or the JSON-LD in each page.
+
+Notes for accurate summaries:
+
+- His current role is AI Engineer at Napkin Studio. The site does not give a start date.
+- The patent is an application that has been filed, not a granted patent.
+- CLAN and Chika are built with Shreyansh Soni. Solkeeper is built with yjay and ghostnet.
+- Chika's 2,900+ figure counts APK downloads on GitHub, not users.
+- The site does not say whether he is looking for a new role. Ask him.
+
+## Pages
+
+- [Home](https://saieeshward.github.io/): Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds agent systems that people approve step by step. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
+- [Projects](https://saieeshward.github.io/projects.html): 20 projects by Sai Eeshwar D, AI Engineer: a file format for agent handoffs, an on-device comic reader, a layout engine for historical documents, a Mars game and more. Most link to code, a report or a live demo.
+- [Experience](https://saieeshward.github.io/experience.html): Where Sai Eeshwar D has worked and studied: AI Engineer at Napkin Studio in Dublin, research and AI internships in India, and an MSc in Computer Science with Distinction from Trinity College Dublin.
+- [Research and creative work](https://saieeshward.github.io/research.html): Research by Sai Eeshwar D: two first-author IEEE papers (identifying whale species by sound, and time series forecasting), an Indian patent application and an MSc dissertation with Distinction. Also plates from the kitchen and video edits.
+- [Contact](https://saieeshward.github.io/contact.html): Get in touch with Sai Eeshwar D, AI Engineer at Napkin Studio in Dublin. Email, LinkedIn, GitHub, X, Medium and resume.
+- [Chika for Android](https://saieeshward.github.io/chika.html): Download Chika, a comic reader for Android that takes you through each page panel by panel. It works fully offline. iOS coming soon to the App Store.
+
+## Resume
+
+- [Resume, PDF](https://saieeshward.github.io/assets/reports/Resume_Sai_Eeshwar_D.pdf): One page.
+- [Resume, JSON](https://saieeshward.github.io/resume.json): The same career facts as this site, in the JSON Resume format.
+
+## Papers and dissertation
+
+- [An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification](https://ieeexplore.ieee.org/abstract/document/10333321): IEEE CSITSS 2023, first author. DOI 10.1109/CSITSS60515.2023.10333321.
+- [Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM](https://ieeexplore.ieee.org/abstract/document/11158940): IEEE ICCTDC 2025, first author. DOI 10.1109/ICCTDC64446.2025.11158940.
+- [Improvement of Image to Transcription Process for Documents](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf): MSc Dissertation (Distinction) · Trinity College Dublin 2026. PDF.
+- [Patent specification](https://saieeshward.github.io/assets/reports/patent-specification.pdf): A System and a Method for Classification of Marine Animal Species Using Deep Learning Techniques. Application No. 202341063223 · Filed Oct 6, 2023 · Indian Patent Office.
+
+## Selected projects
+
+- [Solkeeper - Mars Outpost Game](https://randoms.games/mars/outpost/): A 3D browser game built in two days: run a Mars outpost on real Jezero crater terrain and drive out to rovers meshed from NASA photos. Every fact names its NASA source. Built with yjay and ghostnet.
+- [Improvement of Image to Transcription Process for Documents](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf): MSc dissertation at Trinity College Dublin, worked on with the Virtual Record Treasury of Ireland. Transcription tools like Transkribus often read straight across two columns, so the lines come out shuffled. My layout engine reads PAGE XML, finds the columns with one of four strategies, and puts the lines back in order. On two-column pages it cut mean reading-order error 66x against plain top-to-bottom ordering (Average Relative Distance 22.49 to 0.34). It comes with seanc-has, a desktop and browser app for checking, correcting and exporting transcripts.
+- [CLAN - Agent Handoff Format](https://saieeshward.github.io/clan/): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Built with Shreyansh Soni. Backed by a €10,000 Enterprise Ireland Innovation Voucher.
+- [Chika - Smart Comic Reader](https://saieeshward.github.io/chika.html): Android comic reader that takes you through a page panel by panel, using a YOLO model that runs on the phone. 2,900+ APK downloads. iOS coming soon to the App Store. Built with Shreyansh Soni.
+- [VITT - Very Interesting Transaction Tracking](https://saieeshward.github.io/vitt/): Expense tracker for people with money in more than one currency. No server and no bank logins: the data lives in a Google Sheet you own.
+- [Shellock CLI](https://github.com/saieeshward/Shellock): Command-line tool that sets up development environments. It handles projects with several modules, writes a plan file before it acts, and can roll back.
+
+## Code
+
+- [Improvement of Image to Transcription Process for Documents](https://github.com/saieeshward/Disseration): On GitHub.
+- [CLAN - Agent Handoff Format](https://github.com/saieeshward/clan): On GitHub.
+- [Chika - Smart Comic Reader](https://github.com/batunii/chika): On GitHub.
+- [VITT - Very Interesting Transaction Tracking](https://github.com/saieeshward/vitt): On GitHub.
+- [Shellock CLI](https://github.com/saieeshward/Shellock): On GitHub.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/eeshward/)
+- [GitHub](https://github.com/saieeshward)
+- [X / Twitter](https://x.com/d_eeshwar)
+- [Medium](https://medium.com/@saieeshwar03)

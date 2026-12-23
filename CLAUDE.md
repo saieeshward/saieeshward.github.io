@@ -7,6 +7,7 @@
 - **Repo:** https://github.com/saieeshward/saieeshward.github.io (branch `main`)
 - **Hosting:** GitHub Pages (user site, served directly from `main`, static, no build step)
 - Push to `main` = deploy.
+- **After editing any page, run `python3 tools/build_agent_files.py`** and commit what it changes (see "Reachable by agents"). `--check` exits 1 if something is out of date.
 
 ## Owner / identity
 - **Name:** Sai Eeshwar D - brand alias **"sheesh."** (note the accent dot)
@@ -30,7 +31,9 @@ experience.html    Featured current role + work timeline, education, skills, cer
 research.html      Patent, publications, articles, dish gallery, video portfolio
 contact.html       Contact card + social grid
 404.html           Not-found page (a kitchen docket: the missing address is "86'd"; root-relative paths; loads style.css + components.js for the theme)
-robots.txt, sitemap.xml
+robots.txt         Allows every crawler; names the AI ones (written by hand)
+llms.txt, llms-full.txt, resume.json, sitemap.xml   GENERATED from the pages, do not edit by hand
+tools/build_agent_files.py   Generates the four files above and the JSON-LD in each page's head
 css/style.css      All styling (single file)
 js/components.js   Shared navbar + footer (getNavbar / getFooter), edit once, applies everywhere
 js/main.js         Page scripts (typed.js init, etc.)
@@ -161,3 +164,12 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **No JavaScript:** each page has a `<noscript>` nav (the navbar and footer are written by JS), and the hero role is in the markup.
 - `--text-muted` was lightened to #858585 so small text passes contrast on the dark cards.
 - Keep the hero buttons: projects, resume, contact.
+
+## Reachable by agents (Dec 2026)
+- **Regenerate:** `python3 tools/build_agent_files.py` (standard library only). It reads the HTML and writes llms.txt, llms-full.txt, resume.json, sitemap.xml and the block between `<!-- jsonld:start -->` and `<!-- jsonld:end -->` in every page except 404.html. The pages are the source: a fact that is not on a page does not go in these files. The llms.txt intro and "Notes for accurate summaries" are the only prose kept in the script.
+- **Left out on purpose** (constants at the top of the script): Shellock's language, and descriptions in JSON-LD for the projects with open questions (`SKIP_DESCRIPTION`). Solkeeper stays out of resume.json because it is not on the resume. The 66x figure always comes with what it was measured against.
+- **Never put in these files:** phone number, home address, visa status, start dates for Napkin or Koffee & Kale, or a link to this file.
+- **Page rules:** one h1, no skipped heading levels (project, paper and job titles are h3 under an h2; contact and chika cards are h2), dates in `<time datetime>`, links inside cards carry an `aria-label` such as "GitHub: CLAN - Agent Handoff Format" that starts with the visible text. Card CSS matches `:is(h2, h3, h4)`, so the level can change without changing the look.
+- **Project cards** get a real "Details: ..." button from main.js, hidden until it has keyboard focus. The whole card is no longer `role="button"`, which hid its text and links from screen readers and browser agents. Clicking anywhere on the card still works.
+- **Head:** canonical, `rel="describedby"` to /llms.txt, full Open Graph and Twitter tags. There is no `rel="alternate" type="text/markdown"`: that should point to a markdown copy of the same page, and there are none.
+- llms.txt is a community convention (llmstxt.org). Google says Search does not use it.

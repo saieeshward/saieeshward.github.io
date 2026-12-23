@@ -425,7 +425,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 
-.project-card h4 {
+.project-card :is(h2, h3, h4) {
   font-size: 1.15rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
@@ -570,9 +570,9 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 }
 
 /* Keep titles clear of the pill */
-.project-card:has(.badge-live) h4 { padding-right: 4.5rem; }
-.project-card:has(.badge-published) h4 { padding-right: 6rem; }
-.project-card:has(.badge-current) h4 { padding-right: 7rem; }
+.project-card:has(.badge-live) :is(h2, h3, h4) { padding-right: 4.5rem; }
+.project-card:has(.badge-published) :is(h2, h3, h4) { padding-right: 6rem; }
+.project-card:has(.badge-current) :is(h2, h3, h4) { padding-right: 7rem; }
 .badge-published { background: #2196F3; color: #fff; }
 
 /* ===== PAGE HEADER ===== */
@@ -743,7 +743,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 
 .h-timeline-card:hover { border-color: var(--accent); }
 
-.h-timeline-card h4 {
+.h-timeline-card :is(h2, h3, h4) {
   font-size: 1.05rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
@@ -884,7 +884,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   margin-bottom: 1rem;
 }
 
-.edu-card h4 {
+.edu-card :is(h2, h3, h4) {
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
@@ -1039,19 +1039,19 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   margin-bottom: 0.5rem;
 }
 
-.pub-card h4 {
+.pub-card :is(h2, h3, h4) {
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.4rem;
 }
 
-.pub-card h4 a {
+.pub-card :is(h2, h3, h4) a {
   color: var(--text-primary);
   border-bottom: 1px solid transparent;
   transition: all 0.2s;
 }
 
-.pub-card h4 a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.pub-card :is(h2, h3, h4) a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 .pub-authors {
   font-size: 0.85rem;
@@ -1211,7 +1211,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   flex-shrink: 0;
 }
 
-.contact-card-item h4 {
+.contact-card-item :is(h2, h3, h4) {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -1701,7 +1701,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   text-decoration: none;
 }
 
-.work-card h4 {
+.work-card :is(h2, h3, h4) {
   font-size: 1.15rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
@@ -1771,7 +1771,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 .work-card.download-card { height: auto; }
 .work-card.download-card p { flex: none; }
 .work-card.download-card ol { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; padding-left: 1.2rem; }
-.work-card.download-card h5 { font-size: 1rem; font-weight: 600; }
+.work-card.download-card .install-title { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; }
 
 .work-card strong,
 .h-timeline-card strong,
@@ -1781,7 +1781,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   font-size: 1.02em;
 }
 
-.work-card-research h4 {
+.work-card-research :is(h2, h3, h4) {
   font-size: 1.05rem;
 }
 
@@ -1850,7 +1850,7 @@ a.clickable-card:hover {
 }
 
 a.clickable-card h3,
-a.clickable-card h4 {
+a.clickable-card :is(h2, h3, h4) {
   color: var(--text-primary);
 }
 
@@ -1887,7 +1887,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   border-top: 1px solid var(--border);
 }
 
-.video-embed-label h4 {
+.video-embed-label :is(h2, h3, h4) {
   font-size: 1rem;
   margin-bottom: 0.15rem;
 }
@@ -1931,7 +1931,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   margin-bottom: 1rem;
 }
 
-.video-browse-inner h4 { margin-bottom: 0.5rem; }
+.video-browse-inner :is(h2, h3, h4) { margin-bottom: 0.5rem; font-size: 1.5rem; }
 .video-browse-inner p { font-size: 0.88rem; color: var(--text-secondary); }
 
 .video-tools {
@@ -2035,7 +2035,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .patent-card { border-left: 1px solid var(--border); padding: 1.5rem; }
 
 /* Card titles and text */
-.pub-card h4, .patent-card h3 { font-size: 1.15rem; font-weight: 600; }
+.pub-card :is(h2, h3, h4), .patent-card h3 { font-size: 1.15rem; font-weight: 600; }
 .pub-card p, .patent-card p { font-size: 0.92rem; }
 
 /* Card labels: one mono style (matches .work-type) */
@@ -2057,7 +2057,6 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
    Project cards open their details overlay (js/main.js); links inside still work directly.
    Publication cards open their first link (the whole card is the link). */
 .project-card { cursor: pointer; }
-.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .project-links a, .project-links button { position: relative; z-index: 2; }
 
 .pub-card:has(.pub-actions a) { cursor: pointer; }
@@ -2330,7 +2329,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   background-color: rgba(10, 10, 10, 0.8);
   backdrop-filter: blur(4px);
 }
-.project-card:has(.project-thumb) h4 { padding-right: 0; }
+.project-card:has(.project-thumb) :is(h2, h3, h4) { padding-right: 0; }
 
 /* ===== PROJECT QUICK VIEW (home "Details") ===== */
 .qv-modal { position: fixed; inset: 0; z-index: 2900; display: none; }
@@ -2368,7 +2367,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .qv-card { border: none; background: transparent; padding: 2rem; cursor: default; height: auto; }
 .qv-card:hover { background: transparent; border-color: transparent; }
 .qv-card .project-thumb { margin: -2rem -2rem 1.5rem; width: calc(100% + 4rem); }
-.qv-card h4 { font-size: 1.5rem; padding-right: 3rem; }
+.qv-card :is(h2, h3, h4) { font-size: 1.5rem; padding-right: 3rem; }
 .qv-card p { font-size: 1rem; line-height: 1.75; }
 .qv-card .badge { top: 14px; right: 60px; }
 
@@ -2754,3 +2753,23 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .docket ul { list-style: none; margin: 0.3rem 0 0; padding: 0.7rem 0 0; border-top: 1px dashed var(--paper-ink); }
 .docket a { display: flex; justify-content: space-between; padding: 0.2rem 0; color: var(--paper-ink); font-weight: 500; }
 .docket a:hover, .docket a:focus-visible { background: var(--paper-ink); color: var(--paper); box-shadow: 0 0 0 5px var(--paper-ink); outline: none; }
+
+/* Keyboard way into a project's details view (js/main.js): hidden until focused */
+.card-details {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 4;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.92);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+.card-details:not(:focus-visible) { width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.project-card:has(.card-details:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* An h2 in the outline, drawn at the size it had as an h3 */
+.social-title { font-size: 1.75rem; }
