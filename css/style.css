@@ -2497,6 +2497,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   font-size: 0.75rem;
   line-height: 1.6;
   color: var(--text-secondary);
+  text-wrap: balance;
 }
 
 /* --- 1. Hero: exploded portrait. --p 0 is open, 1 is folded into the photo --- */
@@ -2542,7 +2543,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .strata-band path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
 .strata-ticket { background: var(--paper); border-color: var(--paper); }
 .strata-ticket .strata-band { color: var(--paper-ink); }
-.strata figcaption { margin-top: 2.2rem; text-align: center; text-wrap: balance; }
+.strata figcaption { margin-top: 2.2rem; text-align: center; }
 
 /* --- 2. Home, Experience: tickets on the pass --- */
 .pass { margin: 2rem 0 0; }
@@ -2656,8 +2657,9 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .folio-title { top: 20px; left: 0; right: 0; margin: 0; text-align: center; font-family: var(--font-head); font-size: 0.95rem; font-weight: 700; transform: translateZ(1px); }
 .folio-path { inset: 0; width: 100%; height: 100%; transform: translateZ(1px); }
 .folio-path path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; }
-.path-wrong { stroke: var(--rust); stroke-dashoffset: calc(1 - 4 * var(--p)); opacity: clamp(0, 2.4 - 4 * var(--p), 0.7); }
-.path-right { stroke: #0d6b5c; stroke-dashoffset: clamp(0, (1 - var(--p)) * 3.6, 1); }
+/* The 1px is needed: Firefox ignores a calc() without a unit here */
+.path-wrong { stroke: var(--rust); stroke-dashoffset: calc((1 - 4 * var(--p)) * 1px); opacity: clamp(0, 2.4 - 4 * var(--p), 0.7); }
+.path-right { stroke: #0d6b5c; stroke-dashoffset: calc(clamp(0, (1 - var(--p)) * 3.6, 1) * 1px); }
 .folio-lines { inset: 0; transform-style: preserve-3d; }
 .fl {
   /* --q: this line's own progress, staggered in reading order */
@@ -2875,6 +2877,7 @@ main:focus { outline: none; }
 
 /* Project cards: the long text shows in the details view, and in place when scripts are off */
 .js .project-card:not(.qv-card) .card-more { display: none; }
+:root:not(.js) .project-card p:has(+ .card-more) { flex-grow: 0; } /* both paragraphs show, so keep them together */
 .latest-section .project-card:not(.qv-card) .card-more { display: none; }
 .card-details { padding: 0.25rem 0; border: 0; background: none; color: var(--accent); font-size: 0.82rem; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .card-details:hover { color: var(--accent-hover); }

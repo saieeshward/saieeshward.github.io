@@ -175,7 +175,7 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
   3. `.folio` (home, Research, Fig. 3): a made-up two-column page. Read across it is nonsense; it stands up, the line numbers flip and it reads down. The plain-language "about 22 places" / "a third of one" comes from the dissertation's own reading of ARD (section 6.3).
   4. `.comic` (chika.html, Fig. 4): a five-panel strip, drawn as inline SVG. Each panel is boxed, numbered and lifted in reading order.
   5. `.gallery-strip` (research.html, Fig. 5): twelve dishes on a turntable. Exactly 12 photos, 30 degrees each. Tabbing to a photo turns it to the front. Without JS or motion it is a row that scrolls sideways.
-- **Testing 3D:** Playwright's WebKit screenshots flatten 3D on Linux; record video instead. Firefox does not split planes that cross, so keep layers that cross in separate elements (see the turntable's board).
+- **Testing 3D:** Playwright's WebKit screenshots flatten 3D on Linux; record video instead. Firefox does not split planes that cross, so keep layers that cross in separate elements (see the turntable's board). It also ignores a `calc()` without a unit in SVG properties such as `stroke-dashoffset`: multiply by `1px`.
 - **Dialogs** (details, PDF viewer, photo viewer): `holdPage()` in main.js makes the rest of the page inert while one is open.
 - **Footer theme button:** "Served in mint today. Send it back, try another colour" steps through SITE_THEMES. The local-only picker is unchanged.
 - **No JavaScript:** each page has a `<noscript>` nav (the navbar and footer are written by JS), and the hero role is in the markup.
