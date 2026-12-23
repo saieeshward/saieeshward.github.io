@@ -10,9 +10,9 @@ Things I've built, newest first. Most link to code, a report or a live demo.
 
 *Live*
 
-A 3D browser game **built in two days**. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet.
+A 3D browser game **built in two days**. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet. **My part:** the NASA rovers and the scan you run on them.
 
-The rovers are **3D meshes generated from NASA photos** and scaled to NASA's published dimensions. The ground streams from a 1.8 GB NASA/USGS elevation map, of which the browser fetches about 6 MB. The Earth to Mars signal delay is computed from planet positions and matches NASA JPL Horizons. Every fact on screen names its NASA source.
+The rovers are **3D meshes generated from NASA photos** and scaled to NASA's published dimensions. I also animated the airlock hatches, the astronaut at work, the weather and the dusk. The ground streams from a 1.8 GB NASA/USGS elevation map, of which the browser fetches about 6 MB. The Earth to Mars signal delay is computed from planet positions and matches NASA JPL Horizons. Every fact on screen names its NASA source.
 
 year: 2026 · status: live · stack: three.js
 
@@ -24,9 +24,11 @@ three.js, WebGL, 3D Meshes, NASA Data, Geospatial, Game Design
 
 *Live*
 
-Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back: **66x less reading-order error** than plain top-to-bottom reading, over 16 two-column test pages.
+Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back, with no training data and no GPU: **66x less reading-order error** than plain top-to-bottom reading, over 16 two-column test pages.
 
-The layout engine reads PAGE XML from tools like Transkribus, finds the columns with one of four strategies, and writes the corrected order back. The average line went from 22.49 places out of order to 0.34 (Average Relative Distance). **seanc-has** is the app around it: a desktop and browser tool for checking, correcting and exporting transcripts, tested with five historians and archivists. The test pages draw on the Virtual Record Treasury of Ireland. The dissertation is “Improvement of Image to Transcription Process for Documents”, Trinity College Dublin.
+I built a layout engine that reads PAGE XML from tools like Transkribus, finds the columns with one of four strategies, and writes the corrected order back. The average line went from 22.49 places out of order to 0.34 (Average Relative Distance). The source files had the same mistake in their own line order, so I checked every test page by eye and built a new reference to score against.
+
+**seanc-has** is the app around the engine, for desktop and browser. Five historians and archivists tested it: four finished both tasks fully, and three would consider using it in their own work. The test pages draw on the Virtual Record Treasury of Ireland. The dissertation is “Improvement of Image to Transcription Process for Documents”, Trinity College Dublin.
 
 year: 2026 · status: shipped · stack: python
 
@@ -36,9 +38,11 @@ Python, Layout Analysis, OCR / HTR, PAGE XML, Human-in-the-Loop
 
 ### CLAN - Agent Handoff Format
 
-An open file format that lets one AI agent **hand work to another** with the task, decisions and history intact. Backed by a **€10,000 Enterprise Ireland Innovation Voucher**. Built with Shreyansh Soni.
+An open file format that lets one AI agent **hand work to another** with the task, decisions and history intact. Backed by a **€10,000 Enterprise Ireland Innovation Voucher**. Built with Shreyansh Soni. **My part:** the original spec, Rust SDK, CLI and desktop viewer.
 
-A **.clan** file is a ZIP that carries the task spec, the decision history and a record of who changed what, so a fresh agent can carry on without a briefing. It comes with a Rust CLI and SDK, and works with any model or framework.
+A **.clan** file is a ZIP that carries the task spec, the decision history and a record of who changed what, so a fresh agent can carry on without a briefing, on any model or framework.
+
+Shreyansh added parallel work: fork, merge and conflict reports. Our tests ran 258 agents, with and without CLAN. When four agents wrote to the same fields, plain files kept only the last answer. CLAN **kept all four and flagged every conflict**.
 
 year: 2026 · status: active · stack: rust
 
@@ -48,9 +52,9 @@ Rust, AI Agents, Multi-Agent, File Format, CLI
 
 ### Chika - Smart Comic Reader
 
-An Android comic reader that takes you through a page **panel by panel**, instead of pinching and zooming around it. **2,900+ APK downloads**. Built with Shreyansh Soni.
+An Android comic reader that takes you through a page **panel by panel**, instead of pinching and zooming around it. **2,900+ APK downloads**. Built with Shreyansh Soni. **My part:** the iPhone version, coming soon, and moving the reading logic into a core both apps share.
 
-A **YOLO model on the phone** finds the panels and speech balloons, so it works fully offline. Reads CBZ, CBR and RAR5. An iOS version is coming soon to the App Store.
+A **YOLO model on the phone** finds the panels and speech balloons, so it works fully offline. The iPhone app is written in Swift on a shared Kotlin core and runs the same model, so both phones find and order the panels the same way. It is on its way to the App Store. Reads CBZ, CBR and RAR5.
 
 year: 2026 · status: active · stack: kotlin
 
@@ -62,9 +66,9 @@ Kotlin, Android, On-Device ML, YOLO, Computer Vision
 
 *In Progress*
 
-An expense tracker for people with money in **more than one currency**. No server and no bank logins: your data lives in a **Google Sheet you own**.
+An expense tracker for people with money in **more than one currency**. No server and no bank logins: your data lives in a **Google Sheet you own**. Built with Shreyansh Soni.
 
-Each currency keeps its own balance instead of being blended into one total. An append-only event log means offline edits merge cleanly. Open source, with Android and iOS from one Kotlin Multiplatform codebase.
+Each currency keeps its own balance instead of being blended into one total. The app only ever adds to its log, so two phones, or one that spent a week offline, merge without losing anything. Open source, with Android and iOS from one Kotlin Multiplatform codebase and **881 automated tests**. The code is feature-complete for 1.0, and the app is not in the stores yet.
 
 year: 2026 · status: active · stack: kotlin
 
@@ -74,7 +78,9 @@ Kotlin Multiplatform, Compose, Offline-First, Google Sheets API, Android, iOS
 
 ### Shellock CLI
 
-A command-line tool that sets up development environments, including projects with several modules. It **writes a plan file before it acts**, and can roll back.
+A command-line tool that sets up Python and Node projects from a plain-English description. It writes a plan file, **runs nothing until you approve it**, and can roll back. Team project at Trinity.
+
+A language model can draft the plan, but it never runs anything: every command is checked against an allow-list and shown to you first. With no model and no internet, it falls back to templates. When a setup fails, it checks the system and a list of known errors before it asks a model.
 
 year: 2026 · status: shipped
 
@@ -86,7 +92,9 @@ CLI, Developer Tooling, Automation
 
 ### Spotify Audio Feature Viz
 
-An interactive dashboard for exploring a dataset of **114,000 Spotify tracks**. “Mood maps” plot how positive a track sounds against its energy. Select an area in one chart and the others follow.
+An interactive dashboard for exploring a dataset of **114,000 Spotify tracks** by mood instead of genre. Select an area in one chart and the others follow.
+
+The “mood map” plots how positive a track sounds against its energy. Drawing every track took over a second and buried the small genres, so I sampled 1,500 from each of ten. The charts now respond in **under a tenth of a second**, and every genre can be seen. One finding: the sad corner of the map mixes rock, country and pop.
 
 year: 2025 · status: shipped · stack: python
 
@@ -96,7 +104,9 @@ Python, Altair, Data Visualization, Pandas
 
 ### Transformers from Scratch
 
-Small GPT-style transformers in PyTorch, trained from scratch on arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets **about 75% of held-out problems exactly right**.
+Small GPT-style transformers I trained from scratch in PyTorch to do arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets **about 75% of held-out problems exactly right**.
+
+I generated 20,000 problems, 5,000 for each operation, trained three model sizes, and scored each operation on its own. That shows where it breaks: about 86% right on addition, but 54% on multiplication.
 
 year: 2025 · status: shipped · stack: pytorch
 
@@ -106,7 +116,9 @@ PyTorch, NLP, Transformers, Deep Learning
 
 ### Lucene Search Engine
 
-A search engine in Java on Apache Lucene 9.9. The final system runs five versions of each query, expands them and fuses the rankings. Mean average precision rose **38.6%** over a BM25 baseline (0.2652 to 0.3676, TREC evaluation). Built in a team of four.
+A search engine in Java on Apache Lucene 9.9 that runs each search five ways and fuses the rankings. Mean average precision rose **38.6%** over a BM25 baseline. Built in a team of four.
+
+The final system expands each version of the search with words from its own best results, then fuses the five rankings by weight. Mean average precision went from 0.2652 to 0.3676 (TREC evaluation). On average, 10.7 of the first 20 results are relevant.
 
 year: 2025 · status: shipped · stack: java
 
@@ -116,7 +128,9 @@ Java, Lucene, Information Retrieval, TREC
 
 ### ShutterBoxd - Movie Knowledge Graph
 
-Movie knowledge graph built from IMDb and Letterboxd data. RML maps the raw data into the graph, SHACL checks it, and SPARQL queries it. Made with Protégé and GraphDB.
+A movie knowledge graph I built from IMDb and Letterboxd data. It can answer which films share a genre with Inception, or which genres beat the average rating.
+
+I designed the model (10 classes), mapped the CSV files into it with RML, checked the result with SHACL rules, and wrote the SPARQL queries. It starts from IMDb's top 1,000 films. Made with Protégé and GraphDB.
 
 year: 2025 · status: shipped · stack: sparql
 
@@ -126,7 +140,7 @@ Protégé, RML, SHACL, Knowledge Graphs, Semantic Web
 
 ### Fencer-PRO Innovation Pitch
 
-Group research pitch for fencing performance tech, covering motion capture, real-time feedback and market sizing.
+Research pitch for fencing performance tech: motion capture, real-time feedback and market sizing. Group of six. **My part:** the product idea, the evidence behind it and the value propositions, with two teammates.
 
 year: 2025 · status: shipped
 
@@ -136,9 +150,9 @@ Research, Ideation, Product Discovery
 
 ### Heart Murmur Detection
 
-Classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Built with IIT Madras during my Virginia Tech India internship, for a **digital stethoscope** aimed at low-cost screening.
+Classifiers I built with IIT Madras during my Virginia Tech India internship. They listen to a heart and tell if it is normal or has one of **four valve conditions**. The goal: low-cost screening with a digital stethoscope.
 
-Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models.
+I trained three kinds of model (SVM, KNN and a deep neural network) on three sets of sound features: MFCC, wavelets, and both together. The data is 1,000 public recordings, 200 for each class.
 
 year: 2025 · status: private · stack: python
 
@@ -160,7 +174,7 @@ RAG, LLMs, LegalTech, Data Pipelines
 
 *Published*
 
-A forecasting model that combines ARIMA, Echo State Networks and LSTM, tested on Brent oil, gold and sunspot data. First-author IEEE paper.
+A forecasting model that blends ARIMA, Echo State Networks and LSTM, tested on Brent oil, gold and sunspot data. On gold prices, its average error was **27% below the best single model's**. First-author IEEE paper.
 
 year: 2025 · status: published
 
@@ -182,7 +196,7 @@ Python, PyTorch, Deep Learning, Video Processing
 
 *Published*
 
-Tells whale, dolphin and porpoise species apart by their calls in underwater recordings, using CNNs, CRNNs and SoundNet. **First-author IEEE paper**, with an Indian patent application filed.
+Tells whale, dolphin and porpoise species apart by their calls in underwater recordings, using CNNs, CRNNs and SoundNet. It led to a **first-author IEEE paper** and an Indian patent application.
 
 year: 2023 · status: published
 

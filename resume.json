@@ -6,7 +6,7 @@
     "image": "https://saieeshward.github.io/assets/profile.jpg",
     "email": "saieeshwar03@gmail.com",
     "url": "https://saieeshward.github.io/",
-    "summary": "I work on a platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, an MSc with Distinction from Trinity College Dublin, and brunch services of 100+ covers. Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.",
+    "summary": "With the Napkin team, I build the platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, an MSc with Distinction from Trinity College Dublin, and brunch services of 100+ covers. Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.",
     "location": {
       "city": "Dublin",
       "countryCode": "IE"
@@ -40,13 +40,13 @@
       "position": "AI Engineer",
       "location": "Dublin",
       "description": "Current role. The site gives no start date.",
-      "summary": "Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.",
+      "summary": "Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.",
       "highlights": [
-        "Shipped the redesigned Deck Maker. Agents draft the pitch deck with sourced market data, a person signs off at each of three gates, and a run costs about $1 in model spend.",
-        "Built a brief generator with RAG. It turns loose client briefs into structured strategy briefs, grounded in award-winning case studies, with every claim cited.",
-        "Cut the model price per token by about 60% by picking a model for each step and caching prompts. About 93% of input tokens came from cache in testing.",
-        "Kept quality ahead of price. In side-by-side tests a cheaper model dropped about 75% of the extracted facts, so the stronger model stayed on that step.",
-        "Changed how confidential client data reaches the models. Instead of redacting what must not be sent, an explicit allow-list says what may be.",
+        "Shipped the redesigned Deck Maker. It drafts a pitch deck, with sourced market data, for about $1 in model spend. A person signs off at each of three gates.",
+        "Built the RAG brief generator. It turns a loose client brief into a structured strategy brief, grounded in award-winning case studies, and cites a source for every claim so people can check it.",
+        "Cut the model price per token by about 60%. I compared models side by side, gave each step the cheapest one that held up, and cached prompts. In testing, about 93% of input tokens came from cache.",
+        "Turned down a cheaper model that lost facts. On one step it dropped about 75% of them in side-by-side tests, so the stronger model stayed.",
+        "Changed how confidential client data reaches the models. I replaced redaction with an allow-list, so nothing is sent unless it is on the list.",
         "Built per-client workspaces with the team, with role-based access and version history, covered by 53 automated end-to-end tests."
       ]
     },
@@ -55,7 +55,7 @@
       "position": "Sous Chef",
       "location": "Dublin",
       "description": "Part-time, past role. The site gives no dates.",
-      "summary": "Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think."
+      "summary": "Cooked brunch services of 100+ covers while earning an MSc with Distinction. Turns out a kitchen is a good place to think."
     },
     {
       "name": "Virginia Tech India",
@@ -63,14 +63,14 @@
       "location": "Chennai",
       "startDate": "2025-03",
       "endDate": "2025-05",
-      "summary": "Built classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a digital stethoscope for low-cost screening. In collaboration with IIT Madras."
+      "summary": "Built classifiers, with IIT Madras, that listen to a heart and tell if it is normal or has one of four valve conditions. Trained SVM, KNN and deep neural network models on MFCC and wavelet features from 1,000 public recordings. The goal: low-cost screening with a digital stethoscope."
     },
     {
       "name": "Syncwave Automation",
       "position": "Co-founder / Data Scientist",
       "startDate": "2025-01",
       "endDate": "2025-09",
-      "summary": "Co-founded the company and built the AI backend for a legal guidance platform."
+      "summary": "Co-founded the company and built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources."
     },
     {
       "name": "GoWarm",
@@ -78,7 +78,7 @@
       "location": "Hyderabad",
       "startDate": "2024-10",
       "endDate": "2025-01",
-      "summary": "Automated lead qualification with a multi-agent LLM system (Python, CrewAI) that matched LinkedIn users to clients' products."
+      "summary": "Built a multi-agent LLM system (Python, CrewAI) that automated lead qualification: it matched LinkedIn users to the client products that suited them."
     },
     {
       "name": "OSCOWL & Co",
@@ -86,7 +86,7 @@
       "location": "Hyderabad",
       "startDate": "2023-12",
       "endDate": "2024-05",
-      "summary": "My first real internship, and where I got hooked on research. Built StreamLingo, which translates speech into speech using Whisper and Bark, in a voice that approximates the speaker's."
+      "summary": "Built StreamLingo, a speech-to-speech translator. Whisper turns speech into text, Bark speaks the translation, and the voice approximates the original speaker's. My first real internship, and where I got hooked on research."
     }
   ],
   "education": [
@@ -128,7 +128,7 @@
       "publisher": "IEEE ICCTDC 2025",
       "releaseDate": "2025",
       "url": "https://ieeexplore.ieee.org/abstract/document/11158940",
-      "summary": "First author, with Pranavesh Kumar Talupuri, Aarush Shivkumar and Beebi Naseeba. Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold and Brent oil prices, the blend beat each model on its own. DOI 10.1109/ICCTDC64446.2025.11158940."
+      "summary": "First author, with Pranavesh Kumar Talupuri, Aarush Shivkumar and Beebi Naseeba. Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold prices, the blend's average error was 27% below the best single model's, and it came first on Brent oil too. DOI 10.1109/ICCTDC64446.2025.11158940."
     },
     {
       "name": "An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification",
@@ -189,9 +189,10 @@
   "projects": [
     {
       "name": "seanc-has - Fixes Shuffled Transcripts",
-      "description": "Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages.",
+      "description": "Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back, with no training data and no GPU: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages.",
       "highlights": [
-        "The layout engine reads PAGE XML from tools like Transkribus, finds the columns with one of four strategies, and writes the corrected order back. The average line went from 22.49 places out of order to 0.34 (Average Relative Distance). seanc-has is the app around it: a desktop and browser tool for checking, correcting and exporting transcripts, tested with five historians and archivists. The test pages draw on the Virtual Record Treasury of Ireland. The dissertation is “Improvement of Image to Transcription Process for Documents”, Trinity College Dublin."
+        "I built a layout engine that reads PAGE XML from tools like Transkribus, finds the columns with one of four strategies, and writes the corrected order back. The average line went from 22.49 places out of order to 0.34 (Average Relative Distance). The source files had the same mistake in their own line order, so I checked every test page by eye and built a new reference to score against.",
+        "seanc-has is the app around the engine, for desktop and browser. Five historians and archivists tested it: four finished both tasks fully, and three would consider using it in their own work. The test pages draw on the Virtual Record Treasury of Ireland. The dissertation is “Improvement of Image to Transcription Process for Documents”, Trinity College Dublin."
       ],
       "keywords": [
         "Python",
@@ -205,9 +206,10 @@
     },
     {
       "name": "CLAN - Agent Handoff Format",
-      "description": "An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni.",
+      "description": "An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. My part: the original spec, Rust SDK, CLI and desktop viewer.",
       "highlights": [
-        "A .clan file is a ZIP that carries the task spec, the decision history and a record of who changed what, so a fresh agent can carry on without a briefing. It comes with a Rust CLI and SDK, and works with any model or framework."
+        "A .clan file is a ZIP that carries the task spec, the decision history and a record of who changed what, so a fresh agent can carry on without a briefing, on any model or framework.",
+        "Shreyansh added parallel work: fork, merge and conflict reports. Our tests ran 258 agents, with and without CLAN. When four agents wrote to the same fields, plain files kept only the last answer. CLAN kept all four and flagged every conflict."
       ],
       "keywords": [
         "Rust",
@@ -221,9 +223,9 @@
     },
     {
       "name": "Chika - Smart Comic Reader",
-      "description": "An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni.",
+      "description": "An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. My part: the iPhone version, coming soon, and moving the reading logic into a core both apps share.",
       "highlights": [
-        "A YOLO model on the phone finds the panels and speech balloons, so it works fully offline. Reads CBZ, CBR and RAR5. An iOS version is coming soon to the App Store."
+        "A YOLO model on the phone finds the panels and speech balloons, so it works fully offline. The iPhone app is written in Swift on a shared Kotlin core and runs the same model, so both phones find and order the panels the same way. It is on its way to the App Store. Reads CBZ, CBR and RAR5."
       ],
       "keywords": [
         "Kotlin",
@@ -237,9 +239,9 @@
     },
     {
       "name": "VITT - Very Interesting Transaction Tracking",
-      "description": "An expense tracker for people with money in more than one currency. No server and no bank logins: your data lives in a Google Sheet you own.",
+      "description": "An expense tracker for people with money in more than one currency. No server and no bank logins: your data lives in a Google Sheet you own. Built with Shreyansh Soni.",
       "highlights": [
-        "Each currency keeps its own balance instead of being blended into one total. An append-only event log means offline edits merge cleanly. Open source, with Android and iOS from one Kotlin Multiplatform codebase."
+        "Each currency keeps its own balance instead of being blended into one total. The app only ever adds to its log, so two phones, or one that spent a week offline, merge without losing anything. Open source, with Android and iOS from one Kotlin Multiplatform codebase and 881 automated tests. The code is feature-complete for 1.0, and the app is not in the stores yet."
       ],
       "keywords": [
         "Kotlin Multiplatform",
@@ -254,7 +256,10 @@
     },
     {
       "name": "Shellock CLI",
-      "description": "A command-line tool that sets up development environments, including projects with several modules. It writes a plan file before it acts, and can roll back.",
+      "description": "A command-line tool that sets up Python and Node projects from a plain-English description. It writes a plan file, runs nothing until you approve it, and can roll back. Team project at Trinity.",
+      "highlights": [
+        "A language model can draft the plan, but it never runs anything: every command is checked against an allow-list and shown to you first. With no model and no internet, it falls back to templates. When a setup fails, it checks the system and a list of known errors before it asks a model."
+      ],
       "keywords": [
         "CLI",
         "Developer Tooling",
@@ -265,7 +270,10 @@
     },
     {
       "name": "Transformers from Scratch",
-      "description": "Small GPT-style transformers in PyTorch, trained from scratch on arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets about 75% of held-out problems exactly right.",
+      "description": "Small GPT-style transformers I trained from scratch in PyTorch to do arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets about 75% of held-out problems exactly right.",
+      "highlights": [
+        "I generated 20,000 problems, 5,000 for each operation, trained three model sizes, and scored each operation on its own. That shows where it breaks: about 86% right on addition, but 54% on multiplication."
+      ],
       "keywords": [
         "PyTorch",
         "NLP",
@@ -277,7 +285,10 @@
     },
     {
       "name": "Lucene Search Engine",
-      "description": "A search engine in Java on Apache Lucene 9.9. The final system runs five versions of each query, expands them and fuses the rankings. Mean average precision rose 38.6% over a BM25 baseline (0.2652 to 0.3676, TREC evaluation). Built in a team of four.",
+      "description": "A search engine in Java on Apache Lucene 9.9 that runs each search five ways and fuses the rankings. Mean average precision rose 38.6% over a BM25 baseline. Built in a team of four.",
+      "highlights": [
+        "The final system expands each version of the search with words from its own best results, then fuses the five rankings by weight. Mean average precision went from 0.2652 to 0.3676 (TREC evaluation). On average, 10.7 of the first 20 results are relevant."
+      ],
       "keywords": [
         "Java",
         "Lucene",

@@ -12,13 +12,13 @@ Labs, startups, a kitchen, and now a studio. Newest first.
 
 Napkin Studio · Dublin
 
-Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
+Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
 
-- **Shipped the redesigned Deck Maker.** Agents draft the pitch deck with sourced market data, a person signs off at each of three gates, and a run costs about $1 in model spend.
-- **Built a brief generator with RAG.** It turns loose client briefs into structured strategy briefs, grounded in award-winning case studies, with every claim cited.
-- **Cut the model price per token by about 60%** by picking a model for each step and caching prompts. About 93% of input tokens came from cache in testing.
-- **Kept quality ahead of price.** In side-by-side tests a cheaper model dropped about 75% of the extracted facts, so the stronger model stayed on that step.
-- **Changed how confidential client data reaches the models.** Instead of redacting what must not be sent, an explicit allow-list says what may be.
+- **Shipped the redesigned Deck Maker.** It drafts a pitch deck, with sourced market data, for about $1 in model spend. A person signs off at each of three gates.
+- **Built the RAG brief generator.** It turns a loose client brief into a structured strategy brief, grounded in award-winning case studies, and cites a source for every claim so people can check it.
+- **Cut the model price per token by about 60%.** I compared models side by side, gave each step the cheapest one that held up, and cached prompts. In testing, about 93% of input tokens came from cache.
+- **Turned down a cheaper model that lost facts.** On one step it dropped about 75% of them in side-by-side tests, so the stronger model stayed.
+- **Changed how confidential client data reaches the models.** I replaced redaction with an allow-list, so nothing is sent unless it is on the list.
 - **Built per-client workspaces with the team,** with role-based access and version history, covered by 53 automated end-to-end tests.
 
 ### Sous Chef
@@ -27,7 +27,7 @@ Napkin is an Irish AI creative studio. I work with the team on its agency platfo
 
 Koffee & Kale · Dublin
 
-Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think.
+Cooked brunch services of 100+ covers while earning an MSc with Distinction. Turns out a kitchen is a good place to think.
 
 ### ML Research Intern
 
@@ -35,7 +35,7 @@ Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a g
 
 Virginia Tech India · Chennai
 
-Built classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a digital stethoscope for low-cost screening. In collaboration with IIT Madras.
+Built classifiers, with IIT Madras, that listen to a heart and tell if it is normal or has one of four valve conditions. Trained SVM, KNN and deep neural network models on MFCC and wavelet features from 1,000 public recordings. The goal: low-cost screening with a digital stethoscope.
 
 ### Co-founder / Data Scientist
 
@@ -43,7 +43,7 @@ Built classifiers that sort heart sounds into five classes: normal, plus four va
 
 Syncwave Automation
 
-Co-founded the company and built the AI backend for a legal guidance platform.
+Co-founded the company and built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources.
 
 ### Generative AI Intern
 
@@ -51,7 +51,7 @@ Co-founded the company and built the AI backend for a legal guidance platform.
 
 GoWarm · Hyderabad
 
-Automated lead qualification with a multi-agent LLM system (Python, CrewAI) that matched LinkedIn users to clients' products.
+Built a multi-agent LLM system (Python, CrewAI) that automated lead qualification: it matched LinkedIn users to the client products that suited them.
 
 ### AI Research Intern
 
@@ -59,7 +59,7 @@ Automated lead qualification with a multi-agent LLM system (Python, CrewAI) that
 
 OSCOWL & Co · Hyderabad
 
-My first real internship, and where I got hooked on research. Built StreamLingo, which translates speech into speech using Whisper and Bark, in a voice that approximates the speaker's.
+Built StreamLingo, a speech-to-speech translator. Whisper turns speech into text, Bark speaks the translation, and the voice approximates the original speaker's. My first real internship, and where I got hooked on research.
 
 ## Education
 

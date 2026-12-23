@@ -417,6 +417,7 @@
   // readers and browser agents.
   document.querySelectorAll(".project-card .card-more").forEach(function (more) {
     var card = more.closest(".project-card");
+    if (card.classList.contains("has-more")) return; // one button, however many long paragraphs
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "card-details";

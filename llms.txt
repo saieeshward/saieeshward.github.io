@@ -8,18 +8,18 @@ Contact: saieeshwar03@gmail.com. Write to me about agent systems, research colla
 
 ### Experience
 
-- AI Engineer, Napkin Studio, Dublin (Now): Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
-  - Shipped the redesigned Deck Maker. Agents draft the pitch deck with sourced market data, a person signs off at each of three gates, and a run costs about $1 in model spend.
-  - Built a brief generator with RAG. It turns loose client briefs into structured strategy briefs, grounded in award-winning case studies, with every claim cited.
-  - Cut the model price per token by about 60% by picking a model for each step and caching prompts. About 93% of input tokens came from cache in testing.
-  - Kept quality ahead of price. In side-by-side tests a cheaper model dropped about 75% of the extracted facts, so the stronger model stayed on that step.
-  - Changed how confidential client data reaches the models. Instead of redacting what must not be sent, an explicit allow-list says what may be.
+- AI Engineer, Napkin Studio, Dublin (Now): Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
+  - Shipped the redesigned Deck Maker. It drafts a pitch deck, with sourced market data, for about $1 in model spend. A person signs off at each of three gates.
+  - Built the RAG brief generator. It turns a loose client brief into a structured strategy brief, grounded in award-winning case studies, and cites a source for every claim so people can check it.
+  - Cut the model price per token by about 60%. I compared models side by side, gave each step the cheapest one that held up, and cached prompts. In testing, about 93% of input tokens came from cache.
+  - Turned down a cheaper model that lost facts. On one step it dropped about 75% of them in side-by-side tests, so the stronger model stayed.
+  - Changed how confidential client data reaches the models. I replaced redaction with an allow-list, so nothing is sent unless it is on the list.
   - Built per-client workspaces with the team, with role-based access and version history, covered by 53 automated end-to-end tests.
-- Sous Chef, Koffee & Kale, Dublin (Part-time): Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think.
-- ML Research Intern, Virginia Tech India, Chennai (Mar – May 2025): Built classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a digital stethoscope for low-cost screening. In collaboration with IIT Madras.
-- Co-founder / Data Scientist, Syncwave Automation (Jan – Sep 2025): Co-founded the company and built the AI backend for a legal guidance platform.
-- Generative AI Intern, GoWarm, Hyderabad (Oct 2024 – Jan 2025): Automated lead qualification with a multi-agent LLM system (Python, CrewAI) that matched LinkedIn users to clients' products.
-- AI Research Intern, OSCOWL & Co, Hyderabad (Dec 2023 – May 2024): My first real internship, and where I got hooked on research. Built StreamLingo, which translates speech into speech using Whisper and Bark, in a voice that approximates the speaker's.
+- Sous Chef, Koffee & Kale, Dublin (Part-time): Cooked brunch services of 100+ covers while earning an MSc with Distinction. Turns out a kitchen is a good place to think.
+- ML Research Intern, Virginia Tech India, Chennai (Mar – May 2025): Built classifiers, with IIT Madras, that listen to a heart and tell if it is normal or has one of four valve conditions. Trained SVM, KNN and deep neural network models on MFCC and wavelet features from 1,000 public recordings. The goal: low-cost screening with a digital stethoscope.
+- Co-founder / Data Scientist, Syncwave Automation (Jan – Sep 2025): Co-founded the company and built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources.
+- Generative AI Intern, GoWarm, Hyderabad (Oct 2024 – Jan 2025): Built a multi-agent LLM system (Python, CrewAI) that automated lead qualification: it matched LinkedIn users to the client products that suited them.
+- AI Research Intern, OSCOWL & Co, Hyderabad (Dec 2023 – May 2024): Built StreamLingo, a speech-to-speech translator. Whisper turns speech into text, Bark speaks the translation, and the voice approximates the original speaker's. My first real internship, and where I got hooked on research.
 
 ### Education
 
@@ -38,7 +38,7 @@ Contact: saieeshwar03@gmail.com. Write to me about agent systems, research colla
 
 - His current role is AI Engineer at Napkin Studio. The site does not give a start date.
 - The patent is an application that has been filed, not a granted patent.
-- CLAN and Chika are built with Shreyansh Soni. Solkeeper is built with yjay and ghostnet.
+- CLAN, Chika and VITT are built with Shreyansh Soni, Solkeeper with yjay and ghostnet, and Shellock in a team at Trinity. "My part" on a project is what he did himself.
 - Chika's 2,900+ figure counts APK downloads on GitHub, not users.
 - The 66x figure compares his layout engine with plain top-to-bottom ordering, on 16 two-column pages.
 - The site does not say whether he is looking for a new role. Ask him.
@@ -62,19 +62,19 @@ Markdown copies of the pages. Drop the final .md from a link to get the web page
 
 ## Papers, dissertation and patent application
 
-- [Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM](https://ieeexplore.ieee.org/abstract/document/11158940): IEEE ICCTDC 2025. First author, with Pranavesh Kumar Talupuri, Aarush Shivkumar and Beebi Naseeba. Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold and Brent oil prices, the blend beat each model on its own. DOI 10.1109/ICCTDC64446.2025.11158940.
+- [Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM](https://ieeexplore.ieee.org/abstract/document/11158940): IEEE ICCTDC 2025. First author, with Pranavesh Kumar Talupuri, Aarush Shivkumar and Beebi Naseeba. Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold prices, the blend's average error was 27% below the best single model's, and it came first on Brent oil too. DOI 10.1109/ICCTDC64446.2025.11158940.
 - [An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification](https://ieeexplore.ieee.org/abstract/document/10333321): IEEE CSITSS 2023. First author, with Sagar Dhanraj Pande. Tells whale, dolphin and porpoise species apart by their calls, using CNN and hybrid CRNN models on underwater recordings. DOI 10.1109/CSITSS60515.2023.10333321.
-- [Improvement of Image to Transcription Process for Documents](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf): MSc Dissertation (Distinction) · Trinity College Dublin 2026. Transcription tools often read straight across a two-column page, so the text comes out shuffled. This layout engine finds the columns and puts the lines back in order. Over 16 two-column pages it cut mean reading-order error 66x against plain top-to-bottom ordering. The measure is Average Relative Distance, how many places the average line sits from where it belongs: 22.49 down to 0.34. XY-cut, a classical method, scored 5.19. It comes with seanc-has, a correction tool tested with five historians and archivists using two standard usability questionnaires (SUS and PSSUQ). The test pages draw on the Virtual Record Treasury of Ireland.
+- [Improvement of Image to Transcription Process for Documents](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf): MSc Dissertation (Distinction) · Trinity College Dublin 2026. Transcription tools often read straight across a two-column page, so the text comes out shuffled. I built a layout engine that finds the columns and puts the lines back in order, with no training data and no GPU. Over 16 two-column pages it cut mean reading-order error 66x against plain top-to-bottom ordering. The measure is Average Relative Distance, how many places the average line sits from where it belongs: 22.49 down to 0.34. XY-cut, a classical method, scored 5.19. The source files had the same mistake in their own line order, so scoring against them would have rewarded broken output. I checked the columns on every test page by eye and built a new reference instead. I also built seanc-has, a desktop and browser tool for checking and correcting the result. Five historians and archivists tried it, with two standard usability questionnaires (SUS and PSSUQ). Four finished both tasks fully, and three said they would consider using it in their own work. The test pages draw on the Virtual Record Treasury of Ireland.
 - [Patent specification](https://saieeshward.github.io/assets/reports/patent-specification.pdf): A System and a Method for Classification of Marine Animal Species Using Deep Learning Techniques. Application No. 202341063223 · Filed Oct 6, 2023 · Indian Patent Office.
 
 ## Selected projects
 
-- [Solkeeper - Mars Outpost Game](https://randoms.games/mars/outpost/): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet.
-- [seanc-has - Fixes Shuffled Transcripts](https://saieeshward.github.io/seanc-has/): Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages. Code: https://github.com/saieeshward/Disseration
-- [CLAN - Agent Handoff Format](https://saieeshward.github.io/clan/): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. Code: https://github.com/saieeshward/clan
-- [Chika - Smart Comic Reader](https://saieeshward.github.io/chika.html): An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. Code: https://github.com/batunii/chika
-- [VITT - Very Interesting Transaction Tracking](https://saieeshward.github.io/vitt/): An expense tracker for people with money in more than one currency. No server and no bank logins: your data lives in a Google Sheet you own. Code: https://github.com/saieeshward/vitt
-- [Shellock CLI](https://github.com/saieeshward/Shellock): A command-line tool that sets up development environments, including projects with several modules. It writes a plan file before it acts, and can roll back.
+- [Solkeeper - Mars Outpost Game](https://randoms.games/mars/outpost/): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet. My part: the NASA rovers and the scan you run on them.
+- [seanc-has - Fixes Shuffled Transcripts](https://saieeshward.github.io/seanc-has/): Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back, with no training data and no GPU: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages. Code: https://github.com/saieeshward/Disseration
+- [CLAN - Agent Handoff Format](https://saieeshward.github.io/clan/): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. My part: the original spec, Rust SDK, CLI and desktop viewer. Code: https://github.com/saieeshward/clan
+- [Chika - Smart Comic Reader](https://saieeshward.github.io/chika.html): An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. My part: the iPhone version, coming soon, and moving the reading logic into a core both apps share. Code: https://github.com/batunii/chika
+- [VITT - Very Interesting Transaction Tracking](https://saieeshward.github.io/vitt/): An expense tracker for people with money in more than one currency. No server and no bank logins: your data lives in a Google Sheet you own. Built with Shreyansh Soni. Code: https://github.com/saieeshward/vitt
+- [Shellock CLI](https://github.com/saieeshward/Shellock): A command-line tool that sets up Python and Node projects from a plain-English description. It writes a plan file, runs nothing until you approve it, and can roll back. Team project at Trinity.
 
 ## Profiles
 
