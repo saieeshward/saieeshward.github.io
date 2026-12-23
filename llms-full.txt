@@ -271,7 +271,7 @@ PyTorch, NLP, Transformers, Deep Learning
 
 #### Lucene Search Engine
 
-A search engine in Java on Apache Lucene 9.9. Running several rewrites of each query and fusing the rankings lifted mean average precision by **38.6%** over a BM25 baseline (0.2652 to 0.3676, TREC evaluation). Built in a team of four.
+A search engine in Java on Apache Lucene 9.9. The final system runs five versions of each query, expands them and fuses the rankings. Mean average precision rose **38.6%** over a BM25 baseline (0.2652 to 0.3676, TREC evaluation). Built in a team of four.
 
 year: 2025 · status: shipped · stack: java
 
