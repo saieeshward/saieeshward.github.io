@@ -1,56 +1,80 @@
 # Sai Eeshwar D
 
-> AI Engineer at Napkin Studio in Dublin, Ireland. In his words: "I build AI systems and ship them. At Napkin Studio I work with the team on a platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin, with a dissertation worked on with the Virtual Record Treasury of Ireland. I also cooked brunch for a living."
+> Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds agent systems that people approve step by step. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
 
-This is his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. Contact: saieeshwar03@gmail.com.
+This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so "I" and "me" mean Sai.
 
-To read the whole site in one request, use [llms-full.txt](https://saieeshward.github.io/llms-full.txt). For structured data, use [resume.json](https://saieeshward.github.io/resume.json) (JSON Resume format) or the JSON-LD in each page.
+Contact: saieeshwar03@gmail.com. Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.
 
-Notes for accurate summaries:
+### Experience
+
+- AI Engineer, Napkin Studio, Dublin (Now): Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
+  - Shipped the redesigned Deck Maker. Agents draft the pitch deck with sourced market data, a person signs off at each of three gates, and a run costs about $1 in model spend.
+  - Built a brief generator with RAG. It turns loose client briefs into structured strategy briefs, grounded in award-winning case studies, with every claim cited.
+  - Cut the model price per token by about 60% by picking a model for each step and caching prompts. About 93% of input tokens came from cache in testing.
+  - Kept quality ahead of price. In side-by-side tests a cheaper model dropped about 75% of the extracted facts, so the stronger model stayed on that step.
+  - Changed how confidential client data reaches the models. Instead of redacting what must not be sent, an explicit allow-list says what may be.
+  - Built per-client workspaces with the team, with role-based access and version history, covered by 53 automated end-to-end tests.
+- Sous Chef, Koffee & Kale, Dublin (Part-time): Cooked brunch services of 100+ covers all the way through my MSc. Turns out a kitchen is a good place to think.
+- ML Research Intern, Virginia Tech India, Chennai (Mar – May 2025): Built classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a digital stethoscope for low-cost screening. In collaboration with IIT Madras.
+- Co-founder / Data Scientist, Syncwave Automation (Jan – Sep 2025): Co-founded the company and built the AI backend for a legal guidance platform.
+- Generative AI Intern, GoWarm, Hyderabad (Oct 2024 – Jan 2025): Automated lead qualification with a multi-agent LLM system (Python, CrewAI) that matched LinkedIn users to clients' products.
+- AI Research Intern, OSCOWL & Co, Hyderabad (Dec 2023 – May 2024): My first real internship, and where I got hooked on research. Built StreamLingo, which translates speech into speech using Whisper and Bark, in a voice that approximates the speaker's.
+
+### Education
+
+- Trinity College Dublin: MSc Computer Science (Intelligent Systems), 2025 to 2026. Distinction, Dublin, Ireland.
+- Vellore Institute of Technology: B.Tech Computer Science (AI & ML), 2021 to 2025. CGPA 8.72 / 10.
+- National Public School: CBSE XII: 92.4% · X: 91.4%, 2015 to 2020. Bangalore, India.
+
+### Skills
+
+- AI & Machine Learning: Deep Learning, LLM Optimization, RAG, Evals, Computer Vision, NLP, On-Device ML, Agent Systems
+- Systems & Engineering: Distributed Systems, Information Retrieval, Node.js, Knowledge Graphs, Product
+- Languages & Tools: Python, Go, Java, Rust, TypeScript, React, Kotlin, PyTorch, Apache Lucene, Altair
+- Creative: Video Editing, DaVinci Resolve, Data Visualization
+
+### Notes for accurate summaries
 
 - His current role is AI Engineer at Napkin Studio. The site does not give a start date.
 - The patent is an application that has been filed, not a granted patent.
 - CLAN and Chika are built with Shreyansh Soni. Solkeeper is built with yjay and ghostnet.
 - Chika's 2,900+ figure counts APK downloads on GitHub, not users.
+- The 66x figure compares his layout engine with plain top-to-bottom ordering, on 16 two-column pages.
 - The site does not say whether he is looking for a new role. Ask him.
 
 ## Pages
 
-- [Home](https://saieeshward.github.io/): Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds agent systems that people approve step by step. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
-- [Projects](https://saieeshward.github.io/projects.html): 20 projects by Sai Eeshwar D, AI Engineer: a file format for agent handoffs, an on-device comic reader, a layout engine for historical documents, a Mars game and more. Most link to code, a report or a live demo.
-- [Experience](https://saieeshward.github.io/experience.html): Where Sai Eeshwar D has worked and studied: AI Engineer at Napkin Studio in Dublin, research and AI internships in India, and an MSc in Computer Science with Distinction from Trinity College Dublin.
-- [Research and creative work](https://saieeshward.github.io/research.html): Research by Sai Eeshwar D: two first-author IEEE papers (identifying whale species by sound, and time series forecasting), an Indian patent application and an MSc dissertation with Distinction. Also plates from the kitchen and video edits.
-- [Contact](https://saieeshward.github.io/contact.html): Get in touch with Sai Eeshwar D, AI Engineer at Napkin Studio in Dublin. Email, LinkedIn, GitHub, X, Medium and resume.
-- [Chika for Android](https://saieeshward.github.io/chika.html): Download Chika, a comic reader for Android that takes you through each page panel by panel. It works fully offline. iOS coming soon to the App Store.
+Markdown copies of the pages. Drop the final .md from a link to get the web page.
+
+- [All pages in one file](https://saieeshward.github.io/llms-full.txt): The full text of the site.
+- [Home](https://saieeshward.github.io/index.html.md): Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds agent systems that people approve step by step. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
+- [Projects](https://saieeshward.github.io/projects.html.md): 20 projects by Sai Eeshwar D, AI Engineer: a file format for agent handoffs, a comic reader with 2,900+ APK downloads, a tool that fixes shuffled transcripts, a Mars game and more. Most link to code, a report or a live demo.
+- [Experience](https://saieeshward.github.io/experience.html.md): Where Sai Eeshwar D has worked and studied: AI Engineer at Napkin Studio in Dublin, research and AI internships in India, and an MSc in Computer Science with Distinction from Trinity College Dublin.
+- [Research and creative work](https://saieeshward.github.io/research.html.md): Research by Sai Eeshwar D: two first-author IEEE papers (identifying whale species by sound, and time series forecasting), an Indian patent application and an MSc dissertation with Distinction. Also plates from the kitchen and video edits.
+- [Contact](https://saieeshward.github.io/contact.html.md): Get in touch with Sai Eeshwar D, AI Engineer at Napkin Studio in Dublin. Email, LinkedIn, GitHub, X, Medium and resume.
+- [Chika for Android](https://saieeshward.github.io/chika.html.md): Download Chika, a comic reader for Android that takes you through each page panel by panel. It works fully offline. iOS coming soon to the App Store.
 
 ## Resume
 
 - [Resume, PDF](https://saieeshward.github.io/assets/reports/Resume_Sai_Eeshwar_D.pdf): One page.
 - [Resume, JSON](https://saieeshward.github.io/resume.json): The same career facts as this site, in the JSON Resume format.
 
-## Papers and dissertation
+## Papers, dissertation and patent application
 
-- [An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification](https://ieeexplore.ieee.org/abstract/document/10333321): IEEE CSITSS 2023, first author. DOI 10.1109/CSITSS60515.2023.10333321.
-- [Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM](https://ieeexplore.ieee.org/abstract/document/11158940): IEEE ICCTDC 2025, first author. DOI 10.1109/ICCTDC64446.2025.11158940.
-- [Improvement of Image to Transcription Process for Documents](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf): MSc Dissertation (Distinction) · Trinity College Dublin 2026. PDF.
+- [Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM](https://ieeexplore.ieee.org/abstract/document/11158940): IEEE ICCTDC 2025. First author, with Pranavesh Kumar Talupuri, Aarush Shivkumar and Beebi Naseeba. Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold and Brent oil prices, the blend beat each model on its own. DOI 10.1109/ICCTDC64446.2025.11158940.
+- [An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification](https://ieeexplore.ieee.org/abstract/document/10333321): IEEE CSITSS 2023. First author, with Sagar Dhanraj Pande. Tells whale, dolphin and porpoise species apart by their calls, using CNN and hybrid CRNN models on underwater recordings. DOI 10.1109/CSITSS60515.2023.10333321.
+- [Improvement of Image to Transcription Process for Documents](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf): MSc Dissertation (Distinction) · Trinity College Dublin 2026. Transcription tools often read straight across a two-column page, so the text comes out shuffled. This layout engine finds the columns and puts the lines back in order. Over 16 two-column pages it cut mean reading-order error 66x against plain top-to-bottom ordering. The measure is Average Relative Distance, how many places the average line sits from where it belongs: 22.49 down to 0.34. XY-cut, a classical method, scored 5.19. It comes with seanc-has, a correction tool tested with five historians and archivists using two standard usability questionnaires (SUS and PSSUQ). The test pages draw on the Virtual Record Treasury of Ireland.
 - [Patent specification](https://saieeshward.github.io/assets/reports/patent-specification.pdf): A System and a Method for Classification of Marine Animal Species Using Deep Learning Techniques. Application No. 202341063223 · Filed Oct 6, 2023 · Indian Patent Office.
 
 ## Selected projects
 
-- [Solkeeper - Mars Outpost Game](https://randoms.games/mars/outpost/): A 3D browser game built in two days: run a Mars outpost on real Jezero crater terrain and drive out to rovers meshed from NASA photos. Every fact names its NASA source. Built with yjay and ghostnet.
-- [Improvement of Image to Transcription Process for Documents](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf): MSc dissertation at Trinity College Dublin, worked on with the Virtual Record Treasury of Ireland. Transcription tools like Transkribus often read straight across two columns, so the lines come out shuffled. My layout engine reads PAGE XML, finds the columns with one of four strategies, and puts the lines back in order. On two-column pages it cut mean reading-order error 66x against plain top-to-bottom ordering (Average Relative Distance 22.49 to 0.34). It comes with seanc-has, a desktop and browser app for checking, correcting and exporting transcripts.
-- [CLAN - Agent Handoff Format](https://saieeshward.github.io/clan/): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Built with Shreyansh Soni. Backed by a €10,000 Enterprise Ireland Innovation Voucher.
-- [Chika - Smart Comic Reader](https://saieeshward.github.io/chika.html): Android comic reader that takes you through a page panel by panel, using a YOLO model that runs on the phone. 2,900+ APK downloads. iOS coming soon to the App Store. Built with Shreyansh Soni.
-- [VITT - Very Interesting Transaction Tracking](https://saieeshward.github.io/vitt/): Expense tracker for people with money in more than one currency. No server and no bank logins: the data lives in a Google Sheet you own.
-- [Shellock CLI](https://github.com/saieeshward/Shellock): Command-line tool that sets up development environments. It handles projects with several modules, writes a plan file before it acts, and can roll back.
-
-## Code
-
-- [Improvement of Image to Transcription Process for Documents](https://github.com/saieeshward/Disseration): On GitHub.
-- [CLAN - Agent Handoff Format](https://github.com/saieeshward/clan): On GitHub.
-- [Chika - Smart Comic Reader](https://github.com/batunii/chika): On GitHub.
-- [VITT - Very Interesting Transaction Tracking](https://github.com/saieeshward/vitt): On GitHub.
-- [Shellock CLI](https://github.com/saieeshward/Shellock): On GitHub.
+- [Solkeeper - Mars Outpost Game](https://randoms.games/mars/outpost/): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet.
+- [seanc-has - Fixes Shuffled Transcripts](https://saieeshward.github.io/seanc-has/): Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages. Code: https://github.com/saieeshward/Disseration
+- [CLAN - Agent Handoff Format](https://saieeshward.github.io/clan/): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. Code: https://github.com/saieeshward/clan
+- [Chika - Smart Comic Reader](https://saieeshward.github.io/chika.html): An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. Code: https://github.com/batunii/chika
+- [VITT - Very Interesting Transaction Tracking](https://saieeshward.github.io/vitt/): An expense tracker for people with money in more than one currency. No server and no bank logins: your data lives in a Google Sheet you own. Code: https://github.com/saieeshward/vitt
+- [Shellock CLI](https://github.com/saieeshward/Shellock): A command-line tool that sets up development environments, including projects with several modules. It writes a plan file before it acts, and can roll back.
 
 ## Profiles
 

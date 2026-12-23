@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Regenerate everything AI agents and crawlers read, from the HTML pages.
+"""Regenerate everything that is copied from the HTML pages.
 
     python3 tools/build_agent_files.py           write the files
     python3 tools/build_agent_files.py --check   exit 1 if any file is out of date
 
-Writes: llms.txt, llms-full.txt, resume.json, sitemap.xml, and the JSON-LD block
-between the jsonld markers in each page's <head>. Standard library only.
+Writes: llms.txt, llms-full.txt, resume.json, sitemap.xml, a markdown copy of each
+page (projects.html.md, ...), the JSON-LD block between the jsonld markers in each page's
+<head>, and the four Latest Work cards on the home page (the first four in projects.html).
+Standard library only.
+
+The copies are called projects.html.md and not projects.md on purpose: Jekyll, which
+GitHub Pages runs, could turn a projects.md into a second projects.html.
 
 The HTML pages are the single source. Edit the page, run this, commit both. If a
 fact is not on a page, it does not belong in these files. The only text written
@@ -24,14 +29,11 @@ PAGES = ["index", "projects", "experience", "research", "contact", "chika"]
 PERSON = SITE + "#person"
 WEBSITE = SITE + "#website"
 
-# Projects with a fact the owner still has to confirm. The pages keep their wording;
-# structured data leaves these parts out instead of repeating them as hard facts.
+# Tags kept to the page itself.
 SKIP_STACK = {"Shellock CLI": {"node.js"}}
-SKIP_DESCRIPTION = {"Cetacean Species Detection", "VISU-NG Robot", "V-SAT (1U CubeSat)", "CRISP", "Wav2Lip-HQ Inference"}
-
-# The short text drops what the 66x figure is measured against, so use the full text.
-USE_FULL_TEXT = {"Improvement of Image to Transcription Process for Documents"}
-# Kept off the resume on purpose (see CLAUDE.md), so kept out of resume.json too.
+# Listed as "contributor", not "creator": the card does not say who else worked on it.
+CONTRIBUTOR = {"Cetacean Species Detection", "VISU-NG Robot", "V-SAT (1U CubeSat)", "CRISP", "Wav2Lip-HQ Inference", "Shellock CLI"}
+# Kept off the PDF resume on purpose, so kept out of resume.json too.
 NOT_ON_RESUME = {"Solkeeper - Mars Outpost Game"}
 
 VOID = {"meta", "link", "img", "br", "hr", "input", "path", "rect", "circle", "ellipse", "polyline"}
@@ -115,7 +117,7 @@ def inline(n):
     for k in n.kids:
         if isinstance(k, str):
             out += k
-        elif hidden(k):
+        elif hidden(k) or (k.classes == ["text-accent"] and k.text() == "."):  # the dot that ends each heading
             continue
         elif k.tag == "a":
             label = squash(inline(k)) or k.attrs.get("aria-label", "")
@@ -146,11 +148,11 @@ def markdown(n, out, project=None):
             continue
         c = k.classes
         if k.attrs.get("id") == "latestWork":
-            out.append("(The project cards shown here are in the Projects section below.)")
+            out.append("\n".join(f"- **{p.one('h3').text()}**: {p.one('p').text()}" for p in k.all("div", "project-card")))
             continue
-        if hidden(k) or k.tag == "img" or k.attrs.get("role") == "img":
+        if hidden(k) or k.tag in {"img", "figure"} or k.attrs.get("role") == "img":
             continue
-        if {"social-icons", "filter-section", "scroll-hint", "strata", "comic", "creative-cta", "see-all-bar", "hero-actions"} & set(c):
+        if {"social-icons", "filter-section", "creative-cta", "see-all-bar", "hero-actions", "hero-greeting"} & set(c):
             continue
         if re.fullmatch(r"h[1-6]", k.tag):
             out.append("#" * (int(k.tag[1]) + 1) + " " + squash(inline(k)))
@@ -168,8 +170,9 @@ def markdown(n, out, project=None):
         elif "card-meta" in c:
             parts = [p for p in k.text().split(" · ") if not (p.startswith("stack: ") and p[7:] in SKIP_STACK.get(project, set()))]
             out.append(" · ".join(parts))
-        elif "stat-chips" in c:
-            out.append("\n".join(f"- {squash(inline(s))}" for s in k.all("span", "stat-chip")))
+        elif "receipt" in c:
+            out.append("Results, each linked to its details:")
+            out.append("\n".join(f"- [{a.text()}]({absolute(a.attrs['href'])})" for a in k.all("a")))
         elif "recipe-meta" in c:
             out.append("\n".join(f"- {i.one('span', 'meta-label').text()}: {i.one('span', 'meta-value').text()}" for i in k.all("div", "recipe-meta-item")))
         elif "contact-card-item" in c:
@@ -179,18 +182,18 @@ def markdown(n, out, project=None):
             out.append("\n".join(f"- [{a.text()}]({a.attrs['href']})" for a in k.all("a")))
         elif "ard" in c:
             out.append("\n".join(f"- {d.one('dt').text()}: {d.one('dd').text()}" for d in k.all("div")))
-        elif "gallery-strip" in c:
-            out.append("\n".join(f"- {alt}" for alt in dict.fromkeys(i.attrs["alt"] for i in k.all("img"))))
         elif {"project-links", "pub-actions", "feature3d-links", "cta-actions"} & set(c):
             if links_line(k):
                 out.append(links_line(k))
             elif k.text():
                 out.append(k.text())
         elif k.tag in {"ul", "ol"}:
-            mark = "1." if k.tag == "ol" else "-"
-            out.append("\n".join(f"{mark} {squash(inline(li))}" for li in k.kids if isinstance(li, Node)))
+            items = [squash(inline(li)) for li in k.kids if isinstance(li, Node)]
+            out.append("\n".join(f"{i}. {t}" if k.tag == "ol" else f"- {t}" for i, t in enumerate(items, 1)))
         elif k.tag == "summary":
             continue
+        elif "gallery-track" in c:
+            out.append("\n".join(f"- {i.attrs['alt']}" for i in k.all("img")))
         elif k.tag == "a" and any(x.tag in BLOCK for x in k.walk()):
             markdown(k, out)  # a whole card that is one link
             out[-1] = f"[{out[-1]}]({absolute(k.attrs['href'])})"
@@ -219,18 +222,19 @@ def read_projects(doc):
     items = []
     for item in doc["projects"].all("div", "project-item"):
         name = item.one("h3").text()
-        text = item.one("p").text()
+        text = " ".join(p.text() for p in item.all("p"))  # the lead, then .card-more
         built = re.search(r"Built with ([^.]+)\.", text)
         partners = re.split(r" and |, ", built.group(1)) if built and "IIT" not in built.group(1) else []
         items.append({
             "name": name,
-            "short": text if name in USE_FULL_TEXT else item.attrs.get("data-short") or text,
+            "short": item.one("p").text(),
+            "more": [p.text() for p in item.all("p", "card-more")],
             "text": text,
             "year": times(item)[0],
             "tags": [t.text() for t in item.one("div", "project-tags").all("span") if t.text().lower() not in SKIP_STACK.get(name, set())],
             "links": [(a.text(), absolute(a.attrs["href"])) for a in item.one("div", "project-links").all("a")],
             "partners": partners,
-            "group": bool(partners) or bool(re.search(r"\b(team of|Group|co-founded|IIT)\b", text)),
+            "group": name in CONTRIBUTOR or bool(re.search(r"\b(team of|Group|co-founded|IIT)\b", text)),
         })
     return items
 
@@ -244,10 +248,16 @@ def read_papers(doc):
                 "title": card.one("h3").text(),
                 "venue": card.one("div", "pub-venue").text(),
                 "authors": card.one("p", "pub-authors").text().replace(" (first author)", "").split(", "),
-                "doi": doi.text().replace("DOI: ", ""),
+                "doi": doi.text().replace("DOI: ", ""), "summary": card.one("p", "pub-summary").text(),
                 "url": card.one("a", "card-cta").attrs["href"],
             })
     return papers
+
+
+def byline(paper):
+    """Sai is first author of both papers; the page lists the others after him."""
+    others = paper["authors"][1:]
+    return "First author, with " + (", ".join(others[:-1]) + " and " + others[-1] if len(others) > 1 else others[0]) + "."
 
 
 def read_jobs(doc):
@@ -256,7 +266,7 @@ def read_jobs(doc):
     company, _, place = now.one("p", "featured-role-company").text().partition(" · ")
     jobs = [{
         "position": now.one("h3").text(), "name": company, "location": place, "dates": [], "current": True,
-        "summary": now.all("p")[1].text(), "highlights": [li.text() for li in now.all("li")],
+        "summary": now.all("p")[1].text(), "highlights": [li.text() for li in now.all("li")], "label": "Now",
     }]
     for item in page.all("div", "h-timeline-item"):
         company, _, place = item.one("p", "h-timeline-company").text().partition(" · ")
@@ -272,7 +282,7 @@ def read_skills(doc):
     for title in doc["experience"].all("h3", "skill-group-title"):
         tags = title.parent.one("div", "skill-tags")
         if tags and "Certifications" not in title.text():
-            groups.append((title.text(), [s.text() for s in tags.all("span")]))
+            groups.append((title.text(), [t for s in tags.all("span") for t in s.text().split(" · ")]))
     return groups
 
 
@@ -293,49 +303,73 @@ def read_contact(doc):
 
 
 # ---------- output files ----------
+def page_url(p):
+    return SITE + ("" if p == "index" else p + ".html")
+
+
 def llms_txt(doc, facts):
-    bio = doc["index"].one("p", "hero-bio").text()
-    contact = facts["contact"]
+    """The llmstxt.org format: details may use ### headings, and every ## section is a list of links."""
+    contact, jobs, schools = facts["contact"], facts["jobs"], facts["schools"]
     desc = {p: head(doc[p], "description") for p in PAGES}
+    names = {"index": "Home", "projects": "Projects", "experience": "Experience", "research": "Research and creative work", "contact": "Contact", "chika": "Chika for Android"}
     lines = [
         "# Sai Eeshwar D", "",
-        f"> AI Engineer at Napkin Studio in Dublin, Ireland. In his words: \"{bio}\"", "",
-        f"This is his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. Contact: {contact['email']}.", "",
-        "To read the whole site in one request, use [llms-full.txt](" + SITE + "llms-full.txt). For structured data, use [resume.json](" + SITE + "resume.json) (JSON Resume format) or the JSON-LD in each page.", "",
-        "Notes for accurate summaries:", "",
+        f"> {desc['index']}", "",
+        "This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so \"I\" and \"me\" mean Sai.", "",
+        f"Contact: {contact['email']}. {doc['index'].one('p', 'hero-ask').text()}", "",
+        "### Experience", "",
+    ]
+    for j in jobs:
+        lines.append(f"- {j['position']}, {j['name']}{', ' + j['location'] if j['location'] else ''} ({j['label']}): {j['summary']}")
+        lines += [f"  - {h}" for h in j["highlights"]]
+    lines += ["", "### Education", ""]
+    lines += [f"- {s['name']}: {s['degree']}, {s['dates'][0][:4]} to {s['dates'][1][:4]}. {s['note'].replace(' · ', ', ')}." for s in schools]
+    lines += ["", "### Skills", ""]
+    lines += [f"- {name}: {', '.join(tags)}" for name, tags in facts["skills"]]
+    lines += [
+        "", "### Notes for accurate summaries", "",
         "- His current role is AI Engineer at Napkin Studio. The site does not give a start date.",
         "- The patent is an application that has been filed, not a granted patent.",
         "- CLAN and Chika are built with Shreyansh Soni. Solkeeper is built with yjay and ghostnet.",
         "- Chika's 2,900+ figure counts APK downloads on GitHub, not users.",
+        "- The 66x figure compares his layout engine with plain top-to-bottom ordering, on 16 two-column pages.",
         "- The site does not say whether he is looking for a new role. Ask him.", "",
         "## Pages", "",
-        f"- [Home]({SITE}): {desc['index']}",
-        f"- [Projects]({SITE}projects.html): {desc['projects']}",
-        f"- [Experience]({SITE}experience.html): {desc['experience']}",
-        f"- [Research and creative work]({SITE}research.html): {desc['research']}",
-        f"- [Contact]({SITE}contact.html): {desc['contact']}",
-        f"- [Chika for Android]({SITE}chika.html): {desc['chika']}", "",
-        "## Resume", "",
+        "Markdown copies of the pages. Drop the final .md from a link to get the web page.", "",
+        f"- [All pages in one file]({SITE}llms-full.txt): The full text of the site.",
+    ]
+    lines += [f"- [{names[p]}]({SITE}{p}.html.md): {desc[p]}" for p in PAGES]
+    lines += [
+        "", "## Resume", "",
         f"- [Resume, PDF]({contact['resume']}): One page.",
         f"- [Resume, JSON]({SITE}resume.json): The same career facts as this site, in the JSON Resume format.", "",
-        "## Papers and dissertation", "",
+        "## Papers, dissertation and patent application", "",
     ]
     for p in facts["papers"]:
-        lines.append(f"- [{p['title']}]({p['url']}): {p['venue']}, first author. DOI {p['doi']}.")
-    thesis = facts["thesis"]
-    lines.append(f"- [{thesis['title']}]({thesis['url']}): {thesis['venue']}. PDF.")
-    lines.append(f"- [Patent specification]({facts['patent']['url']}): {facts['patent']['title']}. {facts['patent']['meta']}.")
+        lines.append(f"- [{p['title']}]({p['url']}): {p['venue']}. {byline(p)} {p['summary']} DOI {p['doi']}.")
+    thesis, patent = facts["thesis"], facts["patent"]
+    lines.append(f"- [{thesis['title']}]({thesis['url']}): {thesis['venue']}. {thesis['summary']}")
+    lines.append(f"- [Patent specification]({patent['url']}): {patent['title']}. {patent['meta']}.")
     lines += ["", "## Selected projects", ""]
     for p in facts["projects"][:6]:
-        lines.append(f"- [{p['name']}]({p['links'][0][1]}): {p['short']}")
-    lines += ["", "## Code", ""]
-    for p in facts["projects"]:
-        for label, url in p["links"] if p["name"] not in SKIP_DESCRIPTION else []:
-            if url.startswith("https://github.com/"):
-                lines.append(f"- [{p['name']}]({url}): On GitHub.")
+        code = next((u for _, u in p["links"] if u.startswith("https://github.com/")), None)
+        lines.append(f"- [{p['name']}]({p['links'][0][1]}): {p['short']}" + (f" Code: {code}" if code and code != p["links"][0][1] else ""))
     lines += ["", "## Profiles", ""]
     lines += [f"- [{name}]({url})" for name, url in contact["profiles"]]
     return "\n".join(lines) + "\n"
+
+
+def page_markdown(doc, p):
+    blocks = []
+    markdown(doc[p].one("main"), blocks)
+    at = next(i for i, b in enumerate(blocks) if b.startswith("## "))
+    blocks.insert(at + 1, f"Source: {page_url(p)}")
+    return blocks
+
+
+def page_file(doc, p):
+    """One page on its own: its title is the only #."""
+    return "\n\n".join(b[1:] if re.match(r"#{2,} ", b) else b for b in page_markdown(doc, p)) + "\n"
 
 
 def llms_full(doc):
@@ -344,12 +378,9 @@ def llms_full(doc):
         f"> Every page of {SITE} as markdown, generated from the HTML. Overview and links: {SITE}llms.txt",
     ]
     for p in PAGES:
-        blocks = []
-        markdown(doc[p].one("main"), blocks)
+        blocks = page_markdown(doc, p)
         if p == "index":  # the h1 is his name; the section title should say which page this is
             blocks = ["## Home"] + ["**Sai Eeshwar D**" if b == "## Sai Eeshwar D" else b for b in blocks]
-        at = next(i for i, b in enumerate(blocks) if b.startswith("## "))
-        blocks.insert(at + 1, f"Source: {SITE}{'' if p == 'index' else p + '.html'}")
         out += blocks
     return "\n\n".join(out) + "\n"
 
@@ -390,7 +421,7 @@ def resume_json(doc, facts):
             "image": SITE + "assets/profile.jpg",
             "email": contact["email"],
             "url": SITE,
-            "summary": doc["index"].one("p", "hero-bio").text(),
+            "summary": " ".join(doc["index"].one("p", c).text() for c in ("hero-bio", "hero-ask")),
             "location": {"city": "Dublin", "countryCode": "IE"},
             "profiles": [{"network": n.replace("X / Twitter", "X"), "username": u.rstrip("/").split("/")[-1].lstrip("@"), "url": u} for n, u in contact["profiles"]],
         },
@@ -399,11 +430,11 @@ def resume_json(doc, facts):
         "certificates": [{"name": c.text()} for c in doc["experience"].all("div", "cert-item")],
         "publications": [{
             "name": p["title"], "publisher": p["venue"], "releaseDate": p["venue"][-4:], "url": p["url"],
-            "summary": f"First author. DOI {p['doi']}.",
+            "summary": f"{byline(p)} {p['summary']} DOI {p['doi']}.",
         } for p in facts["papers"]],
         "skills": [{"name": name, "keywords": tags} for name, tags in facts["skills"]],
         "projects": [{
-            "name": p["name"], "description": p["short"], "keywords": p["tags"], "startDate": p["year"], "url": p["links"][0][1],
+            "name": p["name"], "description": p["short"], **({"highlights": p["more"]} if p["more"] else {}), "keywords": p["tags"], "startDate": p["year"], "url": p["links"][0][1],
         } for p in chosen] + [{
             "name": patent["title"], "description": f"{patent['summary']} {patent['meta']}.", "startDate": patent["date"],
             "url": patent["url"], "type": "patent application",
@@ -414,7 +445,7 @@ def resume_json(doc, facts):
 
 
 def sitemap():
-    urls = [SITE + ("" if p == "index" else p + ".html") for p in PAGES] + [SITE + "seanc-has/"]
+    urls = [page_url(p) for p in PAGES] + [SITE + "seanc-has/"]
     body = "\n".join(f"  <url><loc>{escape(u)}</loc></url>" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
@@ -450,10 +481,10 @@ def person_full(doc, facts):
 
 
 def people(p):
-    """creator when the card names everyone; contributor when it only says it was a team, or credit is still open."""
+    """creator when the card names everyone; contributor when it does not."""
     if p["partners"]:
         return {"creator": [person_ref()] + [{"@type": "Person", "name": n} for n in p["partners"]]}
-    if p["group"] or p["name"] in SKIP_DESCRIPTION or p["name"] in SKIP_STACK:
+    if p["group"]:
         return {"contributor": person_ref()}
     return {"creator": person_ref()}
 
@@ -461,8 +492,7 @@ def people(p):
 def project_node(p):
     code = next((u for _, u in p["links"] if u.startswith("https://github.com/")), None)
     node = {"@type": "SoftwareSourceCode" if code else "CreativeWork", "name": p["name"], **people(p), "keywords": ", ".join(p["tags"])}
-    if p["name"] not in SKIP_DESCRIPTION:
-        node["description"] = p["short"]
+    node["description"] = p["short"]
     if code:
         node["codeRepository"] = code
     if p["links"]:
@@ -474,7 +504,7 @@ def paper_node(p):
     return {
         "@type": "ScholarlyArticle", "name": p["title"], "headline": p["title"],
         "author": [person_ref() if a == "Sai Eeshwar D" else {"@type": "Person", "name": a} for a in p["authors"]],
-        "datePublished": p["venue"][-4:],
+        "datePublished": p["venue"][-4:], "description": p["summary"],
         "isPartOf": {"@type": "CreativeWork", "name": p["venue"]},
         "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": p["doi"]},
         "sameAs": "https://doi.org/" + p["doi"], "url": p["url"],
@@ -482,7 +512,7 @@ def paper_node(p):
 
 
 def jsonld(page, doc, facts):
-    url = SITE + ("" if page == "index" else page + ".html")
+    url = page_url(page)
     title = squash(doc[page].one("title").text_raw())
     base = {"@id": url, "url": url, "name": title, "description": head(doc[page], "description"),
             "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": WEBSITE, "name": "Sai Eeshwar D", "url": SITE}}
@@ -534,28 +564,51 @@ def with_jsonld(source, graph):
     return done
 
 
+def with_latest(home, projects):
+    """Copy the first four project cards onto the home page, so the two can not drift.
+    There they are far down the page, so every picture loads lazily."""
+    cards = re.findall(r'^ {8}<div class="col-md-6 col-lg-4 mb-4 project-item".*?^ {8}</div>\n', projects, flags=re.S | re.M)[:4]
+    cards = [re.sub(r'<div class="[^"]*"[^>]*>', '<div class="col-md-6 col-lg-3 mb-4">', c, count=1).replace('fetchpriority="high"', 'loading="lazy"') for c in cards]
+    done, count = re.subn(r"(<!-- latest:start.*?-->\n).*?( *<!-- latest:end -->)", lambda m: m.group(1) + "".join(cards) + m.group(2), home, flags=re.S)
+    assert count == 1 and len(cards) == 4, "latest markers or cards missing"
+    return done
+
+
+def missing_icons(source):
+    """Icons a page or script asks for that css/icons.css does not draw."""
+    text = "".join(source.values()) + "".join(f.read_text(encoding="utf-8") for f in (ROOT / "js").glob("*.js"))
+    drawn = set(re.findall(r"^\.(fa-[\w-]+) \{", (ROOT / "css/icons.css").read_text(encoding="utf-8"), flags=re.M))
+    return sorted(set(re.findall(r"\bfa[srb] (fa-[\w-]+)", text)) - drawn)
+
+
 def main():
     source, doc = load()
+    source["index"] = with_latest(source["index"], source["projects"])
+    doc["index"] = Tree(source["index"]).root
     research = doc["research"].one("main")
     patent = research.one("a", "patent-card")
-    thesis = next(c for c in research.all("div", "pub-card") if c.one("p", "pub-summary"))
+    thesis = next(c for c in research.all("div", "pub-card") if c.attrs.get("id") == "dissertation")
     article = next(a for a in research.all("a", "pub-card"))
     facts = {
         "projects": read_projects(doc), "papers": read_papers(doc), "jobs": read_jobs(doc), "skills": read_skills(doc),
         "schools": read_schools(doc), "contact": read_contact(doc),
         "patent": {"title": patent.one("h3").text(), "meta": patent.one("p", "patent-meta").text(), "date": times(patent)[0],
                    "number": patent.one("strong").text(), "summary": patent.one("div", "patent-body").all("p")[1].text(), "url": absolute(patent.attrs["href"])},
-        "thesis": {"title": thesis.one("h3").text(), "venue": thesis.one("div", "pub-venue").text(), "summary": thesis.one("p", "pub-summary").text(),
+        "thesis": {"title": thesis.one("h3").text(), "venue": thesis.one("div", "pub-venue").text(), "summary": " ".join(p.text() for p in thesis.all("p", "pub-summary")),
                    "url": absolute(thesis.one("a").attrs["href"])},
         "article": {"title": article.one("h3").text(), "url": article.attrs["href"]},
     }
     files = {"llms.txt": llms_txt(doc, facts), "llms-full.txt": llms_full(doc), "resume.json": resume_json(doc, facts), "sitemap.xml": sitemap()}
     for p in PAGES:
+        files[f"{p}.html.md"] = page_file(doc, p)
         files[f"{p}.html"] = with_jsonld(source[p], jsonld(p, doc, facts))
     stale = [n for n, text in files.items() if not (ROOT / n).exists() or (ROOT / n).read_text(encoding="utf-8") != text]
+    icons = missing_icons(source)
+    if icons:
+        print("Not in css/icons.css, so they show as nothing: " + ", ".join(icons))
     if "--check" in sys.argv:
         print("Out of date: " + ", ".join(stale) if stale else "All agent files match the pages.")
-        return 1 if stale else 0
+        return 1 if stale or icons else 0
     for n in stale:
         (ROOT / n).write_text(files[n], encoding="utf-8")
     print("Updated: " + ", ".join(stale) if stale else "Nothing to update.")
