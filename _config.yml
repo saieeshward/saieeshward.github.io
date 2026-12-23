@@ -1,0 +1,7 @@
+# GitHub Pages passes the site through Jekyll. The pages are plain HTML, so this file only
+# keeps working notes and tools off the public site, and serves the .md files as written.
+exclude:
+  - CLAUDE.md
+  - tools
+optional_front_matter:
+  enabled: false
