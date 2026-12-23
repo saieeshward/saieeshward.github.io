@@ -29,12 +29,13 @@ projects.html      Projects grid + filter tags
 experience.html    Featured current role + work timeline, education, skills, certifications
 research.html      Patent, publications, articles, dish gallery, video portfolio
 contact.html       Contact card + social grid
-404.html           Not-found page (terminal-styled, standalone: loads only style.css)
+404.html           Not-found page (a kitchen docket: the missing address is "86'd"; root-relative paths; loads style.css + components.js for the theme)
 robots.txt, sitemap.xml
 css/style.css      All styling (single file)
 js/components.js   Shared navbar + footer (getNavbar / getFooter), edit once, applies everywhere
 js/main.js         Page scripts (typed.js init, etc.)
 js/neural-bg.js    Faint node-mesh canvas behind the home hero (index.html only)
+js/scroll3d.js     Scroll progress (--p, 0 to 1) for the 3D scenes on index.html and chika.html
 images/            Dish photos (IMG_*.JPG)
 assets/            profile.jpg (og/twitter image), contact.jpg, setup.jpg, favicon.svg, reports/ (PDFs, decks, interactive html)
 vendor/            bootstrap, jquery, typed.js
@@ -60,7 +61,7 @@ vendor/            bootstrap, jquery, typed.js
 
 ## Projects page (projects.html)
 Filter categories (data-category / data-filter): `ai`, `systems`, `creative`, `hardware` (+ `all`).
-Badges: `badge-current` (In Progress), `badge-live` (Live), `badge-published` (Published). Subtitle: "Things I've built and shipped. Most link to code, a report, or a live demo."
+Badges: `badge-current` (In Progress), `badge-live` (Live), `badge-published` (Published). Subtitle: "Things I've built, newest first. Most link to code, a report or a live demo."
 Add-a-project template is in an HTML comment at the bottom of the project grid.
 
 Current projects (newest first):
@@ -91,7 +92,7 @@ Current projects (newest first):
 - **Patent application (filed, NOT issued/granted; never write "Issued"):** Application No. 202341063223, "A System and a Method for Classification of Marine Animal Species Using Deep Learning Techniques" (Indian Patent Office, filed Oct 6, 2023). Shown as "Application No. 202341063223 &middot; Filed Oct 6, 2023 &middot; Indian Patent Office".
 - **IEEE CSITSS 2023:** Cetacean Family Species Detection (CRNN architecture, not RCNN). DOI 10.1109/CSITSS60515.2023.10333321
 - **IEEE ICCTDC 2025:** Hybrid Time Series Forecasting with ARIMA, ESN, LSTM. DOI 10.1109/ICCTDC64446.2025.11158940
-- **MSc Dissertation (TCD 2026, supervisor Declan O'Sullivan):** "Improvement of Image to Transcription Process for Documents". PDF at `assets/reports/image-to-transcription-dissertation.pdf`. Shown on research.html under its own "MSc Dissertation (Distinction)" label, not as a publication. Card CTA: "Read the Dissertation". NOT an LLM-vs-CNN study: it is a geometric reading-order engine (4 column-detection strategies) + seanc-has review app.
+- **MSc Dissertation (TCD 2026, supervisor Declan O'Sullivan):** "Improvement of Image to Transcription Process for Documents". PDF at `assets/reports/image-to-transcription-dissertation.pdf`. Shown on research.html under its own "MSc Dissertation (Distinction)" label, not as a publication. Card CTAs: "Read the dissertation (PDF)" and "Try the tool". NOT an LLM-vs-CNN study: it is a geometric reading-order engine (4 column-detection strategies) + seanc-has review app.
 - **Article:** "Tithe" on Medium.
 - Dish gallery (`images/`), video portfolio (Google Drive embeds, DaVinci Resolve).
 
@@ -119,9 +120,9 @@ Rust, TypeScript, React, Kotlin, Evals (alongside RAG), Agent Systems, On-Device
 Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy of Computing using Python, Programming For Everybody (Python), Python Data Structures, the unnamed IBM Certification.
 
 ## Copy notes
-- Hero status line: "AI Engineer @ Napkin Studio". Typed strings: an AI Engineer, an ML Researcher, an Agent Builder, a Video Editor.
+- Hero status line: "AI Engineer @ Napkin Studio &middot; Dublin". Typed strings: an AI Engineer, an ML Researcher, an Agent Builder, a Video Editor.
 - Recipe: serves "Teams who ship"; currently "AI Engineer @ Napkin Studio"; closing "Plate it up. Code on GitHub, papers on IEEE Xplore, food on the plate. Serve warm."
-- Contact page: "Currently" uses `fa-briefcase`; subtitle "Always up for a chat. Pick a channel."
+- Contact page: "Currently" uses `fa-briefcase`; title "Get in Touch", subtitle "Research collaborations, agent systems, product ideas, or just coffee in Dublin. Pick a channel.", and a Resume row.
 
 
 ## Nov 2026 round 2 changes
@@ -149,3 +150,14 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **Round 6 (Nov 23 2026, owner-confirmed facts):** Napkin cost is a ~60% lower PER-TOKEN model price (not a measured per-call bill), ~93% cache figure is "in testing". Napkin role worded as building the studio OS with the team, not "lead product". Wav2Lip-HQ moved off GoWarm (undergrad project). OSCOWL title "AI Research Intern", StreamLingo only. Heart murmur: 5 classes (normal + 4 valve conditions) on the PUBLIC Yaseen et al. 2018 1,000-recording dataset (not collected by Sai), no accuracy. Syncwave title stays "Co-founder and Data Scientist". The Napkin award-library figures stay off the site and resume. Public resume `assets/reports/Resume_Sai_Eeshwar_D.pdf` is now built by `PUBLIC=1 python3 resumes/src/general.py` (A4, 10.2pt) then soffice (no phone, no job-search line, Napkin date "Present"); delete the intermediate .docx so it is not published.
 - **Solkeeper (Nov 23 2026):** described as "built in two days", no hackathon or Space Apps mention (owner). Added as the newest card (top of projects.html, Live badge, data-cta "Play it online", link https://randoms.games/mars/outpost/, page title "Solkeeper"). Spotify Viz moved into Earlier work (now 14) to keep 6 cards in the main grid. Home fallback cards updated. Team credit: "Built with yjay and ghostnet" (owner-confirmed handles; keep on card, home fallback and data-short). Any Space Apps result is unconfirmed; don't add one. Portfolio only: Solkeeper is deliberately NOT on the resume.
 - **Review (Nov 23 2026):** owner keeps the portfolio skills lists as they are (Go, Java, Distributed Systems, Evals stay; the resume differs on purpose). Wav2Lip card no longer claims "Productionised" or 30 FPS / 4K (unverified). Experience order (Virginia Tech above Syncwave) is fine as is. Contact social grid is 2x2; gallery photos have descriptive alt text.
+
+## Dec 2026: wording, 3D scroll scenes, personality
+- **Wording pass** for recruiters: same facts, plainer sentences. "First author" is stated on both IEEE papers (author order, and the resume says so). "Patent" is now "patent application" everywhere. Lucene says "Built in a team of four" and Fencer-PRO says "Group" (both from their reports).
+- **3D scenes** (`[data-scroll3d]`): `js/scroll3d.js` only sets `--p`; all motion is CSS `calc()` on transform and opacity, under "SCROLL 3D SCENES" in style.css. Default `--p: 1` is the finished state, shown with no JS and under reduced motion. `data-from` / `data-to` = where the element's centre sits in the window (fraction of height) at the start and end.
+  1. `.strata` (home hero): the portrait with four layers behind it, oldest at the back: whale songs 2023, heartbeats 2025, brunch orders (no date, on purpose), handwriting 2026.
+  2. `.folio` (home, Research): a two-column page whose line numbers flip from read-across to read-down, after Figure 6.1 of the dissertation. The plain-language "about 22 places" / "a third of one" comes from the dissertation's own reading of ARD (section 6.3).
+  3. `.comic` (chika.html): a five-panel strip, drawn as inline SVG, whose panels lift one at a time.
+- **Footer theme button:** "Served in mint today. Send it back, try another colour" steps through SITE_THEMES. The local-only picker is unchanged.
+- **No JavaScript:** each page has a `<noscript>` nav (the navbar and footer are written by JS), and the hero role is in the markup.
+- `--text-muted` was lightened to #858585 so small text passes contrast on the dark cards.
+- Keep the hero buttons: projects, resume, contact.
