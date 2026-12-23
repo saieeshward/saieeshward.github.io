@@ -582,7 +582,7 @@ def missing_icons(source):
 
 
 def unclean_photos():
-    """Photos are committed without the place, date and device a phone adds. Rotate before stripping, or some turn sideways."""
+    """Photos are committed without camera metadata. Rotate before stripping, or some turn sideways."""
     found = []
     for f in sorted(f for d in ("images", "assets") for f in (ROOT / d).rglob("*") if f.suffix.lower() in (".jpg", ".jpeg")):
         exif = f.read_bytes().partition(b"Exif\0\0")[2]
