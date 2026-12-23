@@ -2519,3 +2519,27 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   }
   .fade-up { opacity: 1 !important; transform: none !important; }
 }
+
+/* ===== WORDING HELPERS ===== */
+.role-points { margin: 0; padding: 0; list-style: none; max-width: 74ch; }
+.role-points li {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.role-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.role-points strong { color: var(--text-primary); font-weight: 600; }
+.pub-card .pub-summary { color: var(--text-secondary); line-height: 1.65; margin: 0.5rem 0 0; max-width: 80ch; }
+.hero-actions { flex-wrap: wrap; }
+.hero-actions .btn { padding-left: 1.4rem; padding-right: 1.4rem; }

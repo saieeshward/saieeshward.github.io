@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="description" content="Projects by Sai Eeshwar D: a multi-currency expense tracker, an agent handoff file format, an on-device comic reader, an MSc dissertation on OCR reading order, and more. Most link to code, a report, or a live demo." />
+  <meta name="description" content="20 projects by Sai Eeshwar D, AI Engineer: a file format for agent handoffs, an on-device comic reader, a layout engine for historical documents, a Mars game and more. Most link to code, a report or a live demo." />
   <meta property="og:title" content="Projects - Sai Eeshwar D" />
-  <meta property="og:description" content="Things built and shipped by Sai Eeshwar D: AI and ML, developer tooling, systems, and creative projects." />
+  <meta property="og:description" content="AI, systems, creative and hardware projects by Sai Eeshwar D. Most link to code, a report or a live demo." />
   <meta property="og:image" content="https://saieeshward.github.io/assets/profile.jpg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://saieeshward.github.io/assets/profile.jpg" />
@@ -26,7 +26,7 @@
   <section class="page-header">
     <div class="container">
       <h1 class="page-title fade-up">Projects<span class="text-accent">.</span></h1>
-      <p class="page-subtitle fade-up">Things I've built and shipped. Most link to code, a report, or a live demo.</p>
+      <p class="page-subtitle fade-up">Things I've built, newest first. Most link to code, a report or a live demo.</p>
     </div>
   </section>
 
@@ -49,12 +49,12 @@
       <div class="row project-grid">
 
         <!-- 2026 - Solkeeper (Mars outpost game, built in two days) -->
-        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="creative" data-label="Game" data-short="Browser 3D game built in two days: a Mars outpost on real Jezero crater terrain, with rovers meshed from NASA photos. Every fact names its NASA source. Built with yjay and ghostnet.">
+        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="creative" data-label="Game" data-short="A 3D browser game built in two days: run a Mars outpost on real Jezero crater terrain and drive out to rovers meshed from NASA photos. Every fact names its NASA source. Built with yjay and ghostnet.">
           <div class="project-card">
             <img class="project-thumb" src="images/projects/solkeeper.jpg" alt="Solkeeper title screen: a Mars outpost on red terrain" loading="lazy" width="800" height="450" />
             <span class="badge badge-live">Live</span>
             <h4>Solkeeper - Mars Outpost Game</h4>
-            <p>Browser 3D game built in <strong>two days</strong>: keep a Mars outpost alive for five sols, drive a rover to machines NASA left on Mars, scan them and learn what each one teaches. The rovers are <strong>3D meshes generated from NASA photos</strong> and scaled to NASA's published dimensions. The ground is <strong>real Jezero crater terrain</strong>, streamed from a 1.8 GB NASA/USGS elevation map (about 6 MB fetched), and the Earth to Mars signal delay is computed from planet positions, matching NASA JPL Horizons. <strong>Every fact on screen names its NASA source.</strong> Plain three.js, runs on a school Chromebook. Built with <strong>yjay</strong> and <strong>ghostnet</strong>.</p>
+            <p>A 3D browser game built in <strong>two days</strong>. Keep a Mars outpost alive for five sols, drive a rover out to the machines NASA left behind, and scan them to learn what each one teaches. The rovers are <strong>3D meshes generated from NASA photos</strong> and scaled to NASA's published dimensions. The ground is <strong>real Jezero crater terrain</strong>, streamed from a 1.8 GB NASA/USGS elevation map (the browser fetches about 6 MB). The Earth to Mars signal delay is computed from planet positions and matches NASA JPL Horizons. <strong>Every fact on screen names its NASA source.</strong> Plain three.js, runs on a school Chromebook. Built with <strong>yjay</strong> and <strong>ghostnet</strong>.</p>
             <div class="card-meta">year: 2026 &middot; status: live &middot; stack: three.js</div>
             <div class="project-tags">
               <span>three.js</span><span>WebGL</span><span>3D Meshes</span><span>NASA Data</span><span>Geospatial</span><span>Game Design</span>
@@ -66,12 +66,12 @@
         </div>
 
         <!-- 2026 - MSc Dissertation (TCD, submitted) -->
-        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="ai" data-label="MSc Dissertation" data-cta2="Use the tool" data-cta2-href="seanc-has/" data-short="Worked on with the Virtual Record Treasury of Ireland. A geometric layout engine that cuts reading-order error 66x on two-column pages.">
+        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="ai" data-label="MSc Dissertation" data-cta2="Use the tool" data-cta2-href="seanc-has/" data-short="Transcription tools often shuffle the lines of two-column pages. This layout engine puts them back in order, with 66x less reading-order error on two-column pages. Worked on with the Virtual Record Treasury of Ireland.">
           <div class="project-card">
             <img class="project-thumb" src="images/projects/seanchas.jpg" alt="seanc-has, the transcript review tool built for the dissertation" loading="lazy" width="800" height="450" />
             <span class="badge badge-live">Live</span>
             <h4>Improvement of Image to Transcription Process for Documents</h4>
-            <p>MSc dissertation at Trinity College Dublin, worked on with the <strong>Virtual Record Treasury of Ireland</strong>. Transcription tools like Transkribus often <strong>interleave lines across columns</strong>. A geometric layout engine reads PAGE XML, detects columns with one of four strategies, and cuts mean reading-order error <strong>66x</strong> (Average Relative Distance 22.49 to 0.34) on two-column pages. Ships with <strong>seanc-has</strong>, a desktop and browser app for reviewing and exporting corrected transcripts.</p>
+            <p>MSc dissertation at Trinity College Dublin, worked on with the <strong>Virtual Record Treasury of Ireland</strong>. Transcription tools like Transkribus often read <strong>straight across two columns</strong>, so the lines come out shuffled. My layout engine reads PAGE XML, finds the columns with one of four strategies, and puts the lines back in order. On two-column pages it cut mean reading-order error <strong>66x</strong> against plain top-to-bottom ordering (Average Relative Distance 22.49 to 0.34). It comes with <strong>seanc-has</strong>, a desktop and browser app for checking, correcting and exporting transcripts.</p>
             <div class="card-meta">year: 2026 &middot; status: shipped &middot; stack: python</div>
             <div class="project-tags">
               <span>Python</span><span>Layout Analysis</span><span>OCR / HTR</span><span>PAGE XML</span><span>Human-in-the-Loop</span>
@@ -86,11 +86,11 @@
         </div>
 
         <!-- 2026 - CLAN (agent-to-agent handoff file format) -->
-        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="systems" data-short="Open file format for agent-to-agent handoffs. Built with Shreyansh Soni. Backed by a &euro;10,000 Enterprise Ireland Innovation Voucher.">
+        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="systems" data-short="An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Built with Shreyansh Soni. Backed by a &euro;10,000 Enterprise Ireland Innovation Voucher.">
           <div class="project-card">
             <img class="project-thumb" src="images/projects/clan.jpg" alt="CLAN website hero with an agent handoff graph" loading="lazy" width="800" height="450" />
             <h4>CLAN - Agent Handoff Format</h4>
-            <p>An open file format for <strong>agent-to-agent handoffs</strong>. A <strong>.clan</strong> file is a ZIP carrying the task spec, decision history, and provenance, so a fresh agent continues with no briefing. Rust CLI + SDK, model and framework agnostic. Built with <strong>Shreyansh Soni</strong>. Backed by a <strong>&euro;10,000 Enterprise Ireland Innovation Voucher</strong>.</p>
+            <p>An open file format for <strong>handing work from one AI agent to another</strong>. A <strong>.clan</strong> file is a ZIP that carries the task spec, the decision history and a record of who changed what, so a fresh agent can carry on without a briefing. Comes with a Rust CLI and SDK, and works with any model or framework. Built with <strong>Shreyansh Soni</strong>. Backed by a <strong>&euro;10,000 Enterprise Ireland Innovation Voucher</strong>.</p>
             <div class="card-meta">year: 2026 &middot; status: active &middot; stack: rust</div>
             <div class="project-tags">
               <span>Rust</span><span>AI Agents</span><span>Multi-Agent</span><span>File Format</span><span>CLI</span>
@@ -103,11 +103,11 @@
         </div>
 
         <!-- 2026 - Chika (panel-by-panel comic reader) -->
-        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="ai" data-short="Android comic reader that walks you through a page panel by panel with an on-device YOLO model. iOS coming soon to the App Store. Built with Shreyansh Soni.">
+        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="ai" data-short="Android comic reader that takes you through a page panel by panel, using a YOLO model that runs on the phone. 2,900+ APK downloads. iOS coming soon to the App Store. Built with Shreyansh Soni.">
           <div class="project-card">
             <img class="project-thumb" src="images/projects/chika.jpg" alt="Chika detecting comic panels and showing them in reading order on a phone" loading="lazy" width="800" height="450" />
             <h4>Chika - Smart Comic Reader</h4>
-            <p>Android comic reader (Chitra Katha) that walks you through a page <strong>panel by panel</strong>. <strong>iOS version coming soon to the App Store.</strong> An <strong>on-device YOLO model</strong> detects panels and speech balloons fully offline. Reads CBZ, CBR, and RAR5. Built with <strong>Shreyansh Soni</strong>. <strong>2,900+ APK downloads</strong> on GitHub.</p>
+            <p>Android comic reader (short for Chitra Katha) that takes you through a page <strong>panel by panel</strong>, instead of pinching and zooming around it. A <strong>YOLO model on the phone</strong> finds the panels and speech balloons, fully offline. Reads CBZ, CBR and RAR5. <strong>2,900+ APK downloads</strong> on GitHub. <strong>iOS version coming soon to the App Store.</strong> Built with <strong>Shreyansh Soni</strong>.</p>
             <div class="card-meta">year: 2026 &middot; status: active &middot; stack: kotlin</div>
             <div class="project-tags">
               <span>Kotlin</span><span>Android</span><span>On-Device ML</span><span>YOLO</span><span>Computer Vision</span>
@@ -121,12 +121,12 @@
         </div>
 
         <!-- 2026 - VITT (multi-currency expense tracker, KMP) -->
-        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="systems" data-short="Multi-currency expense tracker in Kotlin Multiplatform. No backend: your own Google Sheet is the database.">
+        <div class="col-md-6 col-lg-4 mb-4 project-item" data-category="systems" data-short="Expense tracker for people with money in more than one currency. No server and no bank logins: the data lives in a Google Sheet you own.">
           <div class="project-card">
             <img class="project-thumb" src="images/projects/vitt.jpg" alt="VITT website hero with a multi-currency illustration" loading="lazy" width="800" height="450" />
             <span class="badge badge-current">In Progress</span>
             <h4>VITT - Very Interesting Transaction Tracking</h4>
-            <p>Open-source <strong>multi-currency</strong> expense and net-worth tracker. No rate blending, no backend, no bank logins: your data lives in a <strong>Google Sheet you own</strong>, synced through an <strong>append-only event log</strong> so offline edits merge cleanly. Android + iOS from one Kotlin Multiplatform codebase.</p>
+            <p>Open-source expense and net-worth tracker for people with money in <strong>more than one currency</strong>. Each currency keeps its own balance instead of being blended into one total. No server and no bank logins: your data lives in a <strong>Google Sheet you own</strong>, synced through an <strong>append-only event log</strong> so offline edits merge cleanly. Android and iOS from one Kotlin Multiplatform codebase.</p>
             <div class="card-meta">year: 2026 &middot; status: active &middot; stack: kotlin</div>
             <div class="project-tags">
               <span>Kotlin Multiplatform</span><span>Compose</span><span>Offline-First</span><span>Google Sheets API</span><span>Android</span><span>iOS</span>
@@ -150,7 +150,7 @@
    |\_________\|__|\|__|\|_______|\|_______|\|_______|\|_______|\|_______|\|__| \|__|
    \|_________|</pre></div>
             <h4>Shellock CLI</h4>
-            <p>Node.js CLI that sets up dev environments. Handles multi-module projects with plan files and rollback.</p>
+            <p>Command-line tool that sets up development environments. It handles projects with several modules, writes a plan file before it acts, and can roll back.</p>
             <div class="card-meta">year: 2026 &middot; status: shipped &middot; stack: node.js</div>
             <div class="project-tags">
               <span>Node.js</span><span>CLI</span><span>Developer Tooling</span><span>Automation</span>
@@ -194,13 +194,13 @@
           <div class="project-card">
             <img class="project-thumb" src="images/projects/spotify.jpg" alt="Spotify dashboard: mood map of tracks by valence and energy" loading="lazy" width="800" height="450" />
             <h4>Spotify Audio Feature Viz</h4>
-            <p>Altair dashboard with <strong>114,000+ Spotify tracks</strong>. "Mood Maps" (Valence vs Energy), brush-linked selection, multi-genre filtering.</p>
+            <p>Interactive Altair dashboard of <strong>114,000+ Spotify tracks</strong>. "Mood Maps" plot how positive a track sounds (valence) against its energy. Select an area in one chart and the linked charts follow, or filter by several genres.</p>
             <div class="card-meta">year: 2025 &middot; status: shipped &middot; stack: python</div>
             <div class="project-tags">
               <span>Python</span><span>Altair</span><span>Data Visualization</span><span>Pandas</span>
             </div>
             <div class="project-links">
-              <a href="assets/reports/spotify-viz-interactive.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-bar"></i> Interactive</a>
+              <a href="assets/reports/spotify-viz-interactive.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-bar"></i> Open the dashboard</a>
               <a href="assets/reports/spotify-viz-report.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf"></i> Report</a>
             </div>
           </div>
@@ -211,7 +211,7 @@
           <div class="project-card">
             <img class="project-thumb" src="images/projects/transformers.jpg" alt="Training and validation loss curves for the 6.3M-parameter Math GPT" loading="lazy" width="800" height="450" />
             <h4>Transformers from Scratch</h4>
-            <p>Custom <strong>GPT-style transformer</strong> architectures. Token/position embeddings, <strong>multi-head attention</strong> for arithmetic and boolean logic.</p>
+            <p><strong>GPT-style transformers</strong> written from scratch in PyTorch, down to the embeddings and <strong>multi-head attention</strong>, then trained to do arithmetic and Boolean logic. The arithmetic model has 6.3M parameters.</p>
             <div class="card-meta">year: 2025 &middot; status: shipped &middot; stack: pytorch</div>
             <div class="project-tags">
               <span>PyTorch</span><span>NLP</span><span>Transformers</span><span>Deep Learning</span>
@@ -227,7 +227,7 @@
           <div class="project-card">
             <img class="project-thumb" src="images/projects/lucene.jpg" alt="Results table comparing BM25 and fused retrieval runs" loading="lazy" width="800" height="450" />
             <h4>Lucene Search Engine</h4>
-            <p>Java-based search engine using <strong>Apache Lucene 9.9</strong>. Custom analyzers, field-specific boosting, <strong>BM25 scoring</strong> with TREC evaluation.</p>
+            <p>Search engine in Java on <strong>Apache Lucene 9.9</strong>, with custom analyzers, per-field boosting and <strong>BM25 ranking</strong>, measured with TREC evaluation. Built in a team of four.</p>
             <div class="card-meta">year: 2025 &middot; status: shipped &middot; stack: java</div>
             <div class="project-tags">
               <span>Java</span><span>Lucene</span><span>Information Retrieval</span><span>TREC</span>
@@ -243,7 +243,7 @@
           <div class="project-card">
             <img class="project-thumb" src="images/projects/shutterboxd.jpg" alt="Chord diagram of class relationships in the movie knowledge graph" loading="lazy" width="800" height="450" />
             <h4>ShutterBoxd - Movie Knowledge Graph</h4>
-            <p>Movie knowledge graph built on IMDb and Letterboxd data. RML mappings, SHACL validation, SPARQL queries, all in Protégé and GraphDB.</p>
+            <p>Movie knowledge graph built from IMDb and Letterboxd data. RML maps the raw data into the graph, SHACL checks it, and SPARQL queries it. Made with Protégé and GraphDB.</p>
             <div class="card-meta">year: 2025 &middot; status: shipped &middot; stack: sparql</div>
             <div class="project-tags">
               <span>Protégé</span><span>RML</span><span>SHACL</span><span>Knowledge Graphs</span><span>Semantic Web</span>
@@ -259,7 +259,7 @@
           <div class="project-card">
             <img class="project-thumb" src="images/projects/fencer.jpg" alt="Pitch deck cover art: a sabre fencer lunging" loading="lazy" width="800" height="450" />
             <h4>Fencer-PRO Innovation Pitch</h4>
-            <p>Research pitch for fencing performance tech. Motion capture, real-time feedback, market sizing.</p>
+            <p>Group research pitch for fencing performance tech, covering motion capture, real-time feedback and market sizing.</p>
             <div class="card-meta">year: 2025 &middot; status: shipped</div>
             <div class="project-tags">
               <span>Research</span><span>Ideation</span><span>Product Discovery</span>
@@ -276,7 +276,7 @@
           <div class="project-card">
             <img class="project-thumb" src="images/projects/heart.jpg" alt="Pipeline diagram: MFCC and DWT features feeding SVM, KNN and DNN models" loading="lazy" width="800" height="450" />
             <h4>Heart Murmur Detection</h4>
-            <p>Heart-sound classifiers for 5 classes (normal plus 4 valve conditions) on a public 1,000-recording dataset, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a <strong>digital stethoscope</strong> for low-cost cardiac screening. Built in collaboration with IIT Madras.</p>
+            <p>Classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a <strong>digital stethoscope</strong> for low-cost cardiac screening. Built with IIT Madras during my Virginia Tech India internship.</p>
             <div class="card-meta">year: 2025 &middot; status: private &middot; stack: python</div>
             <div class="project-tags">
               <span>Deep Learning</span><span>Audio Classification</span><span>Healthcare</span><span>Python</span>
@@ -309,14 +309,14 @@
             <img class="project-thumb" src="images/projects/hybrid.jpg" alt="Poster section with the hybrid model diagram and gold price plot" loading="lazy" width="800" height="450" />
             <span class="badge badge-published">Published</span>
             <h4>Hybrid Time Series Forecasting</h4>
-            <p>Combining ARIMA, Echo State Networks, and LSTM for time series prediction. Tested on Brent Oil, Gold, and Sunspot datasets.</p>
+            <p>A forecasting model that combines ARIMA, Echo State Networks and LSTM, tested on Brent oil, gold and sunspot data. First-author IEEE paper.</p>
             <div class="card-meta">year: 2025 &middot; status: published</div>
             <div class="project-tags">
               <span>ARIMA</span><span>LSTM</span><span>Echo State Networks</span><span>Time Series</span>
             </div>
             <div class="project-links">
               <a href="https://ieeexplore.ieee.org/abstract/document/11158940" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Read on IEEE</a>
-              <a href="assets/reports/hybrid-forecast-poster.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf"></i> View Poster</a>
+              <a href="assets/reports/hybrid-forecast-poster.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf"></i> View poster</a>
             </div>
           </div>
         </div>
@@ -326,7 +326,7 @@
           <div class="project-card">
             <div class="project-thumb project-cover" aria-hidden="true"><i class="fas fa-film"></i></div>
             <h4>Wav2Lip-HQ Inference</h4>
-            <p>Built a <strong>Wav2Lip-HQ</strong> lip-sync inference pipeline for video dubbing. Undergrad project.</p>
+            <p>A lip-sync pipeline for dubbing video, built on <strong>Wav2Lip-HQ</strong>. Undergrad project.</p>
             <div class="card-meta">year: 2024 &middot; status: shipped &middot; stack: pytorch</div>
             <div class="project-tags">
               <span>Python</span><span>PyTorch</span><span>Deep Learning</span><span>Video Processing</span>
@@ -343,7 +343,7 @@
             <div class="project-thumb project-photo-eq" role="img" aria-label="An underwater call equals a species: a waveform next to a humpback whale, orca, dolphin, sperm whale and beluga, since the model identifies cetacean species from their calls"><img src="images/projects/cetacean.jpg" alt="" loading="lazy" width="800" height="450" /><span class="eq-sign" aria-hidden="true">=</span></div>
             <span class="badge badge-published">Published</span>
             <h4>Cetacean Species Detection</h4>
-            <p>Classifies <strong>93 cetacean species</strong> from underwater audio using CNNs, CRNNs, and SoundNet. <strong>IEEE published</strong>, with an Indian patent application filed.</p>
+            <p>Classifies <strong>93 cetacean species</strong> (whales, dolphins and porpoises) from underwater recordings, using CNNs, CRNNs and SoundNet. <strong>First-author IEEE paper</strong>, with an Indian patent application filed.</p>
             <div class="card-meta">year: 2023 &middot; status: published</div>
             <div class="project-tags">
               <span>CNN</span><span>CRNN</span><span>SoundNet</span><span>Bioacoustics</span>
@@ -360,7 +360,7 @@
           <div class="project-card">
             <img class="project-thumb" src="images/projects/crisp.jpg" alt="Wiring diagram: Arduino with GSM and GPS modules for bus tracking" loading="lazy" width="800" height="450" />
             <h4>CRISP</h4>
-            <p>Real-time GPS tracking for public buses. Built so students could actually figure out when their bus was coming.</p>
+            <p>Real-time GPS tracking for public buses. Built so students could tell when their bus was actually coming.</p>
             <div class="card-meta">year: 2023 &middot; status: shipped</div>
             <div class="project-tags">
               <span>GPS</span><span>Real-Time Tracking</span><span>UX Design</span>
@@ -376,7 +376,7 @@
           <div class="project-card">
             <div class="project-thumb project-cover" aria-hidden="true"><i class="fas fa-robot"></i></div>
             <h4>VISU-NG Robot</h4>
-            <p>Robot that talks back. TTS/STT with LLM integration so it can hold a conversation.</p>
+            <p>A robot that talks back. Speech-to-text and text-to-speech around an LLM, so it can hold a conversation.</p>
             <div class="card-meta">year: 2022 &middot; status: archived</div>
             <div class="project-tags">
               <span>TTS</span><span>STT</span><span>LLMs</span><span>Human-Robot Interaction</span>
@@ -392,7 +392,7 @@
           <div class="project-card">
             <div class="project-thumb project-cover" aria-hidden="true"><i class="fas fa-satellite"></i></div>
             <h4>V-SAT (1U CubeSat)</h4>
-            <p>EM spectrum analysis payload for a 1U CubeSat. Redundant systems, weather-resistant build.</p>
+            <p>Payload for a 1U CubeSat that analyses the electromagnetic spectrum. Redundant systems, weather-resistant build.</p>
             <div class="card-meta">year: 2022 &middot; status: archived</div>
             <div class="project-tags">
               <span>CubeSat</span><span>EM Analysis</span><span>CAD Design</span>
@@ -408,7 +408,7 @@
           <div class="project-card">
             <div class="project-thumb project-cover" aria-hidden="true"><i class="fas fa-bolt"></i></div>
             <h4>HackAP - Dance Floor Energy</h4>
-            <p>Dance floor that generates electricity. Air-tight syringes + piezoelectric sensors under the tiles.</p>
+            <p>A dance floor that generates electricity, with air-tight syringes and piezoelectric sensors under the tiles.</p>
             <div class="card-meta">year: 2021 &middot; status: archived</div>
             <div class="project-tags">
               <span>Hydraulics</span><span>Piezoelectric</span><span>Sustainable Energy</span>
