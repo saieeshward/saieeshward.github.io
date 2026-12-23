@@ -20,6 +20,25 @@ var SITE_THEMES = [
     try { sessionStorage.setItem("siteTheme", theme); } catch (e) {}
   }
   document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.classList.add("js"); // lets CSS hold a scene's first frame until its script runs
+
+  function themeName(id) { return SITE_THEMES[ids.indexOf(id)].name.toLowerCase(); }
+
+  // Footer button: "Served in mint today. Send it back." picks the next colour.
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.querySelector(".theme-next");
+    if (!btn) return;
+    var label = document.querySelector(".theme-now");
+    var now = function () { return document.documentElement.getAttribute("data-theme"); };
+    label.textContent = themeName(now());
+    btn.parentNode.hidden = false;
+    btn.addEventListener("click", function () {
+      var next = ids[(ids.indexOf(now()) + 1) % ids.length];
+      document.documentElement.setAttribute("data-theme", next);
+      try { sessionStorage.setItem("siteTheme", next); } catch (e) {}
+      label.textContent = themeName(next);
+    });
+  });
 
   // Local preview only: a picker to try each theme.
   var host = location.hostname;
@@ -67,12 +86,14 @@ function getNavbar(activePage) {
 
   const navItems = pages.map(p =>
     `<li class="nav-item${p.id === activePage ? ' active' : ''}">` +
-      `<a class="nav-link" href="${p.href}">${p.label}</a>` +
+      `<a class="nav-link" href="${p.href}"${p.id === activePage ? ' aria-current="page"' : ''}>${p.label}</a>` +
     `</li>`
   ).join('\n          ');
 
   return `
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="topNav">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="topNav" aria-label="Main">
     <div class="container">
       <a class="navbar-brand" href="index.html"><span class="brand-name">sheesh<span class="text-accent">.</span></span></a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
@@ -83,7 +104,8 @@ function getNavbar(activePage) {
         </ul>
       </div>
     </div>
-  </nav>`;
+  </nav>
+  </header>`;
 }
 
 function getFooter() {
@@ -92,7 +114,8 @@ function getFooter() {
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-6">
-          <p class="footer-text"><span class="brand-name-sm">sheesh<span class="text-accent">.</span></span> &copy; ${new Date().getFullYear()} Sai Eeshwar D. Built by hand. Static HTML, no build step.</p>
+          <p class="footer-text"><span class="brand-name-sm">sheesh<span class="text-accent">.</span></span> &copy; ${new Date().getFullYear()} Sai Eeshwar D. Static HTML, no build step. AI agent? <a href="/llms.txt">Start here</a>.</p>
+          <p class="footer-theme" hidden>Served in <span class="theme-now" aria-live="polite">mint</span> today. <button type="button" class="theme-next">Send it back, try another colour</button></p>
         </div>
         <div class="col-md-6 text-md-right">
           <div class="social-icons social-icons-sm">

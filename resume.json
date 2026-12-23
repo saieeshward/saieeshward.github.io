@@ -1,0 +1,302 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Sai Eeshwar D",
+    "label": "AI Engineer",
+    "image": "https://saieeshward.github.io/assets/profile.jpg",
+    "email": "saieeshwar03@gmail.com",
+    "url": "https://saieeshward.github.io/",
+    "summary": "I work on a platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, an MSc with Distinction from Trinity College Dublin, and brunch services of 100+ covers. Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.",
+    "location": {
+      "city": "Dublin",
+      "countryCode": "IE"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "eeshward",
+        "url": "https://www.linkedin.com/in/eeshward/"
+      },
+      {
+        "network": "GitHub",
+        "username": "saieeshward",
+        "url": "https://github.com/saieeshward"
+      },
+      {
+        "network": "X",
+        "username": "d_eeshwar",
+        "url": "https://x.com/d_eeshwar"
+      },
+      {
+        "network": "Medium",
+        "username": "saieeshwar03",
+        "url": "https://medium.com/@saieeshwar03"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Napkin Studio",
+      "position": "AI Engineer",
+      "location": "Dublin",
+      "description": "Current role. The site gives no start date.",
+      "summary": "Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.",
+      "highlights": [
+        "Shipped the redesigned Deck Maker. Agents draft the pitch deck with sourced market data, a person signs off at each of three gates, and a run costs about $1 in model spend.",
+        "Built a brief generator with RAG. It turns loose client briefs into structured strategy briefs, grounded in award-winning case studies, with every claim cited.",
+        "Cut the model price per token by about 60% by picking a model for each step and caching prompts. About 93% of input tokens came from cache in testing.",
+        "Kept quality ahead of price. In side-by-side tests a cheaper model dropped about 75% of the extracted facts, so the stronger model stayed on that step.",
+        "Changed how confidential client data reaches the models. Instead of redacting what must not be sent, an explicit allow-list says what may be.",
+        "Built per-client workspaces with the team, with role-based access and version history, covered by 53 automated end-to-end tests."
+      ]
+    },
+    {
+      "name": "Koffee & Kale",
+      "position": "Sous Chef",
+      "location": "Dublin",
+      "description": "Part-time, past role. The site gives no dates.",
+      "summary": "Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think."
+    },
+    {
+      "name": "Virginia Tech India",
+      "position": "ML Research Intern",
+      "location": "Chennai",
+      "startDate": "2025-03",
+      "endDate": "2025-05",
+      "summary": "Built classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a digital stethoscope for low-cost screening. In collaboration with IIT Madras."
+    },
+    {
+      "name": "Syncwave Automation",
+      "position": "Co-founder / Data Scientist",
+      "startDate": "2025-01",
+      "endDate": "2025-09",
+      "summary": "Co-founded the company and built the AI backend for a legal guidance platform."
+    },
+    {
+      "name": "GoWarm",
+      "position": "Generative AI Intern",
+      "location": "Hyderabad",
+      "startDate": "2024-10",
+      "endDate": "2025-01",
+      "summary": "Automated lead qualification with a multi-agent LLM system (Python, CrewAI) that matched LinkedIn users to clients' products."
+    },
+    {
+      "name": "OSCOWL & Co",
+      "position": "AI Research Intern",
+      "location": "Hyderabad",
+      "startDate": "2023-12",
+      "endDate": "2024-05",
+      "summary": "My first real internship, and where I got hooked on research. Built StreamLingo, which translates speech into speech using Whisper and Bark, in a voice that approximates the speaker's."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Trinity College Dublin",
+      "startDate": "2025-09",
+      "endDate": "2026-09",
+      "studyType": "MSc",
+      "area": "Computer Science (Intelligent Systems)",
+      "score": "Distinction"
+    },
+    {
+      "institution": "Vellore Institute of Technology",
+      "startDate": "2021",
+      "endDate": "2025",
+      "studyType": "B.Tech",
+      "area": "Computer Science (AI & ML)",
+      "score": "8.72 / 10"
+    },
+    {
+      "institution": "National Public School",
+      "startDate": "2015",
+      "endDate": "2020",
+      "studyType": "Secondary school",
+      "score": "CBSE XII: 92.4% · X: 91.4%"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "HACCP Food Safety (Level 2)"
+    },
+    {
+      "name": "Postman API Fundamentals Student Expert"
+    }
+  ],
+  "publications": [
+    {
+      "name": "Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM",
+      "publisher": "IEEE ICCTDC 2025",
+      "releaseDate": "2025",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11158940",
+      "summary": "First author, with Pranavesh Kumar Talupuri, Aarush Shivkumar and Beebi Naseeba. Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold and Brent oil prices, the blend beat each model on its own. DOI 10.1109/ICCTDC64446.2025.11158940."
+    },
+    {
+      "name": "An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification",
+      "publisher": "IEEE CSITSS 2023",
+      "releaseDate": "2023",
+      "url": "https://ieeexplore.ieee.org/abstract/document/10333321",
+      "summary": "First author, with Sagar Dhanraj Pande. Tells whale, dolphin and porpoise species apart by their calls, using CNN and hybrid CRNN models on underwater recordings. DOI 10.1109/CSITSS60515.2023.10333321."
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI & Machine Learning",
+      "keywords": [
+        "Deep Learning",
+        "LLM Optimization",
+        "RAG",
+        "Evals",
+        "Computer Vision",
+        "NLP",
+        "On-Device ML",
+        "Agent Systems"
+      ]
+    },
+    {
+      "name": "Systems & Engineering",
+      "keywords": [
+        "Distributed Systems",
+        "Information Retrieval",
+        "Node.js",
+        "Knowledge Graphs",
+        "Product"
+      ]
+    },
+    {
+      "name": "Languages & Tools",
+      "keywords": [
+        "Python",
+        "Go",
+        "Java",
+        "Rust",
+        "TypeScript",
+        "React",
+        "Kotlin",
+        "PyTorch",
+        "Apache Lucene",
+        "Altair"
+      ]
+    },
+    {
+      "name": "Creative",
+      "keywords": [
+        "Video Editing",
+        "DaVinci Resolve",
+        "Data Visualization"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "seanc-has - Fixes Shuffled Transcripts",
+      "description": "Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages.",
+      "highlights": [
+        "The layout engine reads PAGE XML from tools like Transkribus, finds the columns with one of four strategies, and writes the corrected order back. The average line went from 22.49 places out of order to 0.34 (Average Relative Distance). seanc-has is the app around it: a desktop and browser tool for checking, correcting and exporting transcripts, tested with five historians and archivists. The test pages draw on the Virtual Record Treasury of Ireland. The dissertation is “Improvement of Image to Transcription Process for Documents”, Trinity College Dublin."
+      ],
+      "keywords": [
+        "Python",
+        "Layout Analysis",
+        "OCR / HTR",
+        "PAGE XML",
+        "Human-in-the-Loop"
+      ],
+      "startDate": "2026",
+      "url": "https://saieeshward.github.io/seanc-has/"
+    },
+    {
+      "name": "CLAN - Agent Handoff Format",
+      "description": "An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni.",
+      "highlights": [
+        "A .clan file is a ZIP that carries the task spec, the decision history and a record of who changed what, so a fresh agent can carry on without a briefing. It comes with a Rust CLI and SDK, and works with any model or framework."
+      ],
+      "keywords": [
+        "Rust",
+        "AI Agents",
+        "Multi-Agent",
+        "File Format",
+        "CLI"
+      ],
+      "startDate": "2026",
+      "url": "https://saieeshward.github.io/clan/"
+    },
+    {
+      "name": "Chika - Smart Comic Reader",
+      "description": "An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni.",
+      "highlights": [
+        "A YOLO model on the phone finds the panels and speech balloons, so it works fully offline. Reads CBZ, CBR and RAR5. An iOS version is coming soon to the App Store."
+      ],
+      "keywords": [
+        "Kotlin",
+        "Android",
+        "On-Device ML",
+        "YOLO",
+        "Computer Vision"
+      ],
+      "startDate": "2026",
+      "url": "https://saieeshward.github.io/chika.html"
+    },
+    {
+      "name": "VITT - Very Interesting Transaction Tracking",
+      "description": "An expense tracker for people with money in more than one currency. No server and no bank logins: your data lives in a Google Sheet you own.",
+      "highlights": [
+        "Each currency keeps its own balance instead of being blended into one total. An append-only event log means offline edits merge cleanly. Open source, with Android and iOS from one Kotlin Multiplatform codebase."
+      ],
+      "keywords": [
+        "Kotlin Multiplatform",
+        "Compose",
+        "Offline-First",
+        "Google Sheets API",
+        "Android",
+        "iOS"
+      ],
+      "startDate": "2026",
+      "url": "https://saieeshward.github.io/vitt/"
+    },
+    {
+      "name": "Shellock CLI",
+      "description": "A command-line tool that sets up development environments, including projects with several modules. It writes a plan file before it acts, and can roll back.",
+      "keywords": [
+        "CLI",
+        "Developer Tooling",
+        "Automation"
+      ],
+      "startDate": "2026",
+      "url": "https://github.com/saieeshward/Shellock"
+    },
+    {
+      "name": "Transformers from Scratch",
+      "description": "Small GPT-style transformers in PyTorch, trained from scratch on arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets about 75% of held-out problems exactly right.",
+      "keywords": [
+        "PyTorch",
+        "NLP",
+        "Transformers",
+        "Deep Learning"
+      ],
+      "startDate": "2025",
+      "url": "https://saieeshward.github.io/assets/reports/transformers-report.pdf"
+    },
+    {
+      "name": "Lucene Search Engine",
+      "description": "A search engine in Java on Apache Lucene 9.9. The final system runs five versions of each query, expands them and fuses the rankings. Mean average precision rose 38.6% over a BM25 baseline (0.2652 to 0.3676, TREC evaluation). Built in a team of four.",
+      "keywords": [
+        "Java",
+        "Lucene",
+        "Information Retrieval",
+        "TREC"
+      ],
+      "startDate": "2025",
+      "url": "https://saieeshward.github.io/assets/reports/lucene-ir-report.pdf"
+    },
+    {
+      "name": "A System and a Method for Classification of Marine Animal Species Using Deep Learning Techniques",
+      "description": "Tells whale, dolphin and porpoise species apart by their calls, using CNNs and hybrid CRNN models on STFT features of underwater audio. Application No. 202341063223 · Filed Oct 6, 2023 · Indian Patent Office.",
+      "startDate": "2023-10-06",
+      "url": "https://saieeshward.github.io/assets/reports/patent-specification.pdf",
+      "type": "patent application"
+    }
+  ],
+  "meta": {
+    "canonical": "https://saieeshward.github.io/resume.json",
+    "version": "v1.0.0"
+  }
+}

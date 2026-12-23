@@ -1,0 +1,677 @@
+# Sai Eeshwar D: full site text
+
+> Every page of https://saieeshward.github.io/ as markdown, generated from the HTML. Overview and links: https://saieeshward.github.io/llms.txt
+
+## Home
+
+**Sai Eeshwar D**
+
+Source: https://saieeshward.github.io/
+
+AI Engineer at **Napkin Studio**, Dublin
+
+I work on a platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, an MSc with Distinction from **Trinity College Dublin**, and brunch services of 100+ covers.
+
+I build agents you can check, comic readers, page unshufflers, whale song classifiers and a decent eggs benedict.
+
+Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.
+
+Results, each linked to its details:
+
+- [~$1 model cost for an agent-drafted pitch deck at Napkin](https://saieeshward.github.io/experience.html)
+- [2,900+ APK downloads of Chika, a comic reader for Android](https://saieeshward.github.io/chika.html)
+- [2 first-author IEEE papers, plus a patent application](https://saieeshward.github.io/research.html#publications)
+- [€10,000 innovation voucher behind CLAN, a handoff format for agents](https://saieeshward.github.io/projects.html#clan)
+
+### Experience
+
+#### AI Engineer
+
+*Now*
+
+Napkin Studio · Dublin
+
+Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
+
+- **Shipped the redesigned Deck Maker.** A person signs off at each of three gates, and a run costs about $1 in model spend.
+- **Cut the model price per token by about 60%** by picking a model for each step and caching prompts. Where a cheaper model dropped facts, the stronger one stayed.
+- **Built per-client workspaces** with the team, backed by 53 automated end-to-end tests.
+
+#### ML Research Intern
+
+*Mar – May 2025*
+
+Virginia Tech India · Chennai
+
+Heart-sound classifiers for four valve conditions, with IIT Madras
+
+#### Generative AI Intern
+
+*Oct 2024 – Jan 2025*
+
+GoWarm · Hyderabad
+
+A multi-agent system that automated lead qualification, in **CrewAI**
+
+#### AI Research Intern
+
+*Dec 2023 – May 2024*
+
+OSCOWL & Co · Hyderabad
+
+StreamLingo, a speech-to-speech translator built on Whisper and Bark
+
+### Latest Work
+
+Four recent ones, each with something you can open.
+
+- **Solkeeper - Mars Outpost Game**: A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet.
+- **seanc-has - Fixes Shuffled Transcripts**: Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages.
+- **CLAN - Agent Handoff Format**: An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni.
+- **Chika - Smart Comic Reader**: An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni.
+
+### Research
+
+#### Teaching software to read down the column
+
+*MSc dissertation · Distinction*
+
+Give transcription software a page with two columns and it often reads straight across both. Every line is there, in the wrong order.
+
+My layout engine finds the columns and puts the lines back. On two-column pages, the average line went from about 22 places out of order to about a third of one.
+
+- Read across: 22.49
+- Read down: 0.34
+
+Average Relative Distance over 16 two-column pages, lower is better. The test pages draw on the Virtual Record Treasury of Ireland.
+
+[Try the tool](https://saieeshward.github.io/seanc-has/) · [Read the dissertation](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf)
+
+#### Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM
+
+*Published*
+
+*IEEE ICCTDC 2025*
+
+Sai Eeshwar D (first author), Pranavesh Kumar Talupuri, Aarush Shivkumar, Beebi Naseeba
+
+DOI: 10.1109/ICCTDC64446.2025.11158940
+
+[Read on IEEE](https://ieeexplore.ieee.org/abstract/document/11158940) · [View poster](https://saieeshward.github.io/assets/reports/hybrid-forecast-poster.pdf)
+
+#### An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification
+
+*Published*
+
+*IEEE CSITSS 2023*
+
+Sai Eeshwar D (first author), Sagar Dhanraj Pande
+
+DOI: 10.1109/CSITSS60515.2023.10333321
+
+[Read on IEEE](https://ieeexplore.ieee.org/abstract/document/10333321)
+
+### What I Work With
+
+#### AI & Machine Learning
+
+Deep Learning, LLM Optimization, RAG, Evals, Agent Systems, On-Device ML, Computer Vision, NLP
+
+#### Systems & Engineering
+
+Distributed Systems, Information Retrieval, Node.js, Knowledge Graphs, Product
+
+#### Languages & Tools
+
+Python, Go, Rust, TypeScript, React, Kotlin, Java, PyTorch, Apache Lucene, Altair
+
+#### Creative
+
+Video Editing · DaVinci Resolve, Data Visualization
+
+### The Recipe
+
+How I got here
+
+- Prep: Since 2021
+- Currently: AI Engineer @ Napkin Studio
+- Based in: Dublin, IE
+- Serves: Teams who ship
+
+#### Ingredients
+
+- CS degree from VIT, MSc at TCD with Distinction
+- Research on whale songs, heartbeats, and handwriting
+- One busy brunch kitchen
+- DaVinci Resolve and too many hours on timelines
+- A need to ship things, not just study them
+- Way too much coffee, and just enough kale
+
+#### Method
+
+1. Study CS at **VIT** (8.72 CGPA), pick AI & ML. Publish two IEEE papers, one of them about whale calls, and file a patent application.
+
+2. Intern at **OSCOWL**, **GoWarm**, and **Virginia Tech India**. Learn that building something people use beats a good accuracy number.
+
+3. Move to Dublin for an **MSc at Trinity College**. Cook brunch at **Koffee & Kale** through it, graduate with Distinction, then join **Napkin Studio** to work on the agency platform. Keep editing videos in **DaVinci Resolve** because you can't help it.
+
+4. Plate it up. Code on GitHub, papers on IEEE Xplore, food on the plate. Serve warm.
+
+### Let's Talk
+
+Research collaborations, agent systems, product ideas, or just coffee in Dublin. My inbox is open.
+
+[saieeshwar03@gmail.com](mailto:saieeshwar03@gmail.com) · [All contact links](https://saieeshward.github.io/contact.html)
+
+## Projects
+
+Source: https://saieeshward.github.io/projects.html
+
+Things I've built, newest first. Most link to code, a report or a live demo.
+
+### Recent projects
+
+#### Solkeeper - Mars Outpost Game
+
+*Live*
+
+A 3D browser game **built in two days**. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet.
+
+The rovers are **3D meshes generated from NASA photos** and scaled to NASA's published dimensions. The ground streams from a 1.8 GB NASA/USGS elevation map, of which the browser fetches about 6 MB. The Earth to Mars signal delay is computed from planet positions and matches NASA JPL Horizons. Every fact on screen names its NASA source.
+
+year: 2026 · status: live · stack: three.js
+
+three.js, WebGL, 3D Meshes, NASA Data, Geospatial, Game Design
+
+[Play](https://randoms.games/mars/outpost/)
+
+#### seanc-has - Fixes Shuffled Transcripts
+
+*Live*
+
+Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back: **66x less reading-order error** than plain top-to-bottom reading, over 16 two-column test pages.
+
+The layout engine reads PAGE XML from tools like Transkribus, finds the columns with one of four strategies, and writes the corrected order back. The average line went from 22.49 places out of order to 0.34 (Average Relative Distance). **seanc-has** is the app around it: a desktop and browser tool for checking, correcting and exporting transcripts, tested with five historians and archivists. The test pages draw on the Virtual Record Treasury of Ireland. The dissertation is “Improvement of Image to Transcription Process for Documents”, Trinity College Dublin.
+
+year: 2026 · status: shipped · stack: python
+
+Python, Layout Analysis, OCR / HTR, PAGE XML, Human-in-the-Loop
+
+[Live Tool](https://saieeshward.github.io/seanc-has/) · [PDF](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf) · [Code](https://github.com/saieeshward/Disseration)
+
+#### CLAN - Agent Handoff Format
+
+An open file format that lets one AI agent **hand work to another** with the task, decisions and history intact. Backed by a **€10,000 Enterprise Ireland Innovation Voucher**. Built with Shreyansh Soni.
+
+A **.clan** file is a ZIP that carries the task spec, the decision history and a record of who changed what, so a fresh agent can carry on without a briefing. It comes with a Rust CLI and SDK, and works with any model or framework.
+
+year: 2026 · status: active · stack: rust
+
+Rust, AI Agents, Multi-Agent, File Format, CLI
+
+[Website](https://saieeshward.github.io/clan/) · [GitHub](https://github.com/saieeshward/clan)
+
+#### Chika - Smart Comic Reader
+
+An Android comic reader that takes you through a page **panel by panel**, instead of pinching and zooming around it. **2,900+ APK downloads**. Built with Shreyansh Soni.
+
+A **YOLO model on the phone** finds the panels and speech balloons, so it works fully offline. Reads CBZ, CBR and RAR5. An iOS version is coming soon to the App Store.
+
+year: 2026 · status: active · stack: kotlin
+
+Kotlin, Android, On-Device ML, YOLO, Computer Vision
+
+[Download](https://saieeshward.github.io/chika.html) · [Website](https://batunii.github.io/chika/) · [GitHub](https://github.com/batunii/chika)
+
+#### VITT - Very Interesting Transaction Tracking
+
+*In Progress*
+
+An expense tracker for people with money in **more than one currency**. No server and no bank logins: your data lives in a **Google Sheet you own**.
+
+Each currency keeps its own balance instead of being blended into one total. An append-only event log means offline edits merge cleanly. Open source, with Android and iOS from one Kotlin Multiplatform codebase.
+
+year: 2026 · status: active · stack: kotlin
+
+Kotlin Multiplatform, Compose, Offline-First, Google Sheets API, Android, iOS
+
+[Website](https://saieeshward.github.io/vitt/) · [GitHub](https://github.com/saieeshward/vitt)
+
+#### Shellock CLI
+
+A command-line tool that sets up development environments, including projects with several modules. It **writes a plan file before it acts**, and can roll back.
+
+year: 2026 · status: shipped
+
+CLI, Developer Tooling, Automation
+
+[GitHub](https://github.com/saieeshward/Shellock) · [Report](https://saieeshward.github.io/assets/reports/shellock-outline.pdf)
+
+### Earlier projects
+
+#### Spotify Audio Feature Viz
+
+An interactive dashboard for exploring a dataset of **114,000 Spotify tracks**. “Mood maps” plot how positive a track sounds against its energy. Select an area in one chart and the others follow.
+
+year: 2025 · status: shipped · stack: python
+
+Python, Altair, Data Visualization, Pandas
+
+[Open the dashboard](https://saieeshward.github.io/assets/reports/spotify-viz-interactive.html) · [Report](https://saieeshward.github.io/assets/reports/spotify-viz-report.pdf)
+
+#### Transformers from Scratch
+
+Small GPT-style transformers in PyTorch, trained from scratch on arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets **about 75% of held-out problems exactly right**.
+
+year: 2025 · status: shipped · stack: pytorch
+
+PyTorch, NLP, Transformers, Deep Learning
+
+[Report](https://saieeshward.github.io/assets/reports/transformers-report.pdf)
+
+#### Lucene Search Engine
+
+A search engine in Java on Apache Lucene 9.9. The final system runs five versions of each query, expands them and fuses the rankings. Mean average precision rose **38.6%** over a BM25 baseline (0.2652 to 0.3676, TREC evaluation). Built in a team of four.
+
+year: 2025 · status: shipped · stack: java
+
+Java, Lucene, Information Retrieval, TREC
+
+[Report](https://saieeshward.github.io/assets/reports/lucene-ir-report.pdf)
+
+#### ShutterBoxd - Movie Knowledge Graph
+
+Movie knowledge graph built from IMDb and Letterboxd data. RML maps the raw data into the graph, SHACL checks it, and SPARQL queries it. Made with Protégé and GraphDB.
+
+year: 2025 · status: shipped · stack: sparql
+
+Protégé, RML, SHACL, Knowledge Graphs, Semantic Web
+
+[Report](https://saieeshward.github.io/assets/reports/shutterBoxd_25338829.pdf)
+
+#### Fencer-PRO Innovation Pitch
+
+Group research pitch for fencing performance tech, covering motion capture, real-time feedback and market sizing.
+
+year: 2025 · status: shipped
+
+Research, Ideation, Product Discovery
+
+[Report](https://saieeshward.github.io/assets/reports/fencer-pro-report.pdf) · [Pitch Deck](https://saieeshward.github.io/assets/reports/fencer-pro-presentation.pptx)
+
+#### Heart Murmur Detection
+
+Classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Built with IIT Madras during my Virginia Tech India internship, for a **digital stethoscope** aimed at low-cost screening.
+
+Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models.
+
+year: 2025 · status: private · stack: python
+
+Deep Learning, Audio Classification, Healthcare, Python
+
+Private
+
+#### Is It Legal To
+
+A legal guidance platform I co-founded. I built the AI backend: an ingestion pipeline over Indian statutes and judgments, plus retrieval and **LLM summaries that cite their sources**.
+
+year: 2025 · status: archived
+
+RAG, LLMs, LegalTech, Data Pipelines
+
+[Website](https://syncwave.co.in)
+
+#### Hybrid Time Series Forecasting
+
+*Published*
+
+A forecasting model that combines ARIMA, Echo State Networks and LSTM, tested on Brent oil, gold and sunspot data. First-author IEEE paper.
+
+year: 2025 · status: published
+
+ARIMA, LSTM, Echo State Networks, Time Series
+
+[Read on IEEE](https://ieeexplore.ieee.org/abstract/document/11158940) · [View poster](https://saieeshward.github.io/assets/reports/hybrid-forecast-poster.pdf)
+
+#### Wav2Lip-HQ Inference
+
+A lip-sync pipeline for dubbing video, built on **Wav2Lip-HQ**. Undergrad project.
+
+year: 2024 · status: shipped · stack: pytorch
+
+Python, PyTorch, Deep Learning, Video Processing
+
+[GitHub](https://github.com/saieeshward/Wav2Lip-HQ-inference)
+
+#### Cetacean Species Detection
+
+*Published*
+
+Tells whale, dolphin and porpoise species apart by their calls in underwater recordings, using CNNs, CRNNs and SoundNet. **First-author IEEE paper**, with an Indian patent application filed.
+
+year: 2023 · status: published
+
+CNN, CRNN, SoundNet, Bioacoustics
+
+[IEEE Paper](https://ieeexplore.ieee.org/abstract/document/10333321) · [Patent Filing](https://saieeshward.github.io/assets/reports/patent-specification.pdf)
+
+#### CRISP
+
+Real-time GPS tracking for public buses. Built so students could tell when their bus was actually coming.
+
+year: 2023 · status: shipped
+
+GPS, Real-Time Tracking, UX Design
+
+[GitHub](https://github.com/saieeshward/CRISP)
+
+#### VISU-NG Robot
+
+A robot that talks back. It listens with speech-to-text and answers with text-to-speech, so it can hold a conversation.
+
+year: 2022 · status: archived
+
+TTS, STT, Human-Robot Interaction
+
+Private
+
+#### V-SAT (1U CubeSat)
+
+Payload for a 1U CubeSat that analyses the electromagnetic spectrum, with redundant systems.
+
+year: 2022 · status: archived
+
+CubeSat, EM Analysis, CAD Design
+
+Private
+
+#### HackAP - Dance Floor Energy
+
+A dance floor that generates electricity, with air-tight syringes and piezoelectric sensors under the tiles.
+
+year: 2021 · status: archived
+
+Hydraulics, Piezoelectric, Sustainable Energy
+
+Private
+
+## Experience
+
+Source: https://saieeshward.github.io/experience.html
+
+Labs, startups, a kitchen, and now a studio. Newest first.
+
+### Work
+
+#### AI Engineer
+
+*Now*
+
+Napkin Studio · Dublin
+
+Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
+
+- **Shipped the redesigned Deck Maker.** Agents draft the pitch deck with sourced market data, a person signs off at each of three gates, and a run costs about $1 in model spend.
+- **Built a brief generator with RAG.** It turns loose client briefs into structured strategy briefs, grounded in award-winning case studies, with every claim cited.
+- **Cut the model price per token by about 60%** by picking a model for each step and caching prompts. About 93% of input tokens came from cache in testing.
+- **Kept quality ahead of price.** In side-by-side tests a cheaper model dropped about 75% of the extracted facts, so the stronger model stayed on that step.
+- **Changed how confidential client data reaches the models.** Instead of redacting what must not be sent, an explicit allow-list says what may be.
+- **Built per-client workspaces with the team,** with role-based access and version history, covered by 53 automated end-to-end tests.
+
+#### Sous Chef
+
+*Part-time*
+
+Koffee & Kale · Dublin
+
+Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think.
+
+#### ML Research Intern
+
+*Mar – May 2025*
+
+Virginia Tech India · Chennai
+
+Built classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a digital stethoscope for low-cost screening. In collaboration with IIT Madras.
+
+#### Co-founder / Data Scientist
+
+*Jan – Sep 2025*
+
+Syncwave Automation
+
+Co-founded the company and built the AI backend for a legal guidance platform.
+
+#### Generative AI Intern
+
+*Oct 2024 – Jan 2025*
+
+GoWarm · Hyderabad
+
+Automated lead qualification with a multi-agent LLM system (Python, CrewAI) that matched LinkedIn users to clients' products.
+
+#### AI Research Intern
+
+*Dec 2023 – May 2024*
+
+OSCOWL & Co · Hyderabad
+
+My first real internship, and where I got hooked on research. Built StreamLingo, which translates speech into speech using Whisper and Bark, in a voice that approximates the speaker's.
+
+### Education
+
+#### Trinity College Dublin
+
+MSc Computer Science (Intelligent Systems)
+
+Sep 2025 – Sep 2026
+
+Distinction · Dublin, Ireland
+
+#### Vellore Institute of Technology
+
+B.Tech Computer Science (AI & ML)
+
+2021 – 2025
+
+CGPA 8.72 / 10
+
+#### National Public School
+
+CBSE XII: 92.4% · X: 91.4%
+
+2015 – 2020
+
+Bangalore, India
+
+### Skills
+
+#### AI & Machine Learning
+
+Deep Learning, LLM Optimization, RAG, Evals, Computer Vision, NLP, On-Device ML, Agent Systems
+
+#### Systems & Engineering
+
+Distributed Systems, Information Retrieval, Node.js, Knowledge Graphs, Product
+
+#### Languages & Tools
+
+Python, Go, Java, Rust, TypeScript, React, Kotlin, PyTorch, Apache Lucene, Altair
+
+#### Creative
+
+Video Editing · DaVinci Resolve, Data Visualization
+
+Side work: edited a short film for **bob_2.3**. [Watch the film](https://drive.google.com/file/d/1nT2-pzCOoM-Q3LG2HbY9E5eNCfFYP8sy/view?usp=drive_link)
+
+#### Certifications
+
+HACCP Food Safety (Level 2)
+
+Postman API Fundamentals Student Expert
+
+## Research & Creative Work
+
+Source: https://saieeshward.github.io/research.html
+
+A dissertation, two papers, a patent application, some writing, video edits, and a few plates from the kitchen.
+
+### Dissertation
+
+#### Improvement of Image to Transcription Process for Documents
+
+*MSc Dissertation (Distinction) · Trinity College Dublin 2026*
+
+Sai Eeshwar D · Supervised by Declan O'Sullivan
+
+Transcription tools often read straight across a two-column page, so the text comes out shuffled. This layout engine finds the columns and puts the lines back in order. Over 16 two-column pages it cut mean reading-order error 66x against plain top-to-bottom ordering. The measure is Average Relative Distance, how many places the average line sits from where it belongs: 22.49 down to 0.34. XY-cut, a classical method, scored 5.19.
+
+It comes with seanc-has, a correction tool tested with five historians and archivists using two standard usability questionnaires (SUS and PSSUQ). The test pages draw on the Virtual Record Treasury of Ireland.
+
+[Read the dissertation (PDF)](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf) · [Try the tool](https://saieeshward.github.io/seanc-has/)
+
+### Publications
+
+#### Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM
+
+*Published*
+
+*IEEE ICCTDC 2025*
+
+Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold and Brent oil prices, the blend beat each model on its own.
+
+Sai Eeshwar D (first author), Pranavesh Kumar Talupuri, Aarush Shivkumar, Beebi Naseeba
+
+DOI: 10.1109/ICCTDC64446.2025.11158940
+
+[Read on IEEE](https://ieeexplore.ieee.org/abstract/document/11158940) · [View poster](https://saieeshward.github.io/assets/reports/hybrid-forecast-poster.pdf)
+
+#### An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification
+
+*Published*
+
+*IEEE CSITSS 2023*
+
+Tells whale, dolphin and porpoise species apart by their calls, using CNN and hybrid CRNN models on underwater recordings.
+
+Sai Eeshwar D (first author), Sagar Dhanraj Pande
+
+DOI: 10.1109/CSITSS60515.2023.10333321
+
+[Read on IEEE](https://ieeexplore.ieee.org/abstract/document/10333321)
+
+### Patent Application
+
+#### A System and a Method for Classification of Marine Animal Species Using Deep Learning Techniques
+
+*Filed*
+
+Application No. **202341063223** · Filed Oct 6, 2023 · Indian Patent Office
+
+Tells whale, dolphin and porpoise species apart by their calls, using CNNs and hybrid CRNN models on STFT features of underwater audio.
+
+[Read the specification](https://saieeshward.github.io/assets/reports/patent-specification.pdf)
+
+### Articles
+
+#### Tithe
+
+*Published*
+
+*Medium*
+
+Sai Eeshwar D
+
+[Read on Medium](https://medium.com/@saieeshwar03/tithe-dc7a73d323c5)
+
+### From the Kitchen
+
+- Salmon and a full Irish
+- Nutella pancakes
+- Avocado and poached eggs
+- Spaghetti bolognese
+- Eggs benedict
+- Curry with paratha
+- Smoked salmon and avocado toast
+- Pancakes with strawberries and bananas
+- Pancakes with fruit and chocolate sauce
+- Crispy chicken and egg skillet
+- Potato hash with poached eggs
+- Fish and chips with fried prawns
+
+Fig. 5. A lazy Susan of plates from **Koffee & Kale**, Dublin. Open one for a closer look.
+
+### Video Editing
+
+Cut in DaVinci Resolve.
+
+#### bob_2.3
+
+Freelance · DaVinci Resolve
+
+#### More videos
+
+The rest of my edits, on Google Drive
+
+[Open Drive](https://drive.google.com/drive/u/1/folders/1b1ihD2koIThmE0BiA2NyiIg7XwkiaOci)
+
+DaVinci Resolve, Color Grading, Motion Graphics, Audio Mixing
+
+## Get in Touch
+
+Source: https://saieeshward.github.io/contact.html
+
+Research collaborations, agent systems, product ideas, or just coffee in Dublin. Pick a channel.
+
+- Email: [saieeshwar03@gmail.com](mailto:saieeshwar03@gmail.com)
+
+- Location: Dublin, Ireland
+
+- Currently: AI Engineer @ Napkin Studio
+
+- Resume: [One page, PDF](https://saieeshward.github.io/assets/reports/Resume_Sai_Eeshwar_D.pdf)
+
+### Find me online
+
+- [LinkedIn](https://www.linkedin.com/in/eeshward/)
+- [GitHub](https://github.com/saieeshward)
+- [X / Twitter](https://x.com/d_eeshwar)
+- [Medium](https://medium.com/@saieeshwar03)
+
+## Chika
+
+Source: https://saieeshward.github.io/chika.html
+
+A comic reader for Android. It finds the panels on a page and takes you through them one at a time, so there is no pinching and zooming. Works fully offline. 2,900+ APK downloads so far. Built with Shreyansh Soni.
+
+### Download for Android
+
+*Android · beta*
+
+Version **0.2.2 beta** · about 14 MB · reads CBZ, CBR and RAR5. The YOLO model that finds panels and speech balloons runs on the phone, so nothing leaves it.
+
+[Download APK](https://github.com/batunii/chika/releases/download/v0.2.2-beta/app-release.apk)
+
+#### How to install
+
+1. Open this page on your Android phone and tap **Download APK**.
+2. Open the downloaded file. If Android asks, allow your browser to **install unknown apps** (Settings, then Apps, then your browser).
+3. Tap **Install**, then open Chika and pick a comic file.
+
+It is a beta, so expect rough edges. The APK is served straight from the project's GitHub release.
+
+### iPhone version
+
+*iOS · coming soon*
+
+On its way to the **App Store**.
+
+### Website, source and older versions
+
+*More*
+
+[Project website](https://batunii.github.io/chika/)
+
+[Source and all releases on Shreyansh's GitHub](https://github.com/batunii/chika/releases)
+
+[Back to projects](https://saieeshward.github.io/projects.html)

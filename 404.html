@@ -3,26 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <title>404 - sheesh.</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="css/style.css?v=20261123o" rel="stylesheet" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found - Sai Eeshwar D</title>
+  <!-- Root-relative paths: GitHub Pages serves this file for missing URLs at any depth -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="/css/style.css?v=20261223c" rel="stylesheet" />
+  <script src="/js/components.js?v=20261223c"></script>
 </head>
 <body>
-  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:2rem;">
-    <h1 style="font-family:'Poppins',sans-serif;font-size:6rem;font-weight:800;color:var(--text-primary);margin:0 0 1.5rem;">4<span class="text-accent">0</span>4</h1>
-    <div class="terminal">
-      <div class="terminal-bar"><span></span><span></span><span></span></div>
-      <div class="terminal-body">
-        <span class="prompt">sheesh@dublin:~$</span> fetch /this-page<br>
-        error 404: not found in index<br>
-        <span class="prompt">sheesh@dublin:~$</span> run diagnostics<br>
-        hypothesis: the page was pruned, or it never converged<br>
-        confidence: 0.98<br>
-        <span class="prompt">sheesh@dublin:~$</span> cd ~<span class="status-cursor"></span>
-      </div>
+  <main id="main" class="lost">
+    <h1>4<span class="text-accent">0</span>4</h1>
+    <div class="docket">
+      <p class="docket-head"><span>table 404</span><span>1 cover</span></p>
+      <p class="docket-item">1 x <span id="lostPath">the page you asked for</span></p>
+      <p class="docket-86">86'd. Kitchen for "we're out of that".</p>
+      <p>Still on the menu:</p>
+      <ul>
+        <li><a href="/index.html"><span>Home</span><span>start here</span></a></li>
+        <li><a href="/projects.html"><span>Projects</span><span>fresh today</span></a></li>
+        <li><a href="/experience.html"><span>Experience</span><span>slow-cooked</span></a></li>
+        <li><a href="/research.html"><span>Research</span><span>2 papers</span></a></li>
+        <li><a href="/assets/reports/Resume_Sai_Eeshwar_D.pdf"><span>Resume</span><span>1 page</span></a></li>
+        <li><a href="/contact.html"><span>Contact</span><span>ask the chef</span></a></li>
+      </ul>
     </div>
-    <a href="index.html" class="btn btn-accent">Back to Home</a>
-  </div>
+  </main>
+  <script>
+    // Print the missing address on the docket (textContent, so it is never treated as HTML)
+    if (location.pathname.length > 1) document.getElementById("lostPath").textContent = location.pathname.slice(0, 80);
+  </script>
 </body>
 </html>
