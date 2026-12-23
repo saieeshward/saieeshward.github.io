@@ -251,7 +251,7 @@ CLI, Developer Tooling, Automation
 
 #### Spotify Audio Feature Viz
 
-An interactive dashboard of **114,000+ Spotify tracks**. “Mood maps” plot how positive a track sounds against its energy. Select an area in one chart and the others follow.
+An interactive dashboard for exploring a dataset of **114,000 Spotify tracks**. “Mood maps” plot how positive a track sounds against its energy. Select an area in one chart and the others follow.
 
 year: 2025 · status: shipped · stack: python
 
@@ -261,7 +261,7 @@ Python, Altair, Data Visualization, Pandas
 
 #### Transformers from Scratch
 
-GPT-style transformers written from scratch in PyTorch, down to the embeddings and multi-head attention. The 6.3M-parameter arithmetic model gets **about 75% of held-out arithmetic problems exactly right**. A second model does Boolean logic.
+Small GPT-style transformers in PyTorch, trained from scratch on arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets **about 75% of held-out problems exactly right**.
 
 year: 2025 · status: shipped · stack: pytorch
 
@@ -424,7 +424,7 @@ Napkin is an Irish AI creative studio. I work with the team on its agency platfo
 
 Koffee & Kale · Dublin
 
-Cooked brunch services of 100+ covers all the way through my MSc. Turns out a kitchen is a good place to think.
+Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think.
 
 #### ML Research Intern
 

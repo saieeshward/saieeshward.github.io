@@ -55,7 +55,7 @@
       "position": "Sous Chef",
       "location": "Dublin",
       "description": "Part-time, past role. The site gives no dates.",
-      "summary": "Cooked brunch services of 100+ covers all the way through my MSc. Turns out a kitchen is a good place to think."
+      "summary": "Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think."
     },
     {
       "name": "Virginia Tech India",
@@ -265,7 +265,7 @@
     },
     {
       "name": "Transformers from Scratch",
-      "description": "GPT-style transformers written from scratch in PyTorch, down to the embeddings and multi-head attention. The 6.3M-parameter arithmetic model gets about 75% of held-out arithmetic problems exactly right. A second model does Boolean logic.",
+      "description": "Small GPT-style transformers in PyTorch, trained from scratch on arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets about 75% of held-out problems exactly right.",
       "keywords": [
         "PyTorch",
         "NLP",

@@ -15,7 +15,7 @@ Contact: saieeshwar03@gmail.com. Write to me about agent systems, research colla
   - Kept quality ahead of price. In side-by-side tests a cheaper model dropped about 75% of the extracted facts, so the stronger model stayed on that step.
   - Changed how confidential client data reaches the models. Instead of redacting what must not be sent, an explicit allow-list says what may be.
   - Built per-client workspaces with the team, with role-based access and version history, covered by 53 automated end-to-end tests.
-- Sous Chef, Koffee & Kale, Dublin (Part-time): Cooked brunch services of 100+ covers all the way through my MSc. Turns out a kitchen is a good place to think.
+- Sous Chef, Koffee & Kale, Dublin (Part-time): Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think.
 - ML Research Intern, Virginia Tech India, Chennai (Mar – May 2025): Built classifiers that sort heart sounds into five classes: normal, plus four valve conditions. Trained on a public dataset of 1,000 recordings, using MFCC and wavelet features with SVM, KNN and DNN models. Aimed at a digital stethoscope for low-cost screening. In collaboration with IIT Madras.
 - Co-founder / Data Scientist, Syncwave Automation (Jan – Sep 2025): Co-founded the company and built the AI backend for a legal guidance platform.
 - Generative AI Intern, GoWarm, Hyderabad (Oct 2024 – Jan 2025): Automated lead qualification with a multi-agent LLM system (Python, CrewAI) that matched LinkedIn users to clients' products.

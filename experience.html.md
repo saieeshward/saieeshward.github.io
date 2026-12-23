@@ -27,7 +27,7 @@ Napkin is an Irish AI creative studio. I work with the team on its agency platfo
 
 Koffee & Kale · Dublin
 
-Cooked brunch services of 100+ covers all the way through my MSc. Turns out a kitchen is a good place to think.
+Cooked brunch services of 100+ covers through my MSc. Turns out a kitchen is a good place to think.
 
 ### ML Research Intern
 
