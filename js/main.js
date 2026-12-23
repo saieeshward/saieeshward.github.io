@@ -5,25 +5,29 @@
 (function ($) {
   "use strict";
 
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) $.fx.off = true; // jQuery fades become instant
+
   // --- Typed.js (Home page only) ---
-  if (document.getElementById("typed")) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // The markup already says "an AI Engineer"; leave it still.
-    } else {
-      new Typed("#typed", {
-        strings: [
-          "an AI Engineer",
-          "an ML Researcher",
-          "an Agent Builder"
-        ],
-        startDelay: 3000, // hold the role that is already in the markup, then start typing
-        typeSpeed: 55,
-        backSpeed: 30,
-        backDelay: 2000,
-        loop: true,
-        smartBackspace: true
-      });
-    }
+  // The markup already says "agents you can check". Type through the list once, then rest there.
+  if (document.getElementById("typed") && !reduceMotion) {
+    new Typed("#typed", {
+      strings: [
+        "agents you can check",
+        "comic readers",
+        "page unshufflers",
+        "whale song classifiers",
+        "a decent eggs benedict",
+        "agents you can check"
+      ],
+      showCursor: false, // .status-cursor in the markup is the cursor
+      startDelay: 3000, // hold the words that are already in the markup, then start typing
+      typeSpeed: 55,
+      backSpeed: 30,
+      backDelay: 2000,
+      smartBackspace: true,
+      onComplete: function () { $(".status-cursor").addClass("is-done"); }
+    });
   }
 
   // --- Navbar shrink on scroll ---
@@ -55,58 +59,6 @@
   // Trigger on load with slight delay for page paint
   setTimeout(revealElements, 100);
 
-  // --- Latest Work auto-populate (Home page) ---
-  // Single source of truth = projects.html (ordered newest-first). Takes the
-  // top 4 project cards and renders them as Latest Work cards. The static cards
-  // in #latestWork are a fallback if the fetch/parse fails (e.g. file://).
-  function populateLatestWork() {
-    var container = document.getElementById("latestWork");
-    if (!container) return;
-
-    fetch("projects.html", { cache: "no-cache" })
-      .then(function (res) { return res.text(); })
-      .then(function (html) {
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        var cards = doc.querySelectorAll(".project-grid .project-item .project-card");
-        if (!cards.length) return;
-
-        var out = [];
-
-        // Reuse the exact Projects-page card so the home page matches it; only the
-        // long description is swapped for the short data-short blurb.
-        // The full card (long description) is kept so a click opens the full details.
-        var fullCards = [];
-        Array.prototype.slice.call(cards, 0, 4).forEach(function (card, idx) {
-          var item = card.closest(".project-item");
-          var clone = card.cloneNode(true);
-          var short = item && item.getAttribute("data-short");
-          var p = clone.querySelector("p");
-          if (short && p) p.textContent = short;
-          fullCards.push(card.cloneNode(true));
-          clone.setAttribute("data-qv", String(idx));
-          out.push('<div class="col-md-6 col-lg-3 mb-4">' + clone.outerHTML + '</div>');
-        });
-        window.__qvFullCards = fullCards;
-
-        if (out.length) container.innerHTML = out.join("");
-      })
-      .catch(function () { /* keep static fallback cards */ });
-  }
-  populateLatestWork();
-
-  // --- Timeline scroll affordance: fade + hint only while there is more to scroll ---
-  $(".h-timeline-wrapper").each(function () {
-    var el = this;
-    function update() {
-      var overflow = el.scrollWidth - el.clientWidth;
-      el.classList.toggle("can-scroll", overflow > 4);
-      el.classList.toggle("fade-r", overflow - el.scrollLeft > 4);
-    }
-    $(el).on("scroll", update);
-    $(window).on("resize load", update);
-    update();
-  });
-
   // --- Project filter (Projects page) ---
   $(".filter-btn").on("click", function () {
     var filter = $(this).data("filter");
@@ -129,6 +81,19 @@
     }
   });
 
+  // --- Dialogs ---
+  // While one is open the rest of the page is inert, so Tab and screen readers stay inside it.
+  // Returns the function that undoes it. They can stack: a PDF opens on top of a details view.
+  function holdPage(dialog) {
+    var overflow = document.body.style.overflow;
+    var rest = Array.prototype.filter.call(document.body.children, function (el) { return el !== dialog && !el.inert; });
+    rest.forEach(function (el) { el.inert = true; });
+    document.body.style.overflow = "hidden";
+    return function () {
+      rest.forEach(function (el) { el.inert = false; });
+      document.body.style.overflow = overflow;
+    };
+  }
 
   // --- In-site PDF viewer ---
   // On-site PDFs (assets/...pdf) open in an overlay instead of leaving the site.
@@ -140,7 +105,7 @@
       return true;
     };
 
-    var modal, frame, titleEl, openBtn, dlBtn, lastFocus;
+    var modal, frame, titleEl, openBtn, dlBtn, lastFocus, release;
 
     function build() {
       modal = document.createElement("div");
@@ -180,14 +145,14 @@
       dlBtn.style.display = isPdf === false ? "none" : "";
       frame.src = href;
       modal.classList.add("open");
-      document.body.style.overflow = "hidden";
+      release = holdPage(modal);
       modal.querySelector(".pdf-modal-close").focus();
     }
 
     function close() {
       modal.classList.remove("open");
       frame.src = "about:blank";
-      document.body.style.overflow = "";
+      release();
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
@@ -213,37 +178,31 @@
     });
   })();
 
-  // --- Photo lightbox (Research page kitchen strip) ---
+  // --- Photo lightbox (Research page, the ring of plates) ---
   // Click or press Enter on a dish photo to view it large; arrows/swipe to move, Esc to close.
   (function () {
-    var rawImgs = document.querySelectorAll(".gallery-track img");
-    if (!rawImgs.length) return;
+    var strip = document.querySelector(".gallery-strip");
+    if (!strip) return;
 
-    var track = document.querySelector(".gallery-track");
-    var items = [];
-    var srcMap = {};
     var lastFocused = null;
+    var release = null;
     var currentIndex = 0;
-
-    for (var i = 0; i < rawImgs.length; i++) {
-      var img = rawImgs[i];
-      var src = img.getAttribute("src") || img.src;
-      var alt = img.getAttribute("alt") || "";
-      if (!Object.prototype.hasOwnProperty.call(srcMap, src)) {
-        srcMap[src] = items.length;
-        items.push({ src: src, alt: alt });
-      }
+    var items = Array.prototype.map.call(strip.querySelectorAll("img"), function (img, i) {
+      var alt = img.getAttribute("alt");
       img.setAttribute("tabindex", "0");
       img.setAttribute("role", "button");
       img.setAttribute("aria-label", "View photo: " + alt);
-      (function (el, targetIndex) {
-        function trigger() { lastFocused = el; open(targetIndex); }
-        el.addEventListener("click", trigger);
-        el.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trigger(); }
-        });
-      })(img, srcMap[src]);
-    }
+      img.addEventListener("click", function () { lastFocused = img; open(i); });
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lastFocused = img; open(i); }
+      });
+      // Keyboard focus turns the ring so this photo faces the visitor (12 photos, 30 degrees each)
+      img.addEventListener("focus", function () {
+        if (img.matches(":focus-visible")) strip.style.setProperty("--angle", (-30 * i) + "deg");
+      });
+      return { src: img.getAttribute("data-full"), alt: alt };
+    });
+    strip.addEventListener("focusout", function () { strip.style.removeProperty("--angle"); });
 
     var lightbox = document.createElement("div");
     lightbox.className = "lightbox";
@@ -274,15 +233,13 @@
     function open(index) {
       render(index);
       lightbox.classList.add("open");
-      if (track) track.classList.add("is-paused");
-      document.body.style.overflow = "hidden";
+      release = holdPage(lightbox);
       closeBtn.focus();
     }
 
     function close() {
       lightbox.classList.remove("open");
-      if (track) track.classList.remove("is-paused");
-      document.body.style.overflow = "";
+      release();
       if (lastFocused && lastFocused.focus) lastFocused.focus();
     }
 
@@ -372,10 +329,11 @@
     }, function () { flash(btn, "Copy failed"); });
   });
 
-  // --- Project quick view (home page "Details" button) ---
-  // Shows the full Projects-page card in an overlay. Esc, backdrop or close button to dismiss.
+  // --- Project details view ---
+  // Shows a project card in an overlay with its long text (.card-more). Esc, backdrop or close button to dismiss.
+  var openDetails;
   (function () {
-    var modal, panel, closeBtn, bodyContainer, activeTrigger;
+    var modal, panel, closeBtn, bodyContainer, activeTrigger, release;
 
     function initModal() {
       if (modal) return;
@@ -399,36 +357,26 @@
       closeBtn.addEventListener("click", closeQuickView);
 
       document.addEventListener("keydown", function (e) {
-        if (!modal.classList.contains("open")) return;
         // Let the PDF viewer handle Esc first when it is open on top
-        var pdf = document.querySelector(".pdf-modal.open");
-        if (e.key === "Escape") { if (!pdf) closeQuickView(); return; }
-        if (e.key === "Tab" && !pdf) {
-          var f = panel.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
-          if (!f.length) return;
-          var first = f[0], last = f[f.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
+        if (e.key === "Escape" && !document.querySelector(".pdf-modal.open")) closeQuickView();
       });
     }
 
     function closeQuickView() {
       if (!modal || !modal.classList.contains("open")) return;
       modal.classList.remove("open");
-      document.body.style.overflow = "";
+      release();
       bodyContainer.innerHTML = "";
       if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
       activeTrigger = null;
     }
 
-    window.openProjectQuickView = function (cardElement, triggerButton) {
+    openDetails = function (cardElement, triggerButton) {
       initModal();
       activeTrigger = triggerButton;
       bodyContainer.innerHTML = "";
       var clone = cardElement.cloneNode(true);
       clone.className += " qv-card";
-      clone.removeAttribute("data-qv");
       var title = clone.querySelector("h3, h4");
       if (title) title.id = "qvTitle";
       var opener = clone.querySelector(".card-details");
@@ -448,40 +396,29 @@
         bar.hidden = true;
       }
       modal.classList.add("open");
-      if (window.__addThumbHints) window.__addThumbHints(bodyContainer);
-      document.body.style.overflow = "hidden";
+      addThumbHints(bodyContainer);
+      release = holdPage(modal);
       panel.scrollTop = 0;
       closeBtn.focus();
     };
   })();
 
-  // --- Project cards open their details view ---
-  // Clicking a project card opens the full details overlay, where the visitor picks a
-  // link. Links inside a card still work directly. Keyboard users, screen readers and
-  // browser agents get a real button instead: role="button" on the whole card would
-  // hide its text and links from the accessibility tree.
-  function cardTitle(card) { var h = card.querySelector("h3, h4"); return h ? h.textContent.trim() : "project"; }
-  function prepCards(root) {
-    (root || document).querySelectorAll(".project-card").forEach(function (card) {
-      if (card.closest(".qv-modal") || card.querySelector(".card-details")) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "card-details";
-      btn.textContent = "Details: " + cardTitle(card);
-      btn.addEventListener("click", function () { openCard(card, btn); });
-      card.insertBefore(btn, card.firstChild);
-    });
-  }
-  function openCard(card, trigger) {
-    if (!window.openProjectQuickView) return;
-    var full = card.hasAttribute("data-qv") && window.__qvFullCards
-      ? window.__qvFullCards[+card.getAttribute("data-qv")] : card;
-    window.openProjectQuickView(full, trigger || null);
-  }
-  prepCards();
-  // Home cards are rendered later from projects.html; prepare them when they appear.
-  var lw = document.getElementById("latestWork");
-  if (lw && window.MutationObserver) new MutationObserver(function () { prepCards(lw); }).observe(lw, { childList: true });
+  // --- Project cards ---
+  // Cards with more to say (.card-more, hidden by CSS while scripts run) get a Details button.
+  // Clicking anywhere on such a card opens the same view; links inside still work directly.
+  // The card itself is not role="button": that would hide its text and links from screen
+  // readers and browser agents.
+  document.querySelectorAll(".project-card .card-more").forEach(function (more) {
+    var card = more.closest(".project-card");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card-details";
+    btn.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> Details';
+    btn.setAttribute("aria-label", "Details: " + card.querySelector("h3").textContent.trim());
+    btn.addEventListener("click", function () { openDetails(card, btn); });
+    card.querySelector(".project-links").appendChild(btn);
+    card.classList.add("has-more");
+  });
   function mainLink(card) {
     return card.querySelector(".project-links a") ||
       (card.closest(".qv-modal") ? card.closest(".qv-modal").querySelector(".qv-actions a") : null);
@@ -499,20 +436,17 @@
       thumb.insertAdjacentElement("afterend", hint);
     });
   }
-  window.__addThumbHints = addThumbHints;
   addThumbHints();
-  if (lw && window.MutationObserver) new MutationObserver(function () { addThumbHints(lw); }).observe(lw, { childList: true });
 
   document.addEventListener("click", function (e) {
     var card = e.target.closest(".project-card");
-    if (!card || e.target.closest("a, button")) return;
+    if (!card || e.target.closest("a, button") || String(window.getSelection())) return;
     // The picture opens the project's main link (card or details view)
     if (e.target.closest(".project-thumb")) {
       var link = mainLink(card);
       if (link) { e.preventDefault(); link.click(); return; }
     }
-    if (card.closest(".qv-modal")) return;
-    openCard(card);
+    if (card.classList.contains("has-more") && !card.closest(".qv-modal")) openDetails(card, card.querySelector(".card-details"));
   });
 
 })(jQuery);
