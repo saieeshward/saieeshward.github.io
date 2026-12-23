@@ -581,6 +581,12 @@ def missing_icons(source):
     return sorted(set(re.findall(r"\bfa[srb] (fa-[\w-]+)", text)) - drawn)
 
 
+def unclean_photos():
+    """Photos are committed without the metadata a camera adds. A plain strip can turn them sideways: rotate first."""
+    photos = [f for d in ("images", "assets") for f in (ROOT / d).rglob("*") if f.suffix.lower() in (".jpg", ".jpeg")]
+    return sorted(str(f.relative_to(ROOT)) for f in photos if b"Exif\0\0" in f.read_bytes())
+
+
 def main():
     source, doc = load()
     source["index"] = with_latest(source["index"], source["projects"])
@@ -606,9 +612,12 @@ def main():
     icons = missing_icons(source)
     if icons:
         print("Not in css/icons.css, so they show as nothing: " + ", ".join(icons))
+    photos = unclean_photos()
+    if photos:
+        print("Turn these upright and strip their metadata: " + ", ".join(photos))
     if "--check" in sys.argv:
         print("Out of date: " + ", ".join(stale) if stale else "All agent files match the pages.")
-        return 1 if stale or icons else 0
+        return 1 if stale or icons or photos else 0
     for n in stale:
         (ROOT / n).write_text(files[n], encoding="utf-8")
     print("Updated: " + ", ".join(stale) if stale else "Nothing to update.")

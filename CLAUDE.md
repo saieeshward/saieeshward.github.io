@@ -7,7 +7,7 @@
 - **Repo:** https://github.com/saieeshward/saieeshward.github.io (branch `main`)
 - **Hosting:** GitHub Pages (user site, served directly from `main`, static, no build step)
 - Push to `main` = deploy.
-- **After editing any page, run `python3 tools/build_agent_files.py`** and commit what it changes (see "Reachable by agents"). `--check` exits 1 if something is out of date, or if a page uses an icon that `css/icons.css` does not have.
+- **After editing any page, run `python3 tools/build_agent_files.py`** and commit what it changes (see "Reachable by agents"). `--check` exits 1 if something is out of date, if a page uses an icon that `css/icons.css` does not have, or if a photo still has camera metadata.
 - **After editing css or js, bump `?v=`** on every page and in 404.html (all the same value).
 - `_config.yml` keeps this file and `tools/` off the public site (they are still public in the repo) and stops GitHub Pages turning the `.html.md` copies into pages. Do not delete it.
 
@@ -45,7 +45,7 @@ js/components.js   Shared navbar + footer (getNavbar / getFooter), edit once, ap
 js/main.js         Page scripts (typed.js init, etc.)
 js/neural-bg.js    Faint node-mesh canvas behind the home hero (index.html only)
 js/scroll3d.js     Scroll progress (--p, 0 to 1) for the 3D scenes on index.html, chika.html and research.html
-images/            Dish photos: IMG_*.JPG for the photo viewer, dishes/*.jpg (420 px squares) for the turntable; projects/ thumbnails
+images/            Dish photos: IMG_*.JPG for the photo viewer, dishes/*.jpg (420 px squares) for the turntable; projects/ thumbnails. New photos: turn upright, then strip all metadata
 assets/            profile.jpg (og/twitter image), contact.jpg, setup.jpg, favicon.svg, reports/ (PDFs, decks, interactive html)
 vendor/            bootstrap, jquery, typed.js
 ```
