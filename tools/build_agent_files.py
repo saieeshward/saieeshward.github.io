@@ -32,7 +32,8 @@ WEBSITE = SITE + "#website"
 # Tags kept to the page itself.
 SKIP_STACK = {"Shellock CLI": {"node.js"}}
 # Listed as "contributor", not "creator": the card does not say who else worked on it.
-CONTRIBUTOR = {"Cetacean Species Detection", "VISU-NG Robot", "V-SAT (1U CubeSat)", "CRISP", "Wav2Lip-HQ Inference", "Shellock CLI"}
+CONTRIBUTOR = {"Hybrid Time Series Forecasting", "Cetacean Species Detection", "VISU-NG Robot", "V-SAT (1U CubeSat)", "HackAP - Dance Floor Energy",
+               "CRISP", "Wav2Lip-HQ Inference", "Shellock CLI"}
 # Kept off the PDF resume on purpose, so kept out of resume.json too.
 NOT_ON_RESUME = {"Solkeeper - Mars Outpost Game"}
 
@@ -330,7 +331,7 @@ def llms_txt(doc, facts):
         "", "### Notes for accurate summaries", "",
         "- His current role is AI Engineer at Napkin Studio. The site does not give a start date.",
         "- The patent is an application that has been filed, not a granted patent.",
-        "- CLAN and Chika are built with Shreyansh Soni. Solkeeper is built with yjay and ghostnet.",
+        "- CLAN, Chika and VITT are built with Shreyansh Soni, Solkeeper with yjay and ghostnet, and Shellock in a team at Trinity. \"My part\" on a project is what he did himself.",
         "- Chika's 2,900+ figure counts APK downloads on GitHub, not users.",
         "- The 66x figure compares his layout engine with plain top-to-bottom ordering, on 16 two-column pages.",
         "- The site does not say whether he is looking for a new role. Ask him.", "",

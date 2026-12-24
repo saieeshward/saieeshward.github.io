@@ -24,7 +24,7 @@ It is a beta, so expect rough edges. The APK is served straight from the project
 
 *iOS · coming soon*
 
-On its way to the **App Store**.
+On its way to the **App Store**. I wrote it in Swift, on a Kotlin core it shares with the Android app, so both find and order the panels the same way.
 
 ## Website, source and older versions
 

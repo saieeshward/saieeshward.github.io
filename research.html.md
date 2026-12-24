@@ -12,9 +12,11 @@ A dissertation, two papers, a patent application, some writing, video edits, and
 
 Sai Eeshwar D · Supervised by Declan O'Sullivan
 
-Transcription tools often read straight across a two-column page, so the text comes out shuffled. This layout engine finds the columns and puts the lines back in order. Over 16 two-column pages it cut mean reading-order error 66x against plain top-to-bottom ordering. The measure is Average Relative Distance, how many places the average line sits from where it belongs: 22.49 down to 0.34. XY-cut, a classical method, scored 5.19.
+Transcription tools often read straight across a two-column page, so the text comes out shuffled. I built a layout engine that finds the columns and puts the lines back in order, with no training data and no GPU. Over 16 two-column pages it cut mean reading-order error 66x against plain top-to-bottom ordering. The measure is Average Relative Distance, how many places the average line sits from where it belongs: 22.49 down to 0.34. XY-cut, a classical method, scored 5.19.
 
-It comes with seanc-has, a correction tool tested with five historians and archivists using two standard usability questionnaires (SUS and PSSUQ). The test pages draw on the Virtual Record Treasury of Ireland.
+The source files had the same mistake in their own line order, so scoring against them would have rewarded broken output. I checked the columns on every test page by eye and built a new reference instead.
+
+I also built seanc-has, a desktop and browser tool for checking and correcting the result. Five historians and archivists tried it, with two standard usability questionnaires (SUS and PSSUQ). Four finished both tasks fully, and three said they would consider using it in their own work. The test pages draw on the Virtual Record Treasury of Ireland.
 
 [Read the dissertation (PDF)](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf) · [Try the tool](https://saieeshward.github.io/seanc-has/)
 
@@ -26,7 +28,7 @@ It comes with seanc-has, a correction tool tested with five historians and archi
 
 *IEEE ICCTDC 2025*
 
-Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold and Brent oil prices, the blend beat each model on its own.
+Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold prices, the blend's average error was 27% below the best single model's, and it came first on Brent oil too.
 
 Sai Eeshwar D (first author), Pranavesh Kumar Talupuri, Aarush Shivkumar, Beebi Naseeba
 

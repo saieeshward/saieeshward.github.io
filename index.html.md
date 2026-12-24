@@ -4,7 +4,7 @@ Source: https://saieeshward.github.io/
 
 AI Engineer at **Napkin Studio**, Dublin
 
-I work on a platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, an MSc with Distinction from **Trinity College Dublin**, and brunch services of 100+ covers.
+With the Napkin team, I build the platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, an MSc with Distinction from **Trinity College Dublin**, and brunch services of 100+ covers.
 
 I build agents you can check, comic readers, page unshufflers, whale song classifiers and a decent eggs benedict.
 
@@ -25,11 +25,11 @@ Results, each linked to its details:
 
 Napkin Studio · Dublin
 
-Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
+Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
 
-- **Shipped the redesigned Deck Maker.** A person signs off at each of three gates, and a run costs about $1 in model spend.
-- **Cut the model price per token by about 60%** by picking a model for each step and caching prompts. Where a cheaper model dropped facts, the stronger one stayed.
-- **Built per-client workspaces** with the team, backed by 53 automated end-to-end tests.
+- **Shipped the redesigned Deck Maker.** It drafts a pitch deck for about $1 in model spend, and a person signs off at each of three gates.
+- **Cut the model price per token by about 60%** by testing models side by side for each step and caching prompts. Where the cheaper one dropped facts, I kept the stronger one.
+- **Built the RAG brief generator.** It turns a loose client brief into a strategy brief, with a source cited for every claim.
 
 ### ML Research Intern
 
@@ -37,7 +37,7 @@ Napkin is an Irish AI creative studio. I work with the team on its agency platfo
 
 Virginia Tech India · Chennai
 
-Heart-sound classifiers for four valve conditions, with IIT Madras
+Built classifiers that listen to a heart and tell if it is normal or has one of four valve conditions, with IIT Madras
 
 ### Generative AI Intern
 
@@ -45,7 +45,7 @@ Heart-sound classifiers for four valve conditions, with IIT Madras
 
 GoWarm · Hyderabad
 
-A multi-agent system that automated lead qualification, in **CrewAI**
+Built a multi-agent system in **CrewAI** that automated lead qualification
 
 ### AI Research Intern
 
@@ -53,16 +53,16 @@ A multi-agent system that automated lead qualification, in **CrewAI**
 
 OSCOWL & Co · Hyderabad
 
-StreamLingo, a speech-to-speech translator built on Whisper and Bark
+Built StreamLingo, a speech-to-speech translator, with Whisper and Bark
 
 ## Latest Work
 
 Four recent ones, each with something you can open.
 
-- **Solkeeper - Mars Outpost Game**: A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet.
-- **seanc-has - Fixes Shuffled Transcripts**: Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages.
-- **CLAN - Agent Handoff Format**: An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni.
-- **Chika - Smart Comic Reader**: An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni.
+- **Solkeeper - Mars Outpost Game**: A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet. My part: the NASA rovers and the scan you run on them.
+- **seanc-has - Fixes Shuffled Transcripts**: Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back, with no training data and no GPU: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages.
+- **CLAN - Agent Handoff Format**: An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. My part: the original spec, Rust SDK, CLI and desktop viewer.
+- **Chika - Smart Comic Reader**: An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. My part: the iPhone version, coming soon, and moving the reading logic into a core both apps share.
 
 ## Research
 
@@ -72,7 +72,7 @@ Four recent ones, each with something you can open.
 
 Give transcription software a page with two columns and it often reads straight across both. Every line is there, in the wrong order.
 
-My layout engine finds the columns and puts the lines back. On two-column pages, the average line went from about 22 places out of order to about a third of one.
+I built a layout engine that finds the columns and puts the lines back, with no training data and no GPU. On two-column pages, the average line went from about 22 places out of order to about a third of one.
 
 - Read across: 22.49
 - Read down: 0.34

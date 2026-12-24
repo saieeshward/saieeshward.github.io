@@ -13,7 +13,7 @@
 
 ## Owner / identity
 - **Name:** Sai Eeshwar D - brand alias **"sheesh."** (note the accent dot)
-- **Role:** AI Engineer at Napkin Studio, Dublin (exact title "AI Engineer"; no dates shown on site). Works with the Napkin team on its agency platform (startup, everyone works together; do not say "leads product"): a client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, people approve every step. Do NOT describe it as an "operating system for ad agencies". Also ML Researcher. 2 IEEE publications, 1 Indian patent application (filed, not issued). (No "live product" claim: Is It Legal To is a website only.)
+- **Role:** AI Engineer at Napkin Studio, Dublin (exact title "AI Engineer"; no dates shown on site). Builds Napkin's agency platform with the team, the resume's own wording (startup, everyone works together; do not say "leads product"): a client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, people approve every step. Do NOT describe it as an "operating system for ad agencies". Also ML Researcher. 2 IEEE publications, 1 Indian patent application (filed, not issued). (No "live product" claim: Is It Legal To is a website only.)
 - **Education:** MSc Computer Science (Intelligent Systems), Trinity College Dublin (Sep 2025 to Sep 2026), graduated with Distinction. Dissertation 72%, taught modules 62 to 83%.
 - **Based:** Dublin, Ireland.
 - **Email:** saieeshwar03@gmail.com
@@ -72,7 +72,8 @@ vendor/            bootstrap, jquery, typed.js
 Filter categories (data-category / data-filter): `ai`, `systems`, `creative`, `hardware` (+ `all`).
 Badges: `badge-current` (In Progress), `badge-live` (Live), `badge-published` (Published). Subtitle: "Things I've built, newest first. Most link to code, a report or a live demo."
 Add-a-project template is in an HTML comment at the bottom of the project grid.
-**Card text:** the first `<p>` is one or two sentences anyone can follow. More goes in `<p class="card-more">`: it shows in the Details view (main.js adds the button and makes the card clickable) and in place when JavaScript is off. The first link is the main one; the picture opens it.
+**Card text:** the first `<p>` is one or two sentences anyone can follow. More goes in one or two short `<p class="card-more">` after it: they show in the Details view (main.js adds the button and makes the card clickable) and in place when JavaScript is off. The first link is the main one; the picture opens it.
+**Shared projects:** the first `<p>` ends with who built it and what Sai did: `Built with Shreyansh Soni. <strong>My part:</strong> ...` (the generator reads the names after "Built with", so keep that a sentence of its own). See "Who did what" for the facts.
 **Home:** the first four cards are copied into Latest Work by the generator. Do not edit them in index.html.
 
 Current projects (newest first):
@@ -82,8 +83,8 @@ Current projects (newest first):
 | seanc-has - Fixes Shuffled Transcripts (the MSc dissertation and its app, 2026; official title "Improvement of Image to Transcription Process for Documents"; reading-order layout engine for multi-column PAGE XML, ARD 22.49 to 0.34) | ai | Live | live tool `seanc-has/`, `assets/reports/image-to-transcription-dissertation.pdf`, github.com/saieeshward/Disseration |
 | CLAN - Agent Handoff Format (Context and Live Agent Notation; Rust, MPL-2.0) | systems | - | github.com/saieeshward/clan |
 | Chika - Smart Comic Reader (Android/Kotlin, on-device YOLO) | ai | - | chika.html, github.com/batunii/chika |
-| VITT - Very Interesting Transaction Tracking (multi-currency expense tracker; Kotlin Multiplatform, Apache-2.0, pre-alpha) | systems | In Progress | saieeshward.github.io/vitt/ + github.com/saieeshward/vitt |
-| Shellock CLI | systems | shipped | github.com/saieeshward/Shellock |
+| VITT - Very Interesting Transaction Tracking (multi-currency expense tracker; Kotlin Multiplatform, Apache-2.0; feature-complete for 1.0, not in the stores yet) | systems | In Progress | saieeshward.github.io/vitt/ + github.com/saieeshward/vitt |
+| Shellock CLI (team project for an MSc module) | systems | shipped | github.com/saieeshward/Shellock |
 | Spotify Audio Feature Viz | creative | - | report on the site (repo not public) |
 | Transformers from Scratch | ai | - | report on the site (repo not public) |
 | Lucene Search Engine | systems | - | report on the site (repo not public) |
@@ -105,12 +106,12 @@ Current projects (newest first):
 - **IEEE ICCTDC 2025:** Hybrid Time Series Forecasting with ARIMA, ESN, LSTM. DOI 10.1109/ICCTDC64446.2025.11158940
 - **MSc Dissertation (TCD 2026, supervisor Declan O'Sullivan):** "Improvement of Image to Transcription Process for Documents". PDF at `assets/reports/image-to-transcription-dissertation.pdf`. Shown on research.html under its own "MSc Dissertation (Distinction)" label, not as a publication. First section on the page (newest first); the generator finds it by `id="dissertation"`. Card CTAs: "Read the dissertation (PDF)" and "Try the tool". NOT an LLM-vs-CNN study: it is a geometric reading-order engine (4 column-detection strategies) + seanc-has review app.
 - **Article:** "Tithe" on Medium.
-- Each paper has a one-line plain summary (`.pub-summary`), which also feeds the agent files.
+- Each paper has a one-line plain summary (`.pub-summary`), and the dissertation has three short ones. They also feed the agent files.
 - Dish turntable (see 3D scenes), video portfolio (Google Drive embeds, DaVinci Resolve).
 
 ## Experience (experience.html / index.html)
 Featured card above the timeline (not repeated in it):
-- **Napkin Studio** - AI Engineer, Dublin (current; no dates shown). Descriptor: "Napkin is an Irish AI creative studio. I work with the team on its agency platform. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step."
+- **Napkin Studio** - AI Engineer, Dublin (current; no dates shown). Descriptor: "Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step."
 - Results on experience.html (all from the resume or supplied by the owner): Deck Maker (~$1 a run), RAG brief generator, ~60% lower model price per token, quality over price (the 75% test), allow-list for confidential client data, per-client workspaces with 53 end-to-end tests.
 
 Timeline, newest first:
@@ -133,7 +134,7 @@ Rust, TypeScript, React, Kotlin, Evals (alongside RAG), Agent Systems, On-Device
 Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy of Computing using Python, Programming For Everybody (Python), Python Data Structures, the unnamed IBM Certification.
 
 ## Copy notes
-- Hero: "AI Engineer at Napkin Studio, Dublin", then what he does and what came before, then "Write to me about ...". The mono line "> I build ..." types through: agents you can check, comic readers, page unshufflers, whale song classifiers, a decent eggs benedict; once, then rests on the first.
+- Hero: "AI Engineer at Napkin Studio, Dublin", then what he builds with the Napkin team and what came before, then "Write to me about ...". The mono line "> I build ..." types through: agents you can check, comic readers, page unshufflers, whale song classifiers, a decent eggs benedict; once, then rests on the first.
 - **Receipts** (home, under the hero): four results. Each links to the exact place that shows its figure (`research.html#publications`, `projects.html#clan`, ...), so change both together.
 - Running gag, kept light: the figures are numbered Fig. 1 to 5 across the site, and the kitchen turns up once per page at most. Facts first, joke second.
 - Recipe: serves "Teams who ship"; currently "AI Engineer @ Napkin Studio"; closing "Plate it up. Code on GitHub, papers on IEEE Xplore, food on the plate. Serve warm."
@@ -151,10 +152,10 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **Napkin card** includes the Deck Maker outcome line (supplied by owner; "client-by-client home" is worded as built, not shipped, because the source notes said it awaited approval).
 - **Resume:** navbar links `assets/reports/Resume_Sai_Eeshwar_D.pdf`, a public version built from the Master (no phone number, no immigration status, no job-search line; Napkin entry has no dates). Do NOT publish `assets/reports/resumes/` (tailored private versions with phone number and work-authorisation/visa details; untracked on purpose). `assets/reports/resume.pdf` is an unlinked copy of it, for old links; update both together.
 - **Dissertation PDF** replaced with the owner-supplied final version (125 pages, Aug 2026, supervisor Declan O'Sullivan), same path `assets/reports/image-to-transcription-dissertation.pdf`.
-- **Co-author:** CLAN and Chika are both built with Shreyansh Soni (GitHub `batunii`); the credit "Built with Shreyansh Soni" appears on both cards and on chika.html. Keep it when editing those cards.
+- **Co-author:** CLAN, Chika and VITT are built with Shreyansh Soni (GitHub `batunii`); the credit "Built with Shreyansh Soni" appears on all three cards and on chika.html. Keep it when editing those cards.
 - **Chika download stat:** site says "2,900+ APK downloads" (GitHub API, Nov 2026: APK 2,984, .aab 58, IPA 92, total 3,134). These are raw download counts, not users (1,998 are the v0.1.0 APK; all releases dated 2026-07-08). Dec 23 2026: APK 3,363. The site and the resume both say 2,900+; change them together. Do not imply user counts.
 - **Round 3:** projects.html now has the first 6 cards in the main grid and the rest inside a collapsed `<details class="earlier-work">` (Is It Legal To card unchanged, just moved there). New projects go at the top of the first grid. Filter buttons open the Earlier work section when a category is chosen.
-- **Chika iOS:** site says iOS is "coming soon to the App Store". The unsigned IPA download and sideload steps were removed from chika.html; Chika's home/projects cards no longer claim iOS availability.
+- **Chika iOS:** site says iOS is "coming soon to the App Store". The unsigned IPA download and sideload steps were removed from chika.html; Chika's cards say he built the iPhone version, "coming soon". It is not out yet, so never word it as available.
 - **Napkin cost figures** (60% per-call cost cut via Sonnet 5.5 + prompt caching, ~93% cache hits in testing, cheaper model dropped ~75% of facts so stronger model kept, 82% saving traded for quality) were supplied by the owner and confirmed OK to publish by Napkin. Since Round 5, don't name Sonnet 5.5 or say the default model was switched (owner's call); the 82% figure is dropped.
 - **Lucene figures** keep four decimals on the site (0.2652 to 0.3676): the rounded ones give 38.9%, not the 38.6% in the report.
 - **Average Relative Distance** is explained wherever it appears: how many places the average line sits from where it belongs.
@@ -167,8 +168,21 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **Solkeeper (Nov 23 2026):** described as "built in two days", no hackathon or Space Apps mention (owner). Added as the newest card (top of projects.html, Live badge, link https://randoms.games/mars/outpost/, page title "Solkeeper"). Spotify Viz moved into Earlier work (now 14) to keep 6 cards in the main grid. Team credit: "Built with yjay and ghostnet" (owner-confirmed handles; keep it in the card's first paragraph). Any Space Apps result is unconfirmed; don't add one. Portfolio only: Solkeeper is deliberately NOT on the resume.
 - **Review (Nov 23 2026):** owner keeps the portfolio skills lists as they are (Go, Java, Distributed Systems, Evals stay; the resume differs on purpose). Wav2Lip card no longer claims "Productionised" or 30 FPS / 4K (unverified). Experience order (Virginia Tech above Syncwave) is fine as is. Contact social grid is 2x2; gallery photos have descriptive alt text.
 
+## Who did what (Dec 2026)
+Every role and project says what Sai did and ends with a result. Lead with his action ("Built", "Cut", "I replaced"). Shared work names the others first, then **My part:**. Ask Sai when his part or a result is missing. Never guess.
+- **Napkin:** "with the team" for the platform and the workspaces, "I" for the model choice, the caching and the allow-list, as on the resume.
+- **CLAN** (public git history): Sai wrote the original spec, the first Rust SDK and CLI, the desktop viewer and the release pipeline. Shreyansh added fork, merge and conflict reports, and the patch commands. Test facts on the card: 258 agents, with and without CLAN; four agents writing the same four fields. Use only those, no percentages.
+- **Chika** (public git history): Shreyansh wrote most of the Android app and the panel planner. Sai moved the reading logic into a shared Kotlin module and wrote the iPhone app in Swift. The YOLO model is a ready-made one, so do not say he trained it.
+- **VITT:** its README and website credit both of them. 881 `@Test` functions, run in CI (counted Dec 2026).
+- **Shellock:** team project at Trinity. What it does was checked in its code: approval prompt, allow-list, rollback, templates, known errors.
+- **Solkeeper:** his part is the NASA rovers, the scan, and animation of the hatches, the astronaut, the weather and the dusk.
+- **Dissertation:** chapters 1, 5, 6 and 7. From the user study, use only: five historians and archivists, four finished both tasks fully, three would consider using it at work.
+- **From the reports in `assets/reports/`:** Lucene, the final system's P@20 of 0.5360 (10.7 of the first 20); Transformers, 20,000 problems and 0.855 / 0.542 on addition / multiplication; Spotify, 1,500 tracks from each of 10 genres; ShutterBoxd, 10 classes; Fencer-PRO, the group's own work table; Forecasting, gold MAE 162.72 against 224.14 for the best single model (27% lower).
+- **Heart sounds:** the experiment (three models, three feature sets, 200 recordings a class) is on the diagram on its card.
+- **Ask Sai before adding:** his part in the Lucene team, CRISP, Wav2Lip-HQ, VISU-NG, V-SAT and HackAP; results for GoWarm and OSCOWL; any new comparison or percentage.
+
 ## Dec 2026: wording, 3D scroll scenes, personality
-- **Wording pass** for recruiters: same facts, plainer sentences. "First author" is stated on both IEEE papers (author order, and the resume says so). "Patent" is now "patent application" everywhere. Lucene says "Built in a team of four" and Fencer-PRO says "Group" (both from their reports).
+- **Wording pass** for recruiters: same facts, plainer sentences. "First author" is stated on both IEEE papers (author order, and the resume says so). "Patent" is now "patent application" everywhere. Lucene says "Built in a team of four" and Fencer-PRO says "Group of six" (both from their reports).
 - **3D scenes** (`[data-scroll3d]`): `js/scroll3d.js` only sets `--p` from 0 to 1; all motion is CSS `calc()` on transform and opacity, under "SCROLL 3D SCENES" in style.css. Each scene's default `--p` in CSS is its best still picture, shown with no JS and under reduced motion. `data-from` / `data-to` = where the element's centre sits in the window (fraction of height) at the start and end. `data-intro` = start at 1 and ease open on load.
   1. `.strata` (home hero, Fig. 1): the portrait with four layers behind it, oldest at the back: whale songs 2023, heartbeats 2025, brunch orders (no date, on purpose), handwriting 2026. Opens on load, folds up as you scroll away. Its still picture is `--p: 0` (open).
   2. `.pass` (home, Napkin card, Fig. 2): order tickets swing down onto a kitchen pass, one per step of the platform, and each gets stamped "approved".
