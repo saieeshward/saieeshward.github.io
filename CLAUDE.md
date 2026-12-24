@@ -9,7 +9,7 @@
 - Push to `main` = deploy.
 - **After editing any page, run `python3 tools/build_agent_files.py`** and commit what it changes (see "Reachable by agents"). `--check` exits 1 if something is out of date, if a page uses an icon that `css/icons.css` does not have, or if a photo still carries camera metadata.
 - **After editing css or js, bump `?v=`** on every page and in 404.html (all the same value).
-- `_config.yml` keeps this file, `tools/` and `research/` off the public site (they are still public in the repo) and stops GitHub Pages turning the `.html.md` copies into pages. Do not delete it.
+- `_config.yml` keeps this file, `tools/` and `research-notes/` off the public site (they are still public in the repo) and stops GitHub Pages turning the `.html.md` copies into pages. Do not delete it.
 
 ## Owner / identity
 - **Name:** Sai Eeshwar D - brand alias **"sheesh."** (note the accent dot)
@@ -21,7 +21,8 @@
 - **GitHub accounts:** every GitHub link on the site uses `saieeshward`, except Chika (`batunii/chika`, Shreyansh Soni's). Older repos under `EESH-843` are not public, so nothing links to them.
 
 ## Research folder
-- `research/` holds public editions of research only: patterns, sources and the changes for this site. Anyone can read it on GitHub, so nothing goes in it that the site itself could not say: no criticism of named people's sites, no open questions about Napkin, nothing about job searching, no amounts of money. The full notes stay outside this repository.
+- **The folder is `research-notes/`, not `research/`.** An entry in `_config.yml`'s exclude list also hides every file whose name starts with it, so excluding `research` returned 404 for research.html (24 Dec 2026). Never add an entry that is the start of a page's name.
+- `research-notes/` holds public editions of research only: patterns, sources and the changes for this site. Anyone can read it on GitHub, so nothing goes in it that the site itself could not say: no criticism of named people's sites, no open questions about Napkin, nothing about job searching, no amounts of money. The full notes stay outside this repository.
 
 ## Tech stack
 - Plain static HTML + Bootstrap (vendored in `vendor/bootstrap/`), jQuery, Typed.js.
@@ -42,7 +43,7 @@ robots.txt         Allows every crawler; names the AI ones (written by hand)
 llms.txt, llms-full.txt, resume.json, sitemap.xml, *.html.md   GENERATED from the pages, do not edit by hand
 tools/build_agent_files.py   Generates those, the JSON-LD in each page's head, and three of the Selected Work cards on the home page
 _config.yml        What GitHub Pages leaves out (see Deploy)
-research/          Findings behind the site's wording (owner asked for them here, Dec 2026). Public in the repo, kept off the site by _config.yml
+research-notes/    Findings behind the site's wording (owner asked for them here, Dec 2026). Public in the repo, kept off the site by _config.yml
 css/icons.css      The icons in use
 css/style.css      All styling (single file)
 js/components.js   Shared navbar + footer (getNavbar / getFooter), edit once, applies everywhere
