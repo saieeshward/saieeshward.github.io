@@ -1974,7 +1974,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 
 /* ===== HERO CANVAS (js/neural-bg.js) ===== */
 
-.hero-section { position: relative; }
+.hero-section { position: relative; overflow-x: clip; } /* Firefox counts the tilted portrait layers as page width */
 
 .hero-canvas {
   position: absolute;
