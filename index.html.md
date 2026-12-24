@@ -12,7 +12,7 @@ Write to me about agent systems, research collaborations, product ideas, or just
 
 Results, each linked to its details:
 
-- [~$1 model cost for an agent-drafted pitch deck at Napkin](https://saieeshward.github.io/experience.html)
+- [3 human sign-offs per agent-drafted pitch deck at Napkin](https://saieeshward.github.io/experience.html)
 - [2,900+ APK downloads of Chika, a comic reader for Android](https://saieeshward.github.io/chika.html)
 - [2 first-author IEEE papers, plus a patent application](https://saieeshward.github.io/research.html#publications)
 - [€10,000 innovation voucher behind CLAN, a handoff format for agents](https://saieeshward.github.io/projects.html#clan)
@@ -52,7 +52,7 @@ Napkin Studio · Dublin
 
 Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
 
-- **Shipped the redesigned Deck Maker.** It drafts a pitch deck for about $1 in model spend, and a person signs off at each of three gates.
+- **Shipped the redesigned Deck Maker.** It drafts a pitch deck, with sourced market data, and a person signs off at each of three gates.
 - **Cut the model price per token by about 60%** by testing models side by side for each step and caching prompts. Where the cheaper one dropped facts, I kept the stronger one.
 - **Built the RAG brief generator.** It turns a loose client brief into a strategy brief, with a source cited for every claim.
 
