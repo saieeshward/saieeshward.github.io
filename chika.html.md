@@ -2,7 +2,17 @@
 
 Source: https://saieeshward.github.io/chika.html
 
-A comic reader for Android. It finds the panels on a page and takes you through them one at a time, so there is no pinching and zooming. Works fully offline. 2,900+ APK downloads so far. Built with Shreyansh Soni.
+A comic reader for iPhone and Android. It finds the panels on a page and takes you through them one at a time, so there is no pinching and zooming. Works fully offline. 2,900+ APK downloads so far. Built with Shreyansh Soni.
+
+## Download for iPhone
+
+*iOS · on the App Store*
+
+Free, and listed as **Chika - Chitra Katha**. It reads CBZ and CBR, including RAR5, and nothing is uploaded.
+
+[App Store](https://apps.apple.com/app/id6839192163)
+
+It is written in Swift, on a Kotlin core it shares with the Android app, so both find and order the panels the same way.
 
 ## Download for Android
 
@@ -20,18 +30,14 @@ Version **0.2.2 beta** · about 14 MB · reads CBZ, CBR and RAR5. The YOLO model
 
 It is a beta, so expect rough edges. The APK is served straight from the project's GitHub release.
 
-## iPhone version
-
-*iOS · coming soon*
-
-On its way to the **App Store**. I wrote it in Swift, on a Kotlin core it shares with the Android app, so both find and order the panels the same way.
-
 ## Website, source and older versions
 
-*More*
+- [Case study: how it was built](https://saieeshward.github.io/projects.html#chika)
+- [Project website](https://batunii.github.io/chika/)
+- [Source and all releases, on Shreyansh's GitHub](https://github.com/batunii/chika/releases)
 
-[Project website](https://batunii.github.io/chika/)
+## Let's Talk
 
-[Source and all releases on Shreyansh's GitHub](https://github.com/batunii/chika/releases)
+Questions about Chika, or something broke? Write to me.
 
-[Back to projects](https://saieeshward.github.io/projects.html)
+[saieeshwar03@gmail.com](mailto:saieeshwar03@gmail.com) · [See my projects](https://saieeshward.github.io/projects.html)

@@ -44,21 +44,6 @@
     $(".navbar-collapse").collapse("hide");
   });
 
-  // --- Scroll reveal ---
-  function revealElements() {
-    $(".fade-up").each(function () {
-      var elementTop = $(this).offset().top;
-      var viewportBottom = $(window).scrollTop() + $(window).height();
-      if (elementTop < viewportBottom - 60) {
-        $(this).addClass("visible");
-      }
-    });
-  }
-
-  $(window).on("scroll", revealElements);
-  // Trigger on load with slight delay for page paint
-  setTimeout(revealElements, 100);
-
   // --- Project filter (Projects page) ---
   $(".filter-btn").on("click", function () {
     var filter = $(this).data("filter");
@@ -171,7 +156,7 @@
       if (isReport && window.matchMedia("(max-width: 767px)").matches) return;
       if (isPdf && !canPreview()) return;
       e.preventDefault();
-      var card = a.closest(".project-card, .pub-card, .patent-card, .work-card");
+      var card = a.closest(".project-card, .case, .pub-card, .patent-card, .work-card");
       var heading = card && card.querySelector("h2, h3, h4");
       var title = heading ? heading.textContent.trim() : (a.textContent.trim() || "Document");
       open(href, title, isPdf);
@@ -432,10 +417,11 @@
       (card.closest(".qv-modal") ? card.closest(".qv-modal").querySelector(".qv-actions a") : null);
   }
   function addThumbHints(root) {
-    (root || document).querySelectorAll(".project-card").forEach(function (card) {
-      var thumb = card.querySelector(".project-thumb");
+    (root || document).querySelectorAll(".project-card, .case").forEach(function (card) {
+      var thumb = card.querySelector(".project-thumb, .case-pic img");
       var link = mainLink(card);
       if (!thumb || !link || card.querySelector(".thumb-hint")) return;
+      if (card.closest(".picks")) return; // home page: the whole card is already a link
       card.classList.add("thumb-links");
       var hint = document.createElement("span");
       hint.className = "thumb-hint";
@@ -447,10 +433,10 @@
   addThumbHints();
 
   document.addEventListener("click", function (e) {
-    var card = e.target.closest(".project-card");
+    var card = e.target.closest(".project-card, .case");
     if (!card || e.target.closest("a, button") || String(window.getSelection())) return;
-    // The picture opens the project's main link (card or details view)
-    if (e.target.closest(".project-thumb")) {
+    // The picture opens the project's main link (card, case study or details view)
+    if (e.target.closest(".project-thumb, .case-pic")) {
       var link = mainLink(card);
       if (link) { e.preventDefault(); link.click(); return; }
     }

@@ -43,7 +43,7 @@ Built classifiers, with IIT Madras, that listen to a heart and tell if it is nor
 
 Syncwave Automation
 
-Co-founded the company and built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources.
+Co-founded the company. We built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources.
 
 ### Generative AI Intern
 
@@ -112,3 +112,9 @@ Side work: edited a short film for **bob_2.3**. [Watch the film](https://drive.g
 HACCP Food Safety (Level 2)
 
 Postman API Fundamentals Student Expert
+
+## Let's Talk
+
+The one-page version is my resume. For anything it leaves out, write to me.
+
+[saieeshwar03@gmail.com](mailto:saieeshwar03@gmail.com) · [Read my resume](https://saieeshward.github.io/assets/reports/Resume_Sai_Eeshwar_D.pdf)

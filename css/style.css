@@ -171,13 +171,22 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   align-items: center;
 }
 
-.hero-greeting {
-  font-size: 1rem;
-  color: var(--accent);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
+/* The markup is in phone order: intro, buttons, receipt, the rest of the bio, portrait.
+   Wide screens put the portrait on the right and the receipt under both columns. */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero-grid .strata { align-self: center; }
+@media (min-width: 992px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: 1fr auto auto auto 1fr auto;
+    grid-template-areas: ". pic" "intro pic" "before pic" "act pic" ". pic" "receipt receipt";
+    column-gap: 30px;
+  }
+  .hero-intro { grid-area: intro; }
+  .hero-before { grid-area: before; }
+  .hero-act { grid-area: act; }
+  .hero-grid .strata { grid-area: pic; }
+  .hero-grid .receipt { grid-area: receipt; }
 }
 
 .hero-name {
@@ -296,8 +305,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 
 /* ===== SECTION RHYTHM ===== */
 
-.latest-section,
-.experience-preview-section,
+.home-section,
 .skills-strip-section,
 .recipe-section,
 .contact-cta-section {
@@ -364,6 +372,11 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 .section-header-stacked { flex-direction: column; align-items: flex-start; }
 .section-header-stacked .section-heading { margin-bottom: 0.5rem; }
 
+@media (max-width: 767px) {
+  .section-header { margin-bottom: 0.4rem; }
+  .section-header-stacked { margin-bottom: 1.4rem; }
+}
+
 .see-all {
   font-family: var(--font-head);
   font-size: 0.92rem;
@@ -398,13 +411,6 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   color: var(--bg-dark);
   text-decoration: none;
 }
-
-.see-all-bar i {
-  font-size: 0.9rem;
-  transition: transform 0.2s;
-}
-
-.see-all-bar:hover i { transform: translateX(4px); }
 
 /* ===== FEATURED SECTION ===== */
 
@@ -459,7 +465,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 }
 
 .project-tags span {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-family: var(--font-mono);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -493,11 +499,9 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   display: inline-block;
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   padding: 0.25rem 0.55rem;
   border-radius: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 0.5rem;
 }
 
@@ -505,8 +509,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 .badge-live { background: #4CAF50; color: #fff; }
 
 /* Status pills: small pill in the card's top-right corner with a coloured dot.
-   Live (green) and In Progress (teal) pulse; Published (blue) stays still.
-   Used on project cards (.badge-*) and home Latest Work cards (.live-pill). */
+   Live is green, In Progress takes the accent, Published is blue. */
 .project-card .badge-live,
 .project-card .badge-current,
 .project-card .badge-published,
@@ -522,11 +525,9 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .project-card .badge-live, .live-pill, .status-live {
@@ -559,24 +560,6 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   background: currentColor;
 }
 
-.project-card .badge-live::before,
-.live-pill::before,
-.status-live::before { animation: live-pulse 2s ease-out infinite; }
-.project-card .badge-current::before,
-.status-progress::before { animation: progress-pulse 2s ease-out infinite; }
-
-@keyframes live-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.6); }
-  70%  { box-shadow: 0 0 0 6px rgba(76, 175, 80, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
-}
-
-@keyframes progress-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6); }
-  70%  { box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
-}
-
 /* Keep titles clear of the pill */
 .project-card:has(.badge-live) :is(h2, h3, h4) { padding-right: 4.5rem; }
 .project-card:has(.badge-published) :is(h2, h3, h4) { padding-right: 6rem; }
@@ -598,6 +581,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   font-size: 1.05rem;
   color: var(--text-secondary);
   max-width: 600px;
+  text-wrap: balance;
 }
 
 /* ===== FILTER TAGS ===== */
@@ -630,9 +614,43 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   background: var(--accent-dim);
 }
 
+/* ===== CASE STUDIES (projects.html) =====
+   The four projects to see first. No card, no dialog: everything is in the open, so the block
+   looks different from the grid of smaller projects under it. */
+
+.cases-section { padding: 0 0 1rem; }
+
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.8rem 2.5rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--border);
+}
+.case:first-of-type { padding-top: 0; border-top: 0; }
+
+.case-pic { position: relative; align-self: start; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; }
+.case-pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
+
+.case h3 { margin-bottom: 0.7rem; font-size: 1.6rem; line-height: 1.25; }
+.case-head > p { margin-bottom: 1rem; font-size: 1rem; line-height: 1.7; color: var(--text-secondary); }
+.case strong { color: var(--text-primary); font-weight: 600; }
+.case .project-links { gap: 0.6rem; margin: 0; padding: 0.2rem 0 0; border: 0; }
+
+.case-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1.4rem 2.2rem; margin: 0; }
+.case-facts dt { margin-bottom: 0.3rem; font-family: var(--font-head); font-size: 0.98rem; font-weight: 600; color: var(--text-primary); }
+.case-facts dd { margin: 0; font-size: 0.94rem; line-height: 1.65; color: var(--text-secondary); }
+.case-note { grid-column: 1 / -1; margin: 0; max-width: 100ch; font-size: 0.82rem; line-height: 1.6; color: var(--text-muted); }
+
+@media (max-width: 767px) {
+  .case { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 2.4rem 0; }
+  .case h3 { font-size: 1.35rem; }
+}
+
 /* ===== PROJECTS SECTION ===== */
 
 .projects-section { padding: 0 0 5rem; }
+.cases-section + .projects-section { padding-top: 3.5rem; border-top: 1px solid var(--border); }
 
 /* ===== HORIZONTAL TIMELINE (EXPERIENCE) ===== */
 
@@ -695,7 +713,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   display: block;
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--accent);
   margin-bottom: 0.6rem;
@@ -708,13 +726,10 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   border-radius: 10px;
   padding: 1.2rem;
   margin-right: 1.5rem;
-  transition: border-color 0.3s;
   overflow: hidden;
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
-
-.h-timeline-card:hover { border-color: var(--accent); }
 
 .h-timeline-card :is(h2, h3, h4) {
   font-size: 1.05rem;
@@ -794,9 +809,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   display: inline-block;
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
   color: var(--accent);
   background: var(--accent-dim);
   border: 1px solid var(--accent);
@@ -846,10 +859,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   padding: 2rem 1.5rem;
   text-align: center;
   height: 100%;
-  transition: border-color 0.3s;
 }
-
-.edu-card:hover { border-color: var(--accent); }
 
 .edu-icon {
   font-size: 2rem;
@@ -920,12 +930,6 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   background: var(--bg-card);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  transition: all 0.2s;
-}
-
-.skill-tags span:hover {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 
 .cert-grid {
@@ -1006,8 +1010,6 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   font-family: var(--font-head);
   font-size: 0.72rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--accent);
   margin-bottom: 0.5rem;
 }
@@ -1185,11 +1187,9 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 }
 
 .contact-card-item :is(h2, h3, h4) {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 0.15rem;
 }
 
@@ -1278,19 +1278,8 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   }
   .site-footer .social-icons {
     justify-content: flex-start;
-    margin-top: 0.75rem;
   }
 }
-
-/* ===== ANIMATIONS ===== */
-
-/* Simple entrance - no scroll-triggered lazy-load feel */
-.fade-up {
-  opacity: 1;
-  transform: none;
-}
-
-/* .delay-* classes reserved for future animation use */
 
 /* ===== RESPONSIVE ===== */
 
@@ -1303,11 +1292,6 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 }
 
 @media (max-width: 576px) {
-  .hero-section { padding-top: 100px; }
-  .hero-name { font-size: 2.2rem; }
-  .hero-typed { font-size: 1.05rem; }
-  .hero-actions { flex-direction: column; }
-  .hero-actions .btn { text-align: center; }
   .page-header { padding: 7rem 0 2rem; }
   .page-title { font-size: 1.8rem; }
   .timeline { padding-left: 1.5rem; }
@@ -1385,6 +1369,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 }
 
 @media (max-width: 991px) {
+  #topNav, #topNav.scrolled { padding: 0.4rem 0; }
   #topNav.navbar-expand-lg > .container { padding-left: 16px; padding-right: 16px; }
   #topNav .navbar-collapse {
     background: var(--bg-dark);
@@ -1397,11 +1382,9 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 
 .meta-label {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-family: var(--font-mono);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--text-muted);
   margin-bottom: 0.3rem;
 }
@@ -1569,10 +1552,22 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   font-weight: 600;
 }
 
-/* ===== EXPERIENCE PREVIEW (Home Page) ===== */
+/* ===== HOME SECTIONS: selected work, experience, research ===== */
 
-.experience-preview-section {
-  padding: 3.5rem 0;
+.home-section { padding: 3.5rem 0; }
+
+.home-section .pub-card { display: flex; flex-direction: column; height: 100%; margin-bottom: 0; }
+.home-section .pub-actions { margin-top: auto; padding-top: 0.9rem; }
+
+.section-note { margin: 0; font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); text-align: center; }
+
+/* Three case studies as cards, copied from projects.html. The first link covers the whole card. */
+.picks { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
+.picks .project-card { height: auto; }
+@media (min-width: 992px) { .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; } }
+@media (min-width: 576px) and (max-width: 991px) { /* tablets: picture beside the text */
+  .picks .project-card { padding-left: calc(40% + 1.5rem); }
+  .picks .project-thumb { position: absolute; inset: 1.5rem auto auto 1.5rem; width: calc(40% - 1.5rem); margin: 0; border: 1px solid var(--border); border-radius: 8px; }
 }
 
 .exp-preview-grid {
@@ -1628,7 +1623,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   .exp-preview-grid { grid-template-columns: 1fr; }
 }
 
-/* ===== CONTACT CTA (Home Page) ===== */
+/* ===== CONTACT BLOCK (last on every page but Contact) ===== */
 
 .contact-cta-section {
   padding: 3.5rem 0;
@@ -1649,14 +1644,18 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 
 .cta-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
 }
 
-/* ===== LATEST WORK SECTION ===== */
+@media (max-width: 767px) {
+  .home-section, .skills-strip-section, .recipe-section, .contact-cta-section { padding: 2.6rem 0; }
+}
 
-.latest-section {
-  padding: 3.5rem 0;
+@media (max-width: 576px) {
+  .contact-cta-inner { padding: 2rem 1.25rem; }
+  .cta-actions { gap: 0.6rem; }
 }
 
 /* ===== WORK CARDS (Fully Clickable) ===== */
@@ -1696,10 +1695,8 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 
 .work-type {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--accent);
   margin-bottom: 0.5rem;
   display: block;
@@ -1734,9 +1731,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   cursor: pointer;
   list-style: none;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.88rem;
   color: var(--accent);
   padding: 0.9rem 1.1rem;
   border: 1px solid var(--border);
@@ -1779,39 +1774,6 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   opacity: 0.6;
 }
 
-/* ===== CREATIVE CTA (under Research on Home) ===== */
-
-.creative-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.5rem;
-  margin-top: 0.5rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  text-decoration: none;
-  transition: all 0.25s;
-}
-
-.creative-cta:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.creative-cta i {
-  color: var(--accent);
-  font-size: 0.85rem;
-  transition: transform 0.2s;
-}
-
-.creative-cta:hover i {
-  transform: translateX(4px);
-}
-
 /* ===== CLICKABLE CARDS (Research page) ===== */
 
 a.clickable-card {
@@ -1841,10 +1803,13 @@ a.clickable-card :is(h2, h3, h4) {
   font-weight: 500;
   color: var(--accent);
   margin-top: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.card-cta i { font-size: 0.7rem; margin-left: 0.3rem; transition: margin-left 0.2s; }
-a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
+.link-list { list-style: none; margin: 0; padding: 0; }
+.link-list a { padding: 0.35rem 0; }
+.link-list i { width: 1.6em; }
 
 /* ===== VIDEO EMBEDS ===== */
 
@@ -1954,7 +1919,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 
 .card-meta {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   margin-bottom: 0.6rem;
 }
@@ -1974,7 +1939,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 
 /* ===== HERO CANVAS (js/neural-bg.js) ===== */
 
-.hero-section { position: relative; }
+.hero-section { position: relative; overflow-x: clip; } /* Firefox counts the tilted portrait layers as page width */
 
 .hero-canvas {
   position: absolute;
@@ -1997,15 +1962,14 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
    Status pills (.status-pill / .badge-* / .live-pill) sit in the top-right corner. */
 .project-card, .work-card, .pub-card, .patent-card, .edu-card, .h-timeline-card,
 .featured-role, .contact-card, .social-card, .recipe-card, .video-embed-card,
-.video-browse-card, .creative-cta {
+.video-browse-card {
   border-radius: 12px;
 }
 
 .pub-card, .patent-card, .work-card, .project-card { position: relative; }
 
-/* Same hover everywhere: a soft accent border and a slightly lighter card. No lift. */
-.project-card:hover, .work-card:hover, .pub-card:hover, a.clickable-card:hover,
-.edu-card:hover, .h-timeline-card:hover, .video-browse-card:hover, .creative-cta:hover {
+/* Same hover on every card you can open: a soft accent border and a slightly lighter card. No lift. */
+.project-card:hover, .pub-card:hover, a.clickable-card:hover, .video-browse-card:hover {
   border-color: rgba(var(--accent-rgb), 0.35);
   background: var(--bg-card-hover);
   transform: none;
@@ -2022,9 +1986,8 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 /* Card labels: one mono style (matches .work-type) */
 .pub-venue {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
   color: var(--accent);
 }
 
@@ -2038,11 +2001,13 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
    Publication cards open their first link (the whole card is the link). */
 .project-card.has-more { cursor: pointer; }
 .project-links a, .project-links button { position: relative; z-index: 2; }
+:is(.project-card, .case-head) p a { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; } /* padding: easier to tap. Whole pixels, or the word moves by one */
+.project-card p a { position: relative; z-index: 3; } /* above the cover that makes the whole card a link (below) */
 
-.pub-card:has(.pub-actions a) { cursor: pointer; }
+.pub-card:has(.pub-actions a), .picks .project-card { cursor: pointer; }
 .pub-actions a { position: relative; z-index: 2; }
-.pub-actions a:first-child { position: static; }
-.pub-actions a:first-child::after {
+:is(.pub-actions, .picks .project-links) a:first-child { position: static; }
+:is(.pub-actions, .picks .project-links) a:first-child::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -2051,8 +2016,9 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 }
 /* The first link covers the whole card, so the ring goes round the card */
 @supports selector(:has(*)) {
-  .pub-card:has(.pub-actions a:first-child:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .pub-actions a:first-child:focus-visible { outline: none; }
+  .pub-card:has(.pub-actions a:first-child:focus-visible),
+  .picks .project-card:has(.project-links a:first-child:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  :is(.pub-actions, .picks .project-links) a:first-child:focus-visible { outline: none; }
 }
 
 /* ===== PDF VIEWER (overlay) ===== */
@@ -2224,7 +2190,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 /* ===== FILTER COUNTS ===== */
 .filter-count {
   margin-left: 0.35rem;
-  font-size: 0.8em;
+  font-size: 0.75rem;
 }
 
 /* ===== COPY EMAIL / CITE (small action buttons) ===== */
@@ -2233,10 +2199,10 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  font: inherit;
   cursor: pointer;
 }
 .cite-btn {
+  font-family: inherit;
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -2373,8 +2339,8 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 }
 
 /* ===== PICTURE OPENS THE MAIN LINK ===== */
-.project-card.thumb-links .project-thumb { cursor: alias; transition: filter 0.2s; }
-.project-card.thumb-links .project-thumb:hover { filter: brightness(1.08); }
+.thumb-links :is(.project-thumb, .case-pic img) { cursor: alias; transition: filter 0.2s; }
+.thumb-links :is(.project-thumb, .case-pic img):hover { filter: brightness(1.08); }
 .thumb-hint {
   position: absolute;
   top: 1rem;
@@ -2389,14 +2355,14 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   border: 1px solid rgba(var(--accent-rgb), 0.45);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   pointer-events: none;
   opacity: 0;
   transform: translateY(-2px);
   transition: opacity 0.2s, transform 0.2s;
 }
-.project-thumb:hover + .thumb-hint { opacity: 1; transform: none; }
+:is(.project-thumb, .case-pic img):hover + .thumb-hint { opacity: 1; transform: none; }
 .qv-card .thumb-hint { top: 14px; left: 14px; }
 
 /* ===== DETAILS VIEW: links pinned to the bottom ===== */
@@ -2413,7 +2379,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   backdrop-filter: blur(6px);
 }
 .qv-actions[hidden] { display: none; }
-.qv-actions a {
+:is(.qv-actions, .case .project-links) a {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -2427,9 +2393,9 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   text-decoration: none;
   white-space: nowrap;
 }
-.qv-actions a:hover, .qv-actions a:focus-visible { background: rgba(var(--accent-rgb), 0.2); text-decoration: none; }
-.qv-actions a.is-primary { background: var(--accent); border-color: var(--accent); color: var(--bg-dark); }
-.qv-actions a.is-primary:hover, .qv-actions a.is-primary:focus-visible { background: var(--accent-hover); color: var(--bg-dark); }
+:is(.qv-actions, .case .project-links) a:is(:hover, :focus-visible) { background: rgba(var(--accent-rgb), 0.2); text-decoration: none; }
+:is(.qv-actions a.is-primary, .case .project-links a:first-child) { background: var(--accent); border-color: var(--accent); color: var(--bg-dark); }
+:is(.qv-actions a.is-primary, .case .project-links a:first-child):is(:hover, :focus-visible) { background: var(--accent-hover); color: var(--bg-dark); }
 .qv-card .card-meta + .project-tags { margin-bottom: 0.5rem; }
 
 /* Cetacean: realistic "call = species" image (Runway, Seedream 5.5) with a live "=" on top */
@@ -2454,7 +2420,6 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .fade-up { opacity: 1 !important; transform: none !important; }
 }
 
 /* ===== WORDING HELPERS ===== */
@@ -2485,6 +2450,20 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .hero-actions { flex-wrap: wrap; }
 .hero-actions .btn { padding-left: 1.4rem; padding-right: 1.4rem; }
 
+/* Phones: who, what, three buttons and the first receipts fit on one 375 x 667 screen */
+@media (max-width: 767px) {
+  .hero-section { padding-top: 82px; }
+  .hero-name { margin-bottom: 0.35rem; font-size: 2.2rem; }
+  .hero-role { margin-bottom: 0.7rem; font-size: 1.1rem; }
+  .hero-bio { margin-bottom: 0.7rem; font-size: 1rem; line-height: 1.6; }
+  .hero-act .status-line { margin-bottom: 0.8rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.9rem; }
+  .hero-actions .btn { padding-left: 0.4rem; padding-right: 0.4rem; }
+  .hero-actions .btn:first-child { grid-column: 1 / -1; }
+  .hero-ask { display: none; } /* said again in Let's Talk, at the end of the page */
+  .hero-grid .receipt { margin: 1.1rem 0 1.4rem; }
+}
+
 /* ===== SCROLL 3D SCENES =====
    js/scroll3d.js sets --p (0 to 1) on each [data-scroll3d]. The default --p below is each
    scene's best still picture, which is what no-JS and reduced-motion visitors see.
@@ -2500,7 +2479,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
   text-wrap: balance;
 }
 
-/* --- 1. Hero: exploded portrait. --p 0 is open, 1 is folded into the photo --- */
+/* --- Fig. 1. Hero: exploded portrait. --p 0 is open, 1 is folded into the photo --- */
 .strata { --p: 0; --size: 300px; width: var(--size); margin: 0 auto; padding-top: 176px; perspective: 1500px; }
 @media (prefers-reduced-motion: no-preference) {
   .js .strata { --p: 1; } /* folded until scroll3d.js opens it, so the first paint does not jump */
@@ -2545,7 +2524,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .strata-ticket .strata-band { color: var(--paper-ink); }
 .strata figcaption { margin-top: 2.2rem; text-align: center; }
 
-/* --- 2. Home, Experience: tickets on the pass --- */
+/* --- Fig. 3. Home, Experience: tickets on the pass --- */
 .pass { margin: 2rem 0 0; }
 .pass-rail { display: grid; grid-template-columns: repeat(5, 1fr); perspective: 1000px; perspective-origin: 50% 40%; }
 .tk { position: relative; padding: 5px 8px 12px; }
@@ -2604,7 +2583,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 }
 .pass figcaption { margin-top: 0.9rem; }
 
-/* --- 3. Home, Research: the two-column page --- */
+/* --- Fig. 2. Home, Selected Work: the two-column page --- */
 .feature3d {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2621,8 +2600,11 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .feature3d-text p { font-size: 1rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 0.9rem; }
 .feature3d-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
 .feature3d-links .btn { padding: 0.6rem 1.3rem; }
+.text-link { display: inline-flex; align-items: center; padding: 0 0.4rem; font-family: var(--font-head); font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.text-link:hover { text-decoration: underline; }
+@media (max-width: 767px) { .text-link { padding: 0; } }
 .ard { display: flex; gap: 2.5rem; margin: 1.3rem 0 0.5rem; }
-.ard dt { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; color: var(--text-secondary); }
+.ard dt { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
 .ard dd { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 2.1rem; line-height: 1.2; color: var(--text-secondary); }
 .ard-good dd { color: var(--accent); }
 .feature3d-text .ard-note { font-size: 0.82rem; }
@@ -2697,7 +2679,7 @@ a.clickable-card:hover .card-cta i { margin-left: 0.6rem; }
 .folio figcaption span { display: block; opacity: clamp(0, 3 - 5 * var(--p), 1); }
 .folio figcaption span + span { position: absolute; inset: 0; opacity: clamp(0, 5 * var(--p) - 3.4, 1); }
 
-/* --- 4. Chika page: a comic that reads itself --- */
+/* --- Fig. 4. Chika page: a comic that reads itself --- */
 .comic { margin: 0; perspective: 1100px; }
 .comic-page {
   display: grid;
@@ -2837,15 +2819,15 @@ main:focus { outline: none; }
 .project-item:target .project-card { border-color: var(--accent); }
 .noscript-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; justify-content: center; padding: 1.2rem 1rem; border-bottom: 1px solid var(--border); }
 
+.footer-mail { color: var(--text-secondary); font-size: 0.9rem; margin-right: 1rem; }
+.site-footer .social-icons { display: inline-block; }
+.site-footer .social-icons a:last-child { margin-right: 0; }
 .footer-theme { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
 .theme-now { color: var(--accent); }
 .theme-next { padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .theme-next:hover { color: var(--accent); }
 
 :where(a, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-/* The arrow in "Open Drive" was picking up the big folder-icon size */
-.video-browse-inner .card-cta i { font-size: 0.7rem; margin: 0 0 0 0.3rem; opacity: 1; }
 
 /* ===== 404: a kitchen docket ===== */
 .lost { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem 1.25rem; }
@@ -2878,9 +2860,22 @@ main:focus { outline: none; }
 /* Project cards: the long text shows in the details view, and in place when scripts are off */
 .js .project-card:not(.qv-card) .card-more { display: none; }
 :root:not(.js) .project-card p:has(+ .card-more) { flex-grow: 0; } /* both paragraphs show, so keep them together */
-.latest-section .project-card:not(.qv-card) .card-more { display: none; }
 .card-details { padding: 0.25rem 0; border: 0; background: none; color: var(--accent); font-size: 0.82rem; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .card-details:hover { color: var(--accent-hover); }
 
 /* An h2 in the outline, drawn at the size it had as an h3 */
 .social-title { font-size: 1.75rem; }
+
+/* ===== TOUCH: whatever you tap is at least 44px high ===== */
+@media (max-width: 767px), (pointer: coarse) {
+  .btn, .cite-btn, .contact-copy, .filter-btn, .theme-next, .pdf-modal-btn, #topNav .nav-link, #topNav .navbar-brand,
+  .project-links :is(a, button), .qv-actions a, .contact-card-item a, .docket a, .link-list a, .text-link, .footer-mail { min-height: 44px; }
+  .btn, .cite-btn, .contact-copy, #topNav .navbar-brand,
+  .project-links :is(a, button), .contact-card-item a, .link-list a, .footer-mail { display: inline-flex; align-items: center; }
+  .btn { justify-content: center; gap: 0.4em; }
+  .project-links :is(a, button) { gap: 0.35em; }
+  #topNav .nav-link, .docket a { display: flex; align-items: center; }
+  #topNav .navbar-brand { padding-top: 0; padding-bottom: 0; }
+  #topNav .navbar-toggler { min-width: 52px; min-height: 44px; }
+  .social-icons-sm a, .qv-close, .pdf-modal-close { width: 44px; height: 44px; }
+}

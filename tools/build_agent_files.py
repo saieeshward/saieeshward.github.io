@@ -6,7 +6,8 @@
 
 Writes: llms.txt, llms-full.txt, resume.json, sitemap.xml, a markdown copy of each
 page (projects.html.md, ...), the JSON-LD block between the jsonld markers in each page's
-<head>, and the four Latest Work cards on the home page (the first four in projects.html).
+<head>, and three of the four Selected Work blocks on the home page (from the case studies in
+projects.html).
 Standard library only.
 
 The copies are called projects.html.md and not projects.md on purpose: Jekyll, which
@@ -148,12 +149,12 @@ def markdown(n, out, project=None):
                 out.append(squash(k))
             continue
         c = k.classes
-        if k.attrs.get("id") == "latestWork":
-            out.append("\n".join(f"- **{p.one('h3').text()}**: {p.one('p').text()}" for p in k.all("div", "project-card")))
+        if k.attrs.get("id") == "selectedWork":
+            out.append("\n".join(f"- [{p.one('h3').text()}]({absolute(p.one('a').attrs['href'])}): {p.one('p').text()}" for p in k.all("div", "project-card")))
             continue
         if hidden(k) or k.tag in {"img", "figure"} or k.attrs.get("role") == "img":
             continue
-        if {"social-icons", "filter-section", "creative-cta", "see-all-bar", "hero-actions", "hero-greeting"} & set(c):
+        if {"social-icons", "filter-section", "see-all-bar", "hero-actions"} & set(c):
             continue
         if re.fullmatch(r"h[1-6]", k.tag):
             out.append("#" * (int(k.tag[1]) + 1) + " " + squash(inline(k)))
@@ -168,9 +169,8 @@ def markdown(n, out, project=None):
         elif "project-tags" in c or "skill-tags" in c or "video-tools" in c:
             skip = SKIP_STACK.get(project, set())
             out.append(", ".join(s.text() for s in k.all("span") if s.text().lower() not in skip))
-        elif "card-meta" in c:
-            parts = [p for p in k.text().split(" · ") if not (p.startswith("stack: ") and p[7:] in SKIP_STACK.get(project, set()))]
-            out.append(" · ".join(parts))
+        elif "case-facts" in c:
+            out.append("\n".join(f"- **{d.one('dt').text()}:** {squash(inline(d.one('dd')))}" for d in k.all("div")))
         elif "receipt" in c:
             out.append("Results, each linked to its details:")
             out.append("\n".join(f"- [{a.text()}]({absolute(a.attrs['href'])})" for a in k.all("a")))
@@ -208,7 +208,12 @@ def markdown(n, out, project=None):
 # ---------- facts, read from the pages ----------
 def load():
     source = {p: (ROOT / f"{p}.html").read_text(encoding="utf-8") for p in PAGES}
-    return source, {p: Tree(s).root for p, s in source.items()}
+    doc = {p: Tree(s).root for p, s in source.items()}
+    for p, page in doc.items():
+        for a in page.all("a"):
+            if a.attrs.get("href", "").startswith("#"):  # a link to another part of the same page
+                a.attrs["href"] = f"{p}.html" + a.attrs["href"]
+    return source, doc
 
 
 def head(page, name):
@@ -221,19 +226,21 @@ def times(n):
 
 def read_projects(doc):
     items = []
-    for item in doc["projects"].all("div", "project-item"):
+    for item in [n for n in doc["projects"].walk() if {"case", "project-item"} & set(n.classes)]:
         name = item.one("h3").text()
         text = " ".join(p.text() for p in item.all("p"))  # the lead, then .card-more
+        facts = [f"{d.one('dt').text()}: {d.one('dd').text()}" for dl in item.all("dl", "case-facts") for d in dl.all("div")]
         built = re.search(r"Built with ([^.]+)\.", text)
         partners = re.split(r" and |, ", built.group(1)) if built and "IIT" not in built.group(1) else []
         items.append({
             "name": name,
             "short": item.one("p").text(),
-            "more": [p.text() for p in item.all("p", "card-more")],
+            "more": [p.text() for p in item.all("p", "card-more")] + facts,
             "text": text,
             "year": times(item)[0],
             "tags": [t.text() for t in item.one("div", "project-tags").all("span") if t.text().lower() not in SKIP_STACK.get(name, set())],
             "links": [(a.text(), absolute(a.attrs["href"])) for a in item.one("div", "project-links").all("a")],
+            "store": next((a.attrs["href"] for a in item.all("a") if a.attrs["href"].startswith("https://apps.apple.com/")), None),
             "partners": partners,
             "group": name in CONTRIBUTOR or bool(re.search(r"\b(team of|Group|co-founded|IIT)\b", text)),
         })
@@ -250,7 +257,7 @@ def read_papers(doc):
                 "venue": card.one("div", "pub-venue").text(),
                 "authors": card.one("p", "pub-authors").text().replace(" (first author)", "").split(", "),
                 "doi": doi.text().replace("DOI: ", ""), "summary": card.one("p", "pub-summary").text(),
-                "url": card.one("a", "card-cta").attrs["href"],
+                "url": card.one("div", "pub-actions").one("a").attrs["href"],
             })
     return papers
 
@@ -312,11 +319,11 @@ def llms_txt(doc, facts):
     """The llmstxt.org format: details may use ### headings, and every ## section is a list of links."""
     contact, jobs, schools = facts["contact"], facts["jobs"], facts["schools"]
     desc = {p: head(doc[p], "description") for p in PAGES}
-    names = {"index": "Home", "projects": "Projects", "experience": "Experience", "research": "Research and creative work", "contact": "Contact", "chika": "Chika for Android"}
+    names = {"index": "Home", "projects": "Projects", "experience": "Experience", "research": "Research and creative work", "contact": "Contact", "chika": "Chika for iPhone and Android"}
     lines = [
         "# Sai Eeshwar D", "",
         f"> {desc['index']}", "",
-        "This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so \"I\" and \"me\" mean Sai.", "",
+        "This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so \"I\" and \"me\" mean Sai, and \"we\" means him and the people he built it with.", "",
         f"Contact: {contact['email']}. {doc['index'].one('p', 'hero-ask').text()}", "",
         "### Experience", "",
     ]
@@ -331,8 +338,8 @@ def llms_txt(doc, facts):
         "", "### Notes for accurate summaries", "",
         "- His current role is AI Engineer at Napkin Studio. The site does not give a start date.",
         "- The patent is an application that has been filed, not a granted patent.",
-        "- CLAN, Chika and VITT are built with Shreyansh Soni, Solkeeper with yjay and ghostnet, and Shellock in a team at Trinity. \"My part\" on a project is what he did himself.",
-        "- Chika's 2,900+ figure counts APK downloads on GitHub, not users.",
+        "- Shared projects were built together, so credit everyone named and do not say who did which part: CLAN, Chika and VITT with Shreyansh Soni, Solkeeper with yjay and ghostnet, Shellock in a team at Trinity, Lucene in a team of four, Fencer-PRO in a group of six, and the heart murmur classifiers with IIT Madras.",
+        "- Chika's 2,900+ figure counts Android APK downloads on GitHub, not users. It does not include the iPhone app, which is on the App Store.",
         "- The 66x figure compares his layout engine with plain top-to-bottom ordering, on 16 two-column pages.",
         "- The site does not say whether he is looking for a new role. Ask him.", "",
         "## Pages", "",
@@ -354,7 +361,7 @@ def llms_txt(doc, facts):
     lines += ["", "## Selected projects", ""]
     for p in facts["projects"][:6]:
         code = next((u for _, u in p["links"] if u.startswith("https://github.com/")), None)
-        lines.append(f"- [{p['name']}]({p['links'][0][1]}): {p['short']}" + (f" Code: {code}" if code and code != p["links"][0][1] else ""))
+        lines.append(f"- [{p['name']}]({p['links'][0][1]}): {p['short']}" + (f" App Store: {p['store']}" if p["store"] else "") + (f" Code: {code}" if code and code != p["links"][0][1] else ""))
     lines += ["", "## Profiles", ""]
     lines += [f"- [{name}]({url})" for name, url in contact["profiles"]]
     return "\n".join(lines) + "\n"
@@ -422,7 +429,7 @@ def resume_json(doc, facts):
             "image": SITE + "assets/profile.jpg",
             "email": contact["email"],
             "url": SITE,
-            "summary": " ".join(doc["index"].one("p", c).text() for c in ("hero-bio", "hero-ask")),
+            "summary": " ".join(doc["index"].one("p", c).text() for c in ("hero-bio", "hero-before", "hero-ask")),
             "location": {"city": "Dublin", "countryCode": "IE"},
             "profiles": [{"network": n.replace("X / Twitter", "X"), "username": u.rstrip("/").split("/")[-1].lstrip("@"), "url": u} for n, u in contact["profiles"]],
         },
@@ -524,7 +531,7 @@ def jsonld(page, doc, facts):
             person_full(doc, facts),
         ]
         return graph
-    names = {"projects": "Projects", "experience": "Experience", "research": "Research", "contact": "Contact", "chika": "Chika for Android"}
+    names = {"projects": "Projects", "experience": "Experience", "research": "Research", "contact": "Contact", "chika": "Chika for iPhone and Android"}
     trail = [("Home", SITE)] + ([("Projects", SITE + "projects.html")] if page == "chika" else []) + [(names[page], url)]
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]}
@@ -551,9 +558,11 @@ def jsonld(page, doc, facts):
     apk = next(a.attrs["href"] for a in doc["chika"].all("a") if a.attrs["href"].endswith(".apk"))
     version = re.search(r"Version ([\d.]+ \w+)", doc["chika"].one("main").text()).group(1)
     chika = next(p for p in facts["projects"] if p["name"].startswith("Chika"))
-    app = {"@type": "MobileApplication", "name": "Chika", "description": chika["short"], "operatingSystem": "Android",
-           "softwareVersion": version, "downloadUrl": apk, "url": url, **people(chika)}
-    return [{"@type": "WebPage", **base, "mainEntity": app}, crumbs]
+    app = {"@type": "MobileApplication", "name": "Chika", "url": url, **people(chika)}
+    android = {**app, "description": chika["short"], "operatingSystem": "Android", "softwareVersion": version, "downloadUrl": apk}
+    # first sentence only: the download count after it is for the APK
+    iphone = {**app, "description": chika["short"].partition(". ")[0] + ".", "operatingSystem": "iOS", "installUrl": chika["store"]}
+    return [{"@type": "WebPage", **base, "mainEntity": [android, iphone]}, crumbs]
 
 
 def with_jsonld(source, graph):
@@ -565,13 +574,25 @@ def with_jsonld(source, graph):
     return done
 
 
-def with_latest(home, projects):
-    """Copy the first four project cards onto the home page, so the two can not drift.
-    There they are far down the page, so every picture loads lazily."""
-    cards = re.findall(r'^ {8}<div class="col-md-6 col-lg-4 mb-4 project-item".*?^ {8}</div>\n', projects, flags=re.S | re.M)[:4]
-    cards = [re.sub(r'<div class="[^"]*"[^>]*>', '<div class="col-md-6 col-lg-3 mb-4">', c, count=1).replace('fetchpriority="high"', 'loading="lazy"') for c in cards]
-    done, count = re.subn(r"(<!-- latest:start.*?-->\n).*?( *<!-- latest:end -->)", lambda m: m.group(1) + "".join(cards) + m.group(2), home, flags=re.S)
-    assert count == 1 and len(cards) == 4, "latest markers or cards missing"
+def with_selected(home, projects):
+    """Turn the last three case studies of projects.html into cards on the home page, so the two
+    can not drift. The first one, the dissertation, has its own wide block there."""
+    cases = re.findall(r'^ {6}<article class="case" id="([\w-]+)">\n(.*?)^ {6}</article>\n', projects, flags=re.S | re.M)
+    cards = []
+    for anchor, case in cases[1:]:
+        picture = re.search(r"<img [^>]*>", case).group(0).replace("<img ", '<img class="project-thumb" ')
+        text = re.search(r'<div class="case-head">\n(.*?)^ {8}</div>\n', case, flags=re.S | re.M).group(1)
+        text = re.sub(r' *<div class="card-meta">.*?</div>\n', "", text)
+        title = re.search(r"<h3>(.*?)</h3>", text).group(1)
+        # three links at most: the case study, the project's main link and its code
+        text, links = text.split('<div class="project-links">\n')
+        links = re.findall(r" *<a .*?</a>\n", links)
+        links = [link for i, link in enumerate(links) if i == 0 or "https://github.com/" in link]
+        first = f'            <a aria-label="Case study: {title}" href="projects.html#{anchor}"><i class="fas fa-file-lines" aria-hidden="true"></i> Case study</a>\n'
+        text += '<div class="project-links">\n' + first + "".join(links) + "          </div>\n"
+        cards.append(f'        <div class="project-card">\n          {picture}\n{text}        </div>\n')
+    done, count = re.subn(r"(<!-- selected:start.*?-->\n).*?( *<!-- selected:end -->)", lambda m: m.group(1) + "".join(cards) + m.group(2), home, flags=re.S)
+    assert count == 1 and len(cases) == 4, f"index.html needs the selected markers and projects.html four case studies (found {len(cases)})"
     return done
 
 
@@ -585,8 +606,9 @@ def missing_icons(source):
 def unclean_photos():
     """Photos are committed without camera metadata. Rotate before stripping, or some turn sideways."""
     found = []
-    for f in sorted(f for d in ("images", "assets") for f in (ROOT / d).rglob("*") if f.suffix.lower() in (".jpg", ".jpeg")):
-        exif = f.read_bytes().partition(b"Exif\0\0")[2]
+    for f in sorted(f for d in ("images", "assets") for f in (ROOT / d).rglob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".webp")):
+        data = f.read_bytes()
+        exif = data.partition(b"Exif\0\0")[2] or data.partition(b"EXIF")[2][4:]  # JPEG, then WebP
         order = "little" if exif[:2] == b"II" else "big"
         number = lambda at, size: int.from_bytes(exif[at:at + size], order)
         start = number(4, 4)
@@ -598,7 +620,7 @@ def unclean_photos():
 
 def main():
     source, doc = load()
-    source["index"] = with_latest(source["index"], source["projects"])
+    source["index"] = with_selected(source["index"], source["projects"])
     doc["index"] = Tree(source["index"]).root
     research = doc["research"].one("main")
     patent = research.one("a", "patent-card")
