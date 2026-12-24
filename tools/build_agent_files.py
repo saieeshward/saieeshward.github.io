@@ -585,8 +585,9 @@ def missing_icons(source):
 def unclean_photos():
     """Photos are committed without camera metadata. Rotate before stripping, or some turn sideways."""
     found = []
-    for f in sorted(f for d in ("images", "assets") for f in (ROOT / d).rglob("*") if f.suffix.lower() in (".jpg", ".jpeg")):
-        exif = f.read_bytes().partition(b"Exif\0\0")[2]
+    for f in sorted(f for d in ("images", "assets") for f in (ROOT / d).rglob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".webp")):
+        data = f.read_bytes()
+        exif = data.partition(b"Exif\0\0")[2] or data.partition(b"EXIF")[2][4:]  # JPEG, then WebP
         order = "little" if exif[:2] == b"II" else "big"
         number = lambda at, size: int.from_bytes(exif[at:at + size], order)
         start = number(4, 4)
