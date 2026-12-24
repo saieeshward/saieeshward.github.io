@@ -112,3 +112,9 @@ Side work: edited a short film for **bob_2.3**. [Watch the film](https://drive.g
 HACCP Food Safety (Level 2)
 
 Postman API Fundamentals Student Expert
+
+## Let's Talk
+
+The one-page version is my resume. For anything it leaves out, write to me.
+
+[saieeshwar03@gmail.com](mailto:saieeshwar03@gmail.com) · [Read my resume](https://saieeshward.github.io/assets/reports/Resume_Sai_Eeshwar_D.pdf)

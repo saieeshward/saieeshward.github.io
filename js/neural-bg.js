@@ -1,6 +1,7 @@
 /* ========================================
    NEURAL-BG.JS - Faint node mesh behind the hero (home page only).
-   Vanilla canvas, no dependencies. Static single frame under
+   Vanilla canvas, no dependencies. One still frame on phones (moving it kept
+   the processor busy for dots you can barely see) and under
    prefers-reduced-motion; rAF paused when hero is offscreen.
    ======================================== */
 
@@ -31,7 +32,7 @@
   var pointer = { x: -1e4, y: -1e4 };
   var rafId = null;
   var heroVisible = true;
-  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)");
 
   function resize() {
     var rect = hero.getBoundingClientRect();
@@ -190,6 +191,13 @@
 
   if (motionQuery.addEventListener) {
     motionQuery.addEventListener("change", applyMotionPreference);
+  }
+
+  // A still frame does not repaint itself, so draw it again when the colour theme changes
+  if ("MutationObserver" in window) {
+    new MutationObserver(function () {
+      if (motionQuery.matches) draw(false);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
   resize();

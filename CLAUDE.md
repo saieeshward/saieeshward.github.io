@@ -28,8 +28,8 @@
 
 ## File structure
 ```
-index.html         Home (hero with receipts, experience, latest work, research, skills, "The Recipe", contact CTA)
-projects.html      Projects grid + filter tags
+index.html         Home (hero with receipts, selected work, experience, research, skills, "The Recipe", contact block)
+projects.html      Four case studies, then More Projects (filter tags, cards, Earlier work)
 experience.html    Featured current role + work timeline, education, skills, certifications
 research.html      Dissertation, publications, patent application, articles, dish turntable, video portfolio
 contact.html       Contact card + social grid
@@ -37,46 +37,53 @@ chika.html         Chika download page
 404.html           Not-found page (a kitchen docket: the missing address is "86'd"; root-relative paths; loads style.css + components.js for the theme)
 robots.txt         Allows every crawler; names the AI ones (written by hand)
 llms.txt, llms-full.txt, resume.json, sitemap.xml, *.html.md   GENERATED from the pages, do not edit by hand
-tools/build_agent_files.py   Generates those, the JSON-LD in each page's head, and Latest Work on the home page
+tools/build_agent_files.py   Generates those, the JSON-LD in each page's head, and three of the Selected Work cards on the home page
 _config.yml        What GitHub Pages leaves out (see Deploy)
 css/icons.css      The icons in use
 css/style.css      All styling (single file)
 js/components.js   Shared navbar + footer (getNavbar / getFooter), edit once, applies everywhere
 js/main.js         Page scripts (typed.js init, etc.)
-js/neural-bg.js    Faint node-mesh canvas behind the home hero (index.html only)
+js/neural-bg.js    Faint node-mesh canvas behind the home hero (index.html only; one still frame on phones)
 js/scroll3d.js     Scroll progress (--p, 0 to 1) for the 3D scenes on index.html, chika.html and research.html
-images/            Dish photos: IMG_*.JPG for the photo viewer, dishes/*.jpg (420 px squares) for the turntable; projects/ thumbnails. New photos: turn upright, then strip all metadata
-assets/            profile.jpg (og/twitter image), contact.jpg, setup.jpg, favicon.svg, reports/ (PDFs, decks, interactive html)
+images/            Dish photos: IMG_*.JPG for the photo viewer, dishes/*.jpg (420 px squares) for the turntable; projects/*.webp thumbnails (800x450). New photos: turn upright, then strip all metadata
+assets/            profile.jpg (og/twitter image, must stay a JPEG), profile.webp (home hero), contact.jpg and setup.jpg (not used on any page), favicon.svg, reports/ (PDFs, decks, interactive html)
 vendor/            bootstrap, jquery, typed.js
 ```
 
 ## Shared components (js/components.js)
 - **Navbar:** `getNavbar('<activePage>')` where activePage ∈ home|projects|experience|research|contact. Pages array drives nav links. Brand = "sheesh.". Includes the Resume link to `assets/reports/Resume_Sai_Eeshwar_D.pdf`, a "Skip to content" link (every `<main id="main">` has `tabindex="-1"` for it) and `aria-current="page"`.
-- **Footer:** `getFooter()`, auto year via `new Date().getFullYear()`, social icons (GitHub `saieeshward`, LinkedIn, X). Footer line: "Static HTML, no build step. AI agent? Start here." (links to /llms.txt).
+- **Footer:** `getFooter()`, auto year via `new Date().getFullYear()`, the email address, social icons (GitHub `saieeshward`, LinkedIn, X). Footer line: "Static HTML, no build step. AI agent? Start here." (links to /llms.txt).
 - Every page calls these via `document.write(...)`.
 - components.js also prints a "model card" easter egg to the devtools console on every page (includes `deployment: napkin studio`; training data: whale songs, heartbeats, handwriting, brunch orders).
 
 ## Conventions
 - **No em dashes or en dashes in text.** Use a spaced hyphen ` - ` for title/label separators (e.g. `Projects - Sai Eeshwar D`), commas/periods in prose. (Date ranges in timelines still use the `&ndash;` HTML entity, e.g. "Dec 2023 &ndash; May 2024"; that is intentional range typography.)
 - **Accent dot:** headings end with `<span class="text-accent">.</span>` (the green dot). Keep this pattern.
-- **Animations:** add class `fade-up` for entrance animation. A global `prefers-reduced-motion` block at the end of style.css freezes all animations/transitions; JS effects (typed.js, neural-bg) must also check the media query and provide a static fallback.
+- **Animations:** no entrance animations; motion is kept for the scroll scenes. A global `prefers-reduced-motion` block at the end of style.css freezes all animations/transitions; JS effects (typed.js, neural-bg) must also check the media query and provide a static fallback. Nothing loops forever except the hero's cursor and node mesh.
 - **Mono font:** `var(--font-mono)` (JetBrains Mono) is for small labels/metadata under ~0.9rem only (badges, tags, dates, `.card-meta`, `.status-line`, `.skill-group-title`), never headings, nav, buttons, or body text.
-- **`.card-meta` rows** on project cards use keys `year / status / stack` (values lowercase); status vocabulary: `active | shipped | published | archived | private | live`. Keep to 2-3 keys. Must be a `<div>`, not a `<p>`: the generator reads every `<p>` in a card as its description.
+- **`.card-meta` rows** on project cards use the keys `year / status` (values lowercase; the stack is in the tags); status vocabulary: `active | shipped | published | archived | private | live`. Must be a `<div>`, not a `<p>`: the generator reads every `<p>` in a card as its description.
 - **Open Graph:** `og:image` and `twitter:image` must be absolute on every page: `https://saieeshward.github.io/assets/profile.jpg`.
-- **Featured role card:** Napkin Studio is shown once, as `<div class="featured-role fade-up">` (label "Now", h3 "AI Engineer", `.featured-role-company` "Napkin Studio &middot; Dublin", descriptor, `ul.role-points` with results; three on the home page, six on experience.html) directly above `.h-timeline-wrapper` on index.html and experience.html. It is NOT repeated inside the timeline. Styles live in css/style.css.
+- **Featured role card:** Napkin Studio is shown once, as `<div class="featured-role">` (label "Now", h3 "AI Engineer", `.featured-role-company` "Napkin Studio &middot; Dublin", descriptor, `ul.role-points` with results; three on the home page, six on experience.html) directly above `.h-timeline-wrapper` on index.html and experience.html. It is NOT repeated inside the timeline. Styles live in css/style.css.
 - **Separators in prose:** no pipes `|`; use periods or `&middot;`.
 - **External links:** always `target="_blank" rel="noopener noreferrer"`.
 - Separators in meta lines use `&middot;` (·).
+- **Labels in sentence case.** Only the navbar is in capitals. Capitals turned "MSc" into "MSC" and "iOS" into "IOS".
+- **Sizes:** no text under 12px (the drawings inside the 3D scenes are the exception), and everything you can tap is at least 44px high on phones and touch screens (the TOUCH block at the end of style.css; add new kinds of link or button there).
+- **Links and buttons:** no arrows. Say what opens ("Read on IEEE", "Try the tool"), and use the same words for the same thing on every page. Hover styles only on things that open.
+- **Contact block:** every page except contact.html ends with the same `.contact-cta-section`: one line for that page, the address as a mailto button, "Copy email", and one more link.
+- **Pictures:** WebP at quality 80 for thumbnails (about 40% lighter than the JPEGs they replaced), with `width`, `height` and `loading="lazy"`.
 
 ## Projects page (projects.html)
 Filter categories (data-category / data-filter): `ai`, `systems`, `creative`, `hardware` (+ `all`).
-Badges: `badge-current` (In Progress), `badge-live` (Live), `badge-published` (Published). Subtitle: "Things I've built, newest first. Most link to code, a report or a live demo."
-Add-a-project template is in an HTML comment at the bottom of the project grid.
+Badges: `badge-current` (In Progress), `badge-live` (Live), `badge-published` (Published). Subtitle: "Four I'd show you first, then the other 16. Most link to code, a report or a live demo." (change the number when you add a project).
+**Two tiers.** The strongest four are case studies (`<article class="case" id="...">`): seanc-has, CLAN, Chika, Solkeeper, strongest first. Picture, lead, meta row, tags and links, then `<dl class="case-facts">` with three or four short facts, such as The problem, Key decision, What went wrong, Result. Nothing in them is hidden behind a button. Everything else is a `.project-item` card under "More Projects" (`id="more"`): three open, the rest in Earlier work, newest first. The filter covers these only.
+**A case study says what was hard and what went wrong,** not only what worked. Every fact comes from a report, a README or the git history. Ask Sai before adding one.
+Add-a-project template is in an HTML comment under the three open cards.
 **Card text:** the first `<p>` is one or two sentences anyone can follow. More goes in one or two short `<p class="card-more">` after it: they show in the Details view (main.js adds the button and makes the card clickable) and in place when JavaScript is off. The first link is the main one; the picture opens it.
 **Shared projects:** the first `<p>` ends with who built it and what Sai did: `Built with Shreyansh Soni. <strong>My part:</strong> ...` (the generator reads the names after "Built with", so keep that a sentence of its own). See "Who did what" for the facts.
-**Home:** the first four cards are copied into Latest Work by the generator. Do not edit them in index.html.
+**Home:** the dissertation has its own block in Selected Work (with the `.folio` scene). The other three case studies are copied under it as cards by the generator (picture, lead, tags, three links). Do not edit them in index.html.
 
-Current projects (newest first):
+Current projects (the table is newest first; the page order is under "Two tiers"):
 | Project | Category | Status | Link |
 |---|---|---|---|
 | Solkeeper - Mars Outpost Game (built in two days; do NOT mention the hackathon/Space Apps on the site (owner); browser three.js game; local source `~/Projects/DevTools/Developer/Hackathlone/junior-astronaut-mission-trainer`, private repo yjay18/junior-astronaut-mission-trainer) | creative | Live | https://randoms.games/mars/outpost/ |
@@ -134,14 +141,14 @@ Rust, TypeScript, React, Kotlin, Evals (alongside RAG), Agent Systems, On-Device
 Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy of Computing using Python, Programming For Everybody (Python), Python Data Structures, the unnamed IBM Certification.
 
 ## Copy notes
-- Hero: "AI Engineer at Napkin Studio, Dublin", then what he builds with the Napkin team and what came before, then "Write to me about ...". The mono line "> I build ..." types through: agents you can check, comic readers, page unshufflers, whale song classifiers, a decent eggs benedict; once, then rests on the first.
+- Hero: name, "AI Engineer at Napkin Studio, Dublin", what he builds with the Napkin team (`.hero-bio`), "Before Napkin: ..." (`.hero-before`), "Write to me about ..." (hidden on phones, where the contact block says it). On a 375 x 667 phone the first screen must show the name, the role, all three buttons and the first receipts, so check that after changing any of it. The markup is in phone order; `.hero-grid` rearranges it on wide screens. The mono line "> I build ..." types through: agents you can check, comic readers, page unshufflers, whale song classifiers, a decent eggs benedict; once, then rests on the first.
 - **Receipts** (home, under the hero): four results. Each links to the exact place that shows its figure (`research.html#publications`, `projects.html#clan`, ...), so change both together.
 - Running gag, kept light: the figures are numbered Fig. 1 to 5 across the site, and the kitchen turns up once per page at most. Facts first, joke second.
 - Recipe: serves "Teams who ship"; currently "AI Engineer @ Napkin Studio"; closing "Plate it up. Code on GitHub, papers on IEEE Xplore, food on the plate. Serve warm."
 - Contact page: "Currently" uses `fa-briefcase`; title "Get in Touch", subtitle "Research collaborations, agent systems, product ideas, or just coffee in Dublin. Pick a channel.", and a Resume row.
 
 ## Nov 2026 rounds (history; the sections above and below win where they differ)
-- **Latest Work (home)** is the first four cards of projects.html, in this order: Solkeeper, seanc-has, CLAN, Chika.
+- **Latest Work (home)** was the first four cards of projects.html. Replaced by Selected Work in the portfolio pass, see "Projects page".
 - **Syncwave / Is It Legal To** is deliberately de-emphasised: not on the home page, not in the bio, one short line on experience.html, card kept lower on projects.html. Do not add "live legal product" claims to the bio or meta tags.
 - **Virtual Record Treasury of Ireland:** say only that the dissertation's test pages draw on it (that is the dissertation's wording). Do not call it a partner.
 - **chika.html** is a standalone Android download page: pinned APK link `https://github.com/batunii/chika/releases/download/v0.2.2-beta/app-release.apk` (GitHub `releases/latest` points at an iOS tag, so it is pinned; bump the tag when a newer Android build ships). Chika upstream is `batunii/chika` (another GitHub user, Shreyansh Soni); `saieeshward/chika` is only a fork. Website: https://batunii.github.io/chika/. GitHub reports 3,134 total release downloads (checked Nov 2026).
@@ -154,8 +161,8 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **Dissertation PDF** replaced with the owner-supplied final version (125 pages, Aug 2026, supervisor Declan O'Sullivan), same path `assets/reports/image-to-transcription-dissertation.pdf`.
 - **Co-author:** CLAN, Chika and VITT are built with Shreyansh Soni (GitHub `batunii`); the credit "Built with Shreyansh Soni" appears on all three cards and on chika.html. Keep it when editing those cards.
 - **Chika download stat:** site says "2,900+ APK downloads" (GitHub API, Nov 2026: APK 2,984, .aab 58, IPA 92, total 3,134). These are raw download counts, not users (1,998 are the v0.1.0 APK; all releases dated 2026-07-08). Dec 23 2026: APK 3,363. The site and the resume both say 2,900+; change them together. Do not imply user counts.
-- **Round 3:** projects.html now has the first 6 cards in the main grid and the rest inside a collapsed `<details class="earlier-work">` (Is It Legal To card unchanged, just moved there). New projects go at the top of the first grid. Filter buttons open the Earlier work section when a category is chosen.
-- **Chika iOS:** site says iOS is "coming soon to the App Store". The unsigned IPA download and sideload steps were removed from chika.html; Chika's cards say he built the iPhone version, "coming soon". It is not out yet, so never word it as available.
+- **Round 3:** projects.html had the first 6 cards in the main grid and the rest inside a collapsed `<details class="earlier-work">`. Now four case studies, three open cards and 13 in Earlier work. Filter buttons open the Earlier work section when a category is chosen.
+- **Chika iOS:** the site says the iPhone app is "not in the App Store yet". No "coming soon" and no date. The unsigned IPA download and sideload steps were removed from chika.html. Never word it as available until it is out.
 - **Napkin cost figures** (60% per-call cost cut via Sonnet 5.5 + prompt caching, ~93% cache hits in testing, cheaper model dropped ~75% of facts so stronger model kept, 82% saving traded for quality) were supplied by the owner and confirmed OK to publish by Napkin. Since Round 5, don't name Sonnet 5.5 or say the default model was switched (owner's call); the 82% figure is dropped.
 - **Lucene figures** keep four decimals on the site (0.2652 to 0.3676): the rounded ones give 38.9%, not the 38.6% in the report.
 - **Average Relative Distance** is explained wherever it appears: how many places the average line sits from where it belongs.
@@ -185,8 +192,8 @@ Every role and project says what Sai did and ends with a result. Lead with his a
 - **Wording pass** for recruiters: same facts, plainer sentences. "First author" is stated on both IEEE papers (author order, and the resume says so). "Patent" is now "patent application" everywhere. Lucene says "Built in a team of four" and Fencer-PRO says "Group of six" (both from their reports).
 - **3D scenes** (`[data-scroll3d]`): `js/scroll3d.js` only sets `--p` from 0 to 1; all motion is CSS `calc()` on transform and opacity, under "SCROLL 3D SCENES" in style.css. Each scene's default `--p` in CSS is its best still picture, shown with no JS and under reduced motion. `data-from` / `data-to` = where the element's centre sits in the window (fraction of height) at the start and end. `data-intro` = start at 1 and ease open on load.
   1. `.strata` (home hero, Fig. 1): the portrait with four layers behind it, oldest at the back: whale songs 2023, heartbeats 2025, brunch orders (no date, on purpose), handwriting 2026. Opens on load, folds up as you scroll away. Its still picture is `--p: 0` (open).
-  2. `.pass` (home, Napkin card, Fig. 2): order tickets swing down onto a kitchen pass, one per step of the platform, and each gets stamped "approved".
-  3. `.folio` (home, Research, Fig. 3): a made-up two-column page. Read across it is nonsense; it stands up, the line numbers flip and it reads down. The plain-language "about 22 places" / "a third of one" comes from the dissertation's own reading of ARD (section 6.3).
+  2. `.folio` (home, Selected Work, Fig. 2): a made-up two-column page. Read across it is nonsense; it stands up, the line numbers flip and it reads down. The plain-language "about 22 places" / "a third of one" comes from the dissertation's own reading of ARD (section 6.3).
+  3. `.pass` (home, Napkin card, Fig. 3): order tickets swing down onto a kitchen pass, one per step of the platform, and each gets stamped "approved".
   4. `.comic` (chika.html, Fig. 4): a five-panel strip, drawn as inline SVG. Each panel is boxed, numbered and lifted in reading order.
   5. `.gallery-strip` (research.html, Fig. 5): twelve dishes on a turntable. Exactly 12 photos, 30 degrees each. Tabbing to a photo turns it to the front. main.js loads all twelve together as the board comes near, because Safari would otherwise leave gaps on it. Without JS or motion it is a row that scrolls sideways.
 - **Testing 3D:** Playwright's WebKit screenshots flatten 3D on Linux; record video instead. Firefox does not split planes that cross, so keep layers that cross in separate elements (see the turntable's board). It also ignores a `calc()` without a unit in SVG properties such as `stroke-dashoffset`: multiply by `1px`.
@@ -194,11 +201,11 @@ Every role and project says what Sai did and ends with a result. Lead with his a
 - **Footer theme button:** "Served in mint today. Send it back, try another colour" steps through SITE_THEMES. The local-only picker is unchanged.
 - **No JavaScript:** each page has a `<noscript>` nav (the navbar and footer are written by JS), and the hero role is in the markup.
 - `--text-muted` was lightened to #858585 so small text passes contrast on the dark cards.
-- Keep the hero buttons: projects, resume, contact.
+- Keep the hero buttons: projects, resume, contact. No "Hello, I'm" line above the name.
 - Buttons that need JavaScript (copy, cite, filters) are hidden without it: `:root:not(.js)`.
 
 ## Reachable by agents (Dec 2026)
-- **Regenerate:** `python3 tools/build_agent_files.py` (standard library only). It reads the HTML and writes llms.txt, llms-full.txt, resume.json, sitemap.xml, a markdown copy of each page (`projects.html.md`, ...), the block between `<!-- jsonld:start -->` and `<!-- jsonld:end -->` in every page except 404.html, and the cards between `<!-- latest:start` and `<!-- latest:end -->` on the home page. The pages are the source: a fact that is not on a page does not go in these files. The llms.txt introduction and "Notes for accurate summaries" are the only prose kept in the script; check them when facts change.
+- **Regenerate:** `python3 tools/build_agent_files.py` (standard library only). It reads the HTML and writes llms.txt, llms-full.txt, resume.json, sitemap.xml, a markdown copy of each page (`projects.html.md`, ...), the block between `<!-- jsonld:start -->` and `<!-- jsonld:end -->` in every page except 404.html, and the cards between `<!-- selected:start` and `<!-- selected:end -->` on the home page. The pages are the source: a fact that is not on a page does not go in these files. The llms.txt introduction and "Notes for accurate summaries" are the only prose kept in the script; check them when facts change.
 - **Left out on purpose** (constants at the top of the script): one Shellock tag, and "creator" for projects whose card does not say who else worked on it (`CONTRIBUTOR`). Solkeeper stays out of resume.json because it is not on the resume. The 66x figure always comes with what it was measured against.
 - **Markdown copies** must keep the `.html.md` ending: a `projects.md` could be rendered over `projects.html` by GitHub Pages.
 - **Never put in these files:** phone number, home address, visa status, start dates for Napkin or Koffee & Kale, or a link to this file.

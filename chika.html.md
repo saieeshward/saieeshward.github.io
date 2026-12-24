@@ -22,16 +22,18 @@ It is a beta, so expect rough edges. The APK is served straight from the project
 
 ## iPhone version
 
-*iOS · coming soon*
+*iOS · not in the App Store yet*
 
-On its way to the **App Store**. I wrote it in Swift, on a Kotlin core it shares with the Android app, so both find and order the panels the same way.
+I wrote it in Swift, on a Kotlin core it shares with the Android app, so both find and order the panels the same way.
 
 ## Website, source and older versions
 
-*More*
+- [Case study: how it was built](https://saieeshward.github.io/projects.html#chika)
+- [Project website](https://batunii.github.io/chika/)
+- [Source and all releases, on Shreyansh's GitHub](https://github.com/batunii/chika/releases)
 
-[Project website](https://batunii.github.io/chika/)
+## Let's Talk
 
-[Source and all releases on Shreyansh's GitHub](https://github.com/batunii/chika/releases)
+Questions about Chika, or something broke? Write to me.
 
-[Back to projects](https://saieeshward.github.io/projects.html)
+[saieeshwar03@gmail.com](mailto:saieeshwar03@gmail.com) · [See my projects](https://saieeshward.github.io/projects.html)

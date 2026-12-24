@@ -118,6 +118,7 @@ function getFooter() {
           <p class="footer-theme" hidden>Served in <span class="theme-now" aria-live="polite">mint</span> today. <button type="button" class="theme-next">Send it back, try another colour</button></p>
         </div>
         <div class="col-md-6 text-md-right">
+          <a class="footer-mail" href="mailto:saieeshwar03@gmail.com">saieeshwar03@gmail.com</a>
           <div class="social-icons social-icons-sm">
             <a href="https://github.com/saieeshward" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
             <a href="https://www.linkedin.com/in/eeshward/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>

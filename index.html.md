@@ -4,7 +4,7 @@ Source: https://saieeshward.github.io/
 
 AI Engineer at **Napkin Studio**, Dublin
 
-With the Napkin team, I build the platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before that: two first-author IEEE papers, an MSc with Distinction from **Trinity College Dublin**, and brunch services of 100+ covers.
+With the Napkin team, I build the platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step.
 
 I build agents you can check, comic readers, page unshufflers, whale song classifiers and a decent eggs benedict.
 
@@ -16,6 +16,31 @@ Results, each linked to its details:
 - [2,900+ APK downloads of Chika, a comic reader for Android](https://saieeshward.github.io/chika.html)
 - [2 first-author IEEE papers, plus a patent application](https://saieeshward.github.io/research.html#publications)
 - [€10,000 innovation voucher behind CLAN, a handoff format for agents](https://saieeshward.github.io/projects.html#clan)
+
+Before Napkin: two first-author IEEE papers, an MSc with Distinction from **Trinity College Dublin**, and brunch services of 100+ covers.
+
+## Selected Work
+
+Four I'd show you first. Each has something you can open.
+
+### Teaching software to read down the column
+
+*MSc dissertation · Distinction*
+
+Give transcription software a page with two columns and it often reads straight across both. Every line is there, in the wrong order.
+
+I built a layout engine that finds the columns and puts the lines back, with no training data and no GPU. On two-column pages, the average line went from about 22 places out of order to about a third of one.
+
+- Read across: 22.49
+- Read down: 0.34
+
+Average Relative Distance over 16 two-column pages, lower is better. The test pages draw on the Virtual Record Treasury of Ireland.
+
+[Try the tool](https://saieeshward.github.io/seanc-has/) · [Case study](https://saieeshward.github.io/projects.html#seanc-has) · [Read the dissertation](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf)
+
+- [CLAN - Agent Handoff Format](https://saieeshward.github.io/projects.html#clan): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. My part: the original spec, Rust SDK, CLI and desktop viewer.
+- [Chika - Smart Comic Reader](https://saieeshward.github.io/projects.html#chika): An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. My part: moving the reading logic into a core both phones share, and the iPhone app, not in the App Store yet.
+- [Solkeeper - Mars Outpost Game](https://saieeshward.github.io/projects.html#solkeeper): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet. My part: the NASA rovers and the scan you run on them.
 
 ## Experience
 
@@ -55,55 +80,29 @@ OSCOWL & Co · Hyderabad
 
 Built StreamLingo, a speech-to-speech translator, with Whisper and Bark
 
-## Latest Work
-
-Four recent ones, each with something you can open.
-
-- **Solkeeper - Mars Outpost Game**: A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet. My part: the NASA rovers and the scan you run on them.
-- **seanc-has - Fixes Shuffled Transcripts**: Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back, with no training data and no GPU: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages.
-- **CLAN - Agent Handoff Format**: An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. My part: the original spec, Rust SDK, CLI and desktop viewer.
-- **Chika - Smart Comic Reader**: An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. My part: the iPhone version, coming soon, and moving the reading logic into a core both apps share.
-
 ## Research
-
-### Teaching software to read down the column
-
-*MSc dissertation · Distinction*
-
-Give transcription software a page with two columns and it often reads straight across both. Every line is there, in the wrong order.
-
-I built a layout engine that finds the columns and puts the lines back, with no training data and no GPU. On two-column pages, the average line went from about 22 places out of order to about a third of one.
-
-- Read across: 22.49
-- Read down: 0.34
-
-Average Relative Distance over 16 two-column pages, lower is better. The test pages draw on the Virtual Record Treasury of Ireland.
-
-[Try the tool](https://saieeshward.github.io/seanc-has/) · [Read the dissertation](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf)
 
 ### Hybrid Time Series Forecasting with ARIMA, Echo State Networks, and LSTM
 
-*Published*
-
 *IEEE ICCTDC 2025*
 
-Sai Eeshwar D (first author), Pranavesh Kumar Talupuri, Aarush Shivkumar, Beebi Naseeba
+Blends three forecasting models, giving more say to whichever has been most accurate lately. On gold prices, the blend's average error was 27% below the best single model's.
 
-DOI: 10.1109/ICCTDC64446.2025.11158940
+Sai Eeshwar D (first author), Pranavesh Kumar Talupuri, Aarush Shivkumar, Beebi Naseeba
 
 [Read on IEEE](https://ieeexplore.ieee.org/abstract/document/11158940) · [View poster](https://saieeshward.github.io/assets/reports/hybrid-forecast-poster.pdf)
 
 ### An Analytical Approach for Cetacean Family Species Detection Using Auditory Hybrid Algorithms for Multi-Class Classification
 
-*Published*
-
 *IEEE CSITSS 2023*
+
+Tells whale, dolphin and porpoise species apart by their calls, using CNN and hybrid CRNN models on underwater recordings.
 
 Sai Eeshwar D (first author), Sagar Dhanraj Pande
 
-DOI: 10.1109/CSITSS60515.2023.10333321
-
 [Read on IEEE](https://ieeexplore.ieee.org/abstract/document/10333321)
+
+I also cook, edit videos and write. [The plates and the cuts are here](https://saieeshward.github.io/research.html#kitchen).
 
 ## What I Work With
 
