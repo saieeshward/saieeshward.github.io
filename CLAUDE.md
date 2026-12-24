@@ -14,6 +14,7 @@
 ## Owner / identity
 - **Name:** Sai Eeshwar D - brand alias **"sheesh."** (note the accent dot)
 - **Role:** AI Engineer at Napkin Studio, Dublin (exact title "AI Engineer"; no dates shown on site). Builds Napkin's agency platform with the team, the resume's own wording (startup, everyone works together; do not say "leads product"): a client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, people approve every step. Do NOT describe it as an "operating system for ad agencies". Also ML Researcher. 2 IEEE publications, 1 Indian patent application (filed, not issued). (No "live product" claim: Is It Legal To is a website only.)
+- **The one sentence:** "I build AI agents whose work people can check." It is what the site says he is good at, and the rest of the site is there to back it up. Used in the same words in the hero (`.hero-claim`), Home's description and share preview, the description of contact.html, the share previews of contact.html and experience.html, the notes in llms.txt and the console card. Change them together. Its second half, said through the work and not in the hero: he says where they fail ("What went wrong", "Where it loses", CLAN's scorecard).
 - **Education:** MSc Computer Science (Intelligent Systems), Trinity College Dublin (Sep 2025 to Sep 2026), graduated with Distinction. Dissertation 72%, taught modules 62 to 83%.
 - **Based:** Dublin, Ireland.
 - **Email:** saieeshwar03@gmail.com
@@ -25,14 +26,14 @@
 - `research-notes/` holds public editions of research only: patterns, sources and the changes for this site. Anyone can read it on GitHub, so nothing goes in it that the site itself could not say: no criticism of named people's sites, no open questions about Napkin, nothing about job searching, no amounts of money. The full notes stay outside this repository.
 
 ## Tech stack
-- Plain static HTML + Bootstrap (vendored in `vendor/bootstrap/`), jQuery, Typed.js.
+- Plain static HTML + Bootstrap (vendored in `vendor/bootstrap/`), jQuery.
 - Fonts (Google Fonts): Poppins 500 to 800, Inter 400 to 600, JetBrains Mono 400/500/700; Playfair Display on the home page only (The Recipe). Use `var(--font-head)`, `var(--font-body)`, `var(--font-mono)`. The "Stand-in" faces at the top of style.css give system fonts the same proportions, so text does not jump when the web fonts arrive.
 - Icons: `css/icons.css`, only the ones in use, drawn with CSS masks from Font Awesome Free 6.5.1 shapes. Markup is still `<i class="fas fa-check" aria-hidden="true"></i>`. To add one, follow the note at the top of that file. No icon font, no CDN.
 - No framework, no bundler. Edit HTML/CSS/JS directly.
 
 ## File structure
 ```
-index.html         Home (hero with receipts, selected work, experience, research, skills, "The Recipe", contact block)
+index.html         Home (hero with receipts, the Napkin job, selected work, earlier jobs, research, skills, "The Recipe", contact block)
 projects.html      Four case studies, then More Projects (filter tags, cards, Earlier work)
 experience.html    Featured current role + work timeline, education, skills, certifications
 research.html      Dissertation, publications, patent application, articles, dish turntable, video portfolio
@@ -47,28 +48,28 @@ research-notes/    Findings behind the site's wording (owner asked for them here
 css/icons.css      The icons in use
 css/style.css      All styling (single file)
 js/components.js   Shared navbar + footer (getNavbar / getFooter), edit once, applies everywhere
-js/main.js         Page scripts (typed.js init, etc.)
+js/main.js         Page scripts (navbar, project filter, dialogs, copy buttons)
 js/neural-bg.js    Faint node-mesh canvas behind the home hero (index.html only; one still frame on phones)
 js/scroll3d.js     Scroll progress (--p, 0 to 1) for the 3D scenes on index.html, chika.html and research.html
 images/            Dish photos: IMG_*.JPG for the photo viewer, dishes/*.jpg (420 px squares) for the turntable; projects/*.webp thumbnails (800x450). New photos: turn upright, then strip all metadata
 assets/            profile.jpg (og/twitter image, must stay a JPEG), profile.webp (home hero), contact.jpg and setup.jpg (not used on any page), favicon.svg, reports/ (PDFs, decks, interactive html)
-vendor/            bootstrap, jquery, typed.js
+vendor/            bootstrap, jquery
 ```
 
 ## Shared components (js/components.js)
 - **Navbar:** `getNavbar('<activePage>')` where activePage ∈ home|projects|experience|research|contact. Pages array drives nav links. Brand = "sheesh.". Includes the Resume link to `assets/reports/Resume_Sai_Eeshwar_D.pdf`, a "Skip to content" link (every `<main id="main">` has `tabindex="-1"` for it) and `aria-current="page"`.
 - **Footer:** `getFooter()`, auto year via `new Date().getFullYear()`, the email address, social icons (GitHub `saieeshward`, LinkedIn, X). Footer line: "Static HTML, no build step. AI agent? Start here." (links to /llms.txt).
 - Every page calls these via `document.write(...)`.
-- components.js also prints a "model card" easter egg to the devtools console on every page (includes `deployment: napkin studio`; training data: whale songs, heartbeats, handwriting, brunch orders).
+- components.js also prints a "model card" easter egg to the devtools console on every page (includes `deployment: napkin studio`; intended use: the one sentence; training data: whale songs, heartbeats, handwriting, brunch orders; known limitations: listed in the case studies).
 
 ## Conventions
 - **No em dashes or en dashes in text.** Use a spaced hyphen ` - ` for title/label separators (e.g. `Projects - Sai Eeshwar D`), commas/periods in prose. (Date ranges in timelines still use the `&ndash;` HTML entity, e.g. "Dec 2023 &ndash; May 2024"; that is intentional range typography.)
 - **Accent dot:** headings end with `<span class="text-accent">.</span>` (the green dot). Keep this pattern.
-- **Animations:** no entrance animations; motion is kept for the scroll scenes. A global `prefers-reduced-motion` block at the end of style.css freezes all animations/transitions; JS effects (typed.js, neural-bg) must also check the media query and provide a static fallback. Nothing loops forever except the hero's cursor and node mesh.
-- **Mono font:** `var(--font-mono)` (JetBrains Mono) is for small labels/metadata under ~0.9rem only (badges, tags, dates, `.card-meta`, `.status-line`, `.skill-group-title`), never headings, nav, buttons, or body text.
+- **Animations:** no entrance animations; motion is kept for the scroll scenes. A global `prefers-reduced-motion` block at the end of style.css freezes all animations/transitions; JS effects (neural-bg) must also check the media query and provide a static fallback. Nothing loops forever except the hero's node mesh.
+- **Mono font:** `var(--font-mono)` (JetBrains Mono) is for small labels/metadata under ~0.9rem only (badges, tags, dates, `.card-meta`, `.skill-group-title`), never headings, nav, buttons, or body text.
 - **`.card-meta` rows** on project cards use the keys `year / status` (values lowercase; the stack is in the tags); status vocabulary: `active | shipped | published | archived | private | live`. Must be a `<div>`, not a `<p>`: the generator reads every `<p>` in a card as its description.
 - **Open Graph:** `og:image` and `twitter:image` must be absolute on every page: `https://saieeshward.github.io/assets/profile.jpg`.
-- **Featured role card:** Napkin Studio is shown once, as `<div class="featured-role">` (label "Now", h3 "AI Engineer", `.featured-role-company` "Napkin Studio &middot; Dublin", descriptor, `ul.role-points` with results; three on the home page, six on experience.html) directly above `.h-timeline-wrapper` on index.html and experience.html. It is NOT repeated inside the timeline. Styles live in css/style.css.
+- **Featured role card:** Napkin Studio is shown once, as `<div class="featured-role">` (label "Now", h3 "AI Engineer", `.featured-role-company` "Napkin Studio &middot; Dublin", descriptor, `ul.role-points` with results). On experience.html it sits directly above `.h-timeline-wrapper`, with six results, and is NOT repeated inside the timeline. On the home page it has a section of its own, "What I Do at Napkin", straight after the hero and before any project, with three results, a shorter descriptor (the hero has just said the rest), the kitchen line (`.pass-line`) and the `.pass` scene. Keep it there: the current job comes before the side projects. Styles live in css/style.css.
 - **Separators in prose:** no pipes `|`; use periods or `&middot;`.
 - **External links:** always `target="_blank" rel="noopener noreferrer"`. Only the two download buttons on chika.html open in the same tab. A link inside a card's text is underlined.
 - Separators in meta lines use `&middot;` (·).
@@ -96,7 +97,7 @@ Current projects (the table is newest first; the page order is under "Two tiers"
 | CLAN - Agent Handoff Format (Context and Live Agent Notation; Rust, MPL-2.0) | systems | - | github.com/saieeshward/clan |
 | Chika - Smart Comic Reader (Android in Kotlin, iPhone in Swift, one shared Kotlin core, on-device YOLO; on the App Store since 2026-11-28) | ai | - | chika.html, https://apps.apple.com/app/id6839192163, github.com/batunii/chika |
 | VITT - Very Interesting Transaction Tracking (multi-currency expense tracker; Kotlin Multiplatform, Apache-2.0; feature-complete for 1.0, not in the stores yet) | systems | In Progress | saieeshward.github.io/vitt/ + github.com/saieeshward/vitt |
-| Shellock CLI (team project for an MSc module) | systems | shipped | github.com/saieeshward/Shellock |
+| Shellock CLI (Python; team project for an MSc module) | systems | shipped | github.com/saieeshward/Shellock |
 | Spotify Audio Feature Viz | creative | - | report on the site (repo not public) |
 | Transformers from Scratch | ai | - | report on the site (repo not public) |
 | Lucene Search Engine | systems | - | report on the site (repo not public) |
@@ -122,7 +123,7 @@ Current projects (the table is newest first; the page order is under "Two tiers"
 - Dish turntable (see 3D scenes), video portfolio (Google Drive embeds, DaVinci Resolve).
 
 ## Experience (experience.html / index.html)
-Featured card above the timeline (not repeated in it):
+Featured card, shown apart from the timeline (see "Featured role card"):
 - **Napkin Studio** - AI Engineer, Dublin (current; no dates shown). Descriptor: "Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step."
 - Results on experience.html (all from the resume or supplied by the owner): Deck Maker (sourced market data, a person signs off at each of three gates), RAG brief generator, ~60% lower model price per token, quality over price (the 75% test), allow-list for confidential client data, per-client workspaces with 53 end-to-end tests.
 - **Never publish an amount of money for Napkin** (owner, Dec 2026): no costs, spend, prices or budgets, in any currency, exact or rounded. That covers the pages, the agent files, meta tags, pictures, both resume PDFs, this file, commit messages and pull requests. Say what the work does and who checks it instead.
@@ -147,11 +148,13 @@ Rust, TypeScript, React, Kotlin, Evals (alongside RAG), Agent Systems, On-Device
 Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy of Computing using Python, Programming For Everybody (Python), Python Data Structures, the unnamed IBM Certification.
 
 ## Copy notes
-- Hero: name, "AI Engineer at Napkin Studio, Dublin", what he builds with the Napkin team (`.hero-bio`), "Before Napkin: ..." (`.hero-before`), "Write to me about ..." (hidden on phones, where the contact block says it). On a 375 x 667 phone the first screen must show the name, the role, all three buttons and the first receipts, so check that after changing any of it. The markup is in phone order; `.hero-grid` rearranges it on wide screens. The mono line "> I build ..." types through: agents you can check, comic readers, page unshufflers, whale song classifiers, a decent eggs benedict; once, then rests on the first.
-- **Receipts** (home, under the hero): four results. The Napkin one is the three sign-offs, never a cost. Each links to the exact place that shows its figure (`research.html#publications`, `projects.html#clan`, ...), so change both together.
-- Running gag, kept light: the figures are numbered Fig. 1 to 5 across the site, and the kitchen turns up once per page at most. Facts first, joke second.
-- Recipe: serves "Teams who ship"; currently "AI Engineer @ Napkin Studio"; closing "Plate it up. Code on GitHub, papers on IEEE Xplore, food on the plate. Serve warm."
-- Contact page: "Currently" uses `fa-briefcase`; title "Get in Touch", subtitle "Research collaborations, agent systems, product ideas, or just coffee in Dublin. Pick a channel.", and a Resume row.
+- Hero: name, "AI Engineer at Napkin Studio, Dublin", the one sentence (`.hero-claim`, the largest text after his name), what it means at Napkin (`.hero-bio`, "our agents", so the team keeps its credit), "Before Napkin: ..." (`.hero-before`), "Write to me about ..." (`.hero-ask`, hidden on phones, where the contact block says it). The markup is in phone order; `.hero-grid` rearranges it on wide screens. The line that typed itself out ("> I build ...") is gone: the sentence says it once, and Fig. 1 shows the rest.
+- **First screen, check after changing any of it:** on a 375 x 667 phone it must show the name, the role, the sentence, all three buttons and the first two receipts. In a 1440 x 790 window it must show everything, receipts included; a smaller hero for windows up to 840px high does that (`max-height: 840px` in style.css). Up to 700px high the "Write to me" line goes, as on phones.
+- **Receipts** (home, under the hero): four results: three human checks, 66x, 2,900+, EUR 10,000. The Napkin one is the three checks ("checks", to echo the sentence above it), never a cost. The 66x keeps its baseline ("than plain top-to-bottom reading") in the receipt itself. Two lines of text each, or the first screen no longer fits. Each links to the exact place that shows its figure (`projects.html#seanc-has`, `projects.html#clan`, ...), so change both together. The papers and the patent application are in the "Before Napkin" line instead.
+- Running gag, kept light: the figures are numbered Fig. 1 to 5 across the site, in page order. Facts first, joke second.
+- **The kitchen** is said in words once per page at most. On Home it makes the argument, in the Napkin card: "In a kitchen, someone checks every plate before it goes out. I build AI agents the same way." What else is left of it there is a picture (the order slip in Fig. 1, the sample page in Fig. 3), the link to the food photos, and The Recipe, which is a format. Do not add another line about it to Home.
+- Recipe: serves "Teams who ship"; currently "AI Engineer @ Napkin Studio"; closing "Plate it up: code on GitHub, papers on IEEE Xplore. Have someone check it before it goes out. Serve warm.", which picks up the argument again
+- Contact page: "Currently" uses `fa-briefcase`; title "Get in Touch", subtitle "AI agents, how to test them, research on documents and archives, or just coffee in Dublin. Pick a channel.", and a Resume row. The hero's "Write to me about ..." and Let's Talk on Home name the same subjects, so change the three together.
 
 ## Nov 2026 rounds (history; the sections above and below win where they differ)
 - **Latest Work (home)** was the first four cards of projects.html. Replaced by Selected Work in the portfolio pass, see "Projects page".
@@ -161,7 +164,7 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **CLAN:** website https://saieeshward.github.io/clan/; backed by a EUR 10,000 Enterprise Ireland Innovation Voucher (stated by owner, unverified).
 - **VITT:** public repo saieeshward/vitt, website https://saieeshward.github.io/vitt/.
 - **Dissertation code:** github.com/saieeshward/Disseration (sic). Live tool is the `seanc-has/` folder of this site. No separate Pages site.
-- **Home timeline** shows only OSCOWL, GoWarm and Virginia Tech India; Koffee & Kale and Syncwave live on experience.html only. The freelance video entry moved to a "Side work" line under Creative skills. HACCP cert is Level 2.
+- **Home timeline** ("Before Napkin") shows only OSCOWL, GoWarm and Virginia Tech India; Koffee & Kale and Syncwave live on experience.html only. The freelance video entry moved to a "Side work" line under Creative skills. HACCP cert is Level 2.
 - **Napkin card** includes the Deck Maker outcome line (supplied by owner; "client-by-client home" is worded as built, not shipped, because the source notes said it awaited approval).
 - **Resume:** navbar links `assets/reports/Resume_Sai_Eeshwar_D.pdf`, a public version built from the Master (no phone number, no immigration status, no job-search line; Napkin entry has no dates). Do NOT publish `assets/reports/resumes/` (tailored private versions with phone number and work-authorisation/visa details; untracked on purpose). `assets/reports/resume.pdf` is an unlinked copy of it, for old links; update both together. On 24 Dec 2026 the pitch-deck bullet was shortened in the two PDFs themselves, because the source is not in this repo: make the same change in `resumes/src/general.py` before the next export, or the old wording comes back.
 - **Dissertation PDF** replaced with the owner-supplied final version (125 pages, Aug 2026, supervisor Declan O'Sullivan), same path `assets/reports/image-to-transcription-dissertation.pdf`.
@@ -194,16 +197,16 @@ Shared projects, and with whom:
 | Fencer-PRO | "Group of six" |
 | Heart Murmur Detection | "with IIT Madras", during the Virginia Tech India internship |
 | Is It Legal To (Syncwave) | "I co-founded", then "we" |
-| Napkin's platform and its workspaces | "with the team" |
+| Napkin's platform and its workspaces | "with the team", and "our agents" in the hero |
 
 First person is right for Sai's own work: the dissertation and seanc-has, Transformers, Spotify, ShutterBoxd, and his results at Napkin and in the internships. The papers keep "first author" next to the full author list. Ask Sai before adding a partner credit to CRISP, Wav2Lip-HQ, VISU-NG, V-SAT or HackAP.
 
 ## Facts behind the project texts (Dec 2026)
 Every role and project says what was built and what came of it. Never guess: ask Sai before adding a result for GoWarm or OSCOWL, or any new comparison or percentage.
-- **CLAN:** a spec, a Rust SDK, a CLI and a desktop viewer (all in its repository). Test facts: 258 agents, with and without CLAN; four agents writing the same four fields. Use only those, no percentages.
+- **CLAN:** a spec, a Rust SDK, a CLI and a desktop viewer (all in its repository). Test facts: 258 agents, with and without CLAN; four agents writing the same four fields. Use only those, no percentages. The case study links "the scorecard" (https://saieeshward.github.io/clan/#benchmarks), which shows the misses too. That page does not show the number 258 (CLAN's README does), so do not make the number the link.
 - **Chika:** both phones share one Kotlin core for finding and ordering panels, and the iPhone app is written in Swift. The YOLO model is a ready-made one, so do not say it was trained for the app. The upside-down pages were in an early iPhone build, fixed on 2026-07-07, well before the App Store release, so keep the word "early".
 - **VITT:** 881 `@Test` functions, run in CI (counted Dec 2026).
-- **Shellock:** what it does was checked in its code: approval prompt, allow-list, rollback, templates, known errors.
+- **Shellock:** written in Python (Typer), and so is its tag; Node is one of the things it sets up. What it does was checked in its code: approval prompt, allow-list, rollback, templates, known errors.
 - **Solkeeper:** rovers as 3D meshes made from NASA photos, a scan you run on them, and animated hatches, astronaut, weather and dusk.
 - **Dissertation:** chapters 1, 5, 6 and 7. From the user study, use only: five historians and archivists, four finished both tasks fully, three would consider using it at work.
 - **From the reports in `assets/reports/`:** Lucene, the final system's P@20 of 0.5360 (10.7 of the first 20); Transformers, 20,000 problems and 0.855 / 0.542 on addition / multiplication; Spotify, 1,500 tracks from each of 10 genres; ShutterBoxd, 10 classes; Fencer-PRO, the product idea, the evidence and the value propositions are its main sections; Forecasting, gold MAE 162.72 against 224.14 for the best single model (27% lower).
@@ -213,8 +216,8 @@ Every role and project says what was built and what came of it. Never guess: ask
 - **Wording pass** for recruiters: same facts, plainer sentences. "First author" is stated on both IEEE papers (author order, and the resume says so). "Patent" is now "patent application" everywhere. Lucene says "Built in a team of four" and Fencer-PRO says "Group of six" (both from their reports).
 - **3D scenes** (`[data-scroll3d]`): `js/scroll3d.js` only sets `--p` from 0 to 1; all motion is CSS `calc()` on transform and opacity, under "SCROLL 3D SCENES" in style.css. Each scene's default `--p` in CSS is its best still picture, shown with no JS and under reduced motion. `data-from` / `data-to` = where the element's centre sits in the window (fraction of height) at the start and end. `data-intro` = start at 1 and ease open on load.
   1. `.strata` (home hero, Fig. 1): the portrait with four layers behind it, oldest at the back: whale songs 2023, heartbeats 2025, brunch orders (no date, on purpose), handwriting 2026. Opens on load, folds up as you scroll away. Its still picture is `--p: 0` (open).
-  2. `.folio` (home, Selected Work, Fig. 2): a made-up two-column page. Read across it is nonsense; it stands up, the line numbers flip and it reads down. The plain-language "about 22 places" / "a third of one" comes from the dissertation's own reading of ARD (section 6.3).
-  3. `.pass` (home, Napkin card, Fig. 3): order tickets swing down onto a kitchen pass, one per step of the platform, and each gets stamped "approved".
+  2. `.pass` (home, Napkin card, Fig. 2): order tickets swing down onto a kitchen pass, one per step of the platform, and each gets stamped "approved".
+  3. `.folio` (home, Selected Work, Fig. 3): a made-up two-column page. Read across it is nonsense; it stands up, the line numbers flip and it reads down. The plain-language "about 22 places" / "a third of one" comes from the dissertation's own reading of ARD (section 6.3).
   4. `.comic` (chika.html, Fig. 4): a five-panel strip, drawn as inline SVG. Each panel is boxed, numbered and lifted in reading order.
   5. `.gallery-strip` (research.html, Fig. 5): twelve dishes on a turntable. Exactly 12 photos, 30 degrees each. Tabbing to a photo turns it to the front. main.js loads all twelve together as the board comes near, because Safari would otherwise leave gaps on it. Without JS or motion it is a row that scrolls sideways.
 - **Testing 3D:** Playwright's WebKit screenshots flatten 3D on Linux; record video instead. Firefox does not split planes that cross, so keep layers that cross in separate elements (see the turntable's board). It also ignores a `calc()` without a unit in SVG properties such as `stroke-dashoffset`: multiply by `1px`.
@@ -227,7 +230,7 @@ Every role and project says what was built and what came of it. Never guess: ask
 
 ## Reachable by agents (Dec 2026)
 - **Regenerate:** `python3 tools/build_agent_files.py` (standard library only). It reads the HTML and writes llms.txt, llms-full.txt, resume.json, sitemap.xml, a markdown copy of each page (`projects.html.md`, ...), the block between `<!-- jsonld:start -->` and `<!-- jsonld:end -->` in every page except 404.html, and the cards between `<!-- selected:start` and `<!-- selected:end -->` on the home page. The pages are the source: a fact that is not on a page does not go in these files. The llms.txt introduction and "Notes for accurate summaries" are the only prose kept in the script; check them when facts change.
-- **Left out on purpose** (constants at the top of the script): one Shellock tag, and "creator" for projects whose card does not say who else worked on it (`CONTRIBUTOR`). Solkeeper stays out of resume.json because it is not on the resume. The 66x figure always comes with what it was measured against.
+- **Left out on purpose** (constants at the top of the script): "creator" for projects whose card does not say who else worked on it (`CONTRIBUTOR`). Solkeeper stays out of resume.json because it is not on the resume. The 66x figure always comes with what it was measured against.
 - **Markdown copies** must keep the `.html.md` ending: a `projects.md` could be rendered over `projects.html` by GitHub Pages.
 - **Never put in these files:** phone number, home address, visa status, start dates for Napkin or Koffee & Kale, or a link to this file.
 - **Page rules:** one h1, no skipped heading levels (project, paper and job titles are h3 under an h2; contact and chika cards are h2), dates in `<time datetime>`, links inside cards carry an `aria-label` such as "GitHub: CLAN - Agent Handoff Format" that starts with the visible text. Card CSS matches `:is(h2, h3, h4)`, so the level can change without changing the look.

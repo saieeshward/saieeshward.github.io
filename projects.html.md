@@ -35,7 +35,7 @@ Rust, AI Agents, Multi-Agent, File Format, CLI
 
 - **The problem:** An agent's work lives in memory, or in a database tied to one framework. Hand it to another model, tool or team and you are starting over.
 - **Key decision:** Fix the file, not the runtime. A **.clan** file is an ordinary ZIP with the task, the decisions so far and a page people can read. By default, the CLI rejects a change that does not say who made it and what they did.
-- **Result:** Our tests ran 258 agents, with and without CLAN. When four agents wrote to the same fields, plain files kept only the last answer. CLAN **kept all four and flagged every conflict**.
+- **Result:** Our tests ran 258 agents, with and without CLAN, and [the scorecard](https://saieeshward.github.io/clan/#benchmarks) lists the misses too. When four agents wrote to the same fields, plain files kept only the last answer. CLAN **kept all four and flagged every conflict**.
 - **Where it loses:** On short chains, three handoffs or so, it is overhead with no payoff. And the history is only as honest as the agents writing it.
 
 ### Chika - Smart Comic Reader
@@ -90,7 +90,7 @@ A language model can draft the plan, but it never runs anything: every command i
 
 year: 2026 · status: shipped
 
-CLI, Developer Tooling, Automation
+Python, CLI, Developer Tooling, Automation
 
 [GitHub](https://github.com/saieeshward/Shellock) · [Report](https://saieeshward.github.io/assets/reports/shellock-outline.pdf)
 

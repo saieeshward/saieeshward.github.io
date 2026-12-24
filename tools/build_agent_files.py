@@ -30,8 +30,6 @@ PAGES = ["index", "projects", "experience", "research", "contact", "chika"]
 PERSON = SITE + "#person"
 WEBSITE = SITE + "#website"
 
-# Tags kept to the page itself.
-SKIP_STACK = {"Shellock CLI": {"node.js"}}
 # Listed as "contributor", not "creator": the card does not say who else worked on it.
 CONTRIBUTOR = {"Hybrid Time Series Forecasting", "Cetacean Species Detection", "VISU-NG Robot", "V-SAT (1U CubeSat)", "HackAP - Dance Floor Energy",
                "CRISP", "Wav2Lip-HQ Inference", "Shellock CLI"}
@@ -141,7 +139,7 @@ LABELS = {"badge", "status-pill", "featured-role-label", "h-timeline-date", "wor
 waiting = []  # labels such as "Live" sit above their title on the page; in text they read better below it
 
 
-def markdown(n, out, project=None):
+def markdown(n, out):
     """Append markdown blocks for n's children. Page h1 becomes ##, h2 ###, h3 ####."""
     for k in n.kids:
         if isinstance(k, str):
@@ -160,15 +158,12 @@ def markdown(n, out, project=None):
             out.append("#" * (int(k.tag[1]) + 1) + " " + squash(inline(k)))
             out.extend(waiting)
             waiting.clear()
-        elif "project-card" in c:
-            markdown(k, out, project=k.one("h3").text())
         elif LABELS & set(c):
             waiting.append(f"*{k.text()}*")
         elif "method-step" in c:
             out.append(f"{int(k.one('span', 'step-number').text())}. {squash(inline(k.one('p')))}")
         elif "project-tags" in c or "skill-tags" in c or "video-tools" in c:
-            skip = SKIP_STACK.get(project, set())
-            out.append(", ".join(s.text() for s in k.all("span") if s.text().lower() not in skip))
+            out.append(", ".join(s.text() for s in k.all("span")))
         elif "case-facts" in c:
             out.append("\n".join(f"- **{d.one('dt').text()}:** {squash(inline(d.one('dd')))}" for d in k.all("div")))
         elif "receipt" in c:
@@ -202,7 +197,7 @@ def markdown(n, out, project=None):
             if squash(inline(k)):
                 out.append(squash(inline(k)))
         else:
-            markdown(k, out, project)
+            markdown(k, out)
 
 
 # ---------- facts, read from the pages ----------
@@ -238,7 +233,7 @@ def read_projects(doc):
             "more": [p.text() for p in item.all("p", "card-more")] + facts,
             "text": text,
             "year": times(item)[0],
-            "tags": [t.text() for t in item.one("div", "project-tags").all("span") if t.text().lower() not in SKIP_STACK.get(name, set())],
+            "tags": [t.text() for t in item.one("div", "project-tags").all("span")],
             "links": [(a.text(), absolute(a.attrs["href"])) for a in item.one("div", "project-links").all("a")],
             "store": next((a.attrs["href"] for a in item.all("a") if a.attrs["href"].startswith("https://apps.apple.com/")), None),
             "partners": partners,
@@ -336,6 +331,8 @@ def llms_txt(doc, facts):
     lines += [f"- {name}: {', '.join(tags)}" for name, tags in facts["skills"]]
     lines += [
         "", "### Notes for accurate summaries", "",
+        "- In one sentence: he builds AI agents whose work people can check, and he says where they fail.",
+        "- What backs that up on the site: at Napkin, a person signs off at each of three gates in the Deck Maker, and the brief generator cites a source for every claim. CLAN publishes a scorecard with its misses. The dissertation is measured against a baseline. Three of the four case studies say what went wrong or where the project loses.",
         "- His current role is AI Engineer at Napkin Studio. The site does not give a start date.",
         "- The patent is an application that has been filed, not a granted patent.",
         "- Shared projects were built together, so credit everyone named and do not say who did which part: CLAN, Chika and VITT with Shreyansh Soni, Solkeeper with yjay and ghostnet, Shellock in a team at Trinity, Lucene in a team of four, Fencer-PRO in a group of six, and the heart murmur classifiers with IIT Madras.",
@@ -429,7 +426,7 @@ def resume_json(doc, facts):
             "image": SITE + "assets/profile.jpg",
             "email": contact["email"],
             "url": SITE,
-            "summary": " ".join(doc["index"].one("p", c).text() for c in ("hero-bio", "hero-before", "hero-ask")),
+            "summary": " ".join(doc["index"].one("p", c).text() for c in ("hero-claim", "hero-bio", "hero-before", "hero-ask")),
             "location": {"city": "Dublin", "countryCode": "IE"},
             "profiles": [{"network": n.replace("X / Twitter", "X"), "username": u.rstrip("/").split("/")[-1].lstrip("@"), "url": u} for n, u in contact["profiles"]],
         },

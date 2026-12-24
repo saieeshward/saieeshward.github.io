@@ -2,7 +2,7 @@
 
 Source: https://saieeshward.github.io/contact.html
 
-Research collaborations, agent systems, product ideas, or just coffee in Dublin. Pick a channel.
+AI agents, how to test them, research on documents and archives, or just coffee in Dublin. Pick a channel.
 
 - Email: [saieeshwar03@gmail.com](mailto:saieeshwar03@gmail.com)
 

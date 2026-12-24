@@ -138,7 +138,9 @@ if (typeof console !== "undefined" && console.log) {
     "  type: human, dublin based\n" +
     "  weights: closed source\n" +
     "  deployment: napkin studio\n" +
+    "  intended use: building ai agents whose work people can check\n" +
     "  training data: whale songs, heartbeats, handwriting, brunch orders\n" +
+    "  known limitations: listed in the case studies\n" +
     "  contact: saieeshwar03@gmail.com\n" +
     "  source: https://github.com/saieeshward/saieeshward.github.io"
   );
