@@ -1,8 +1,9 @@
 # GitHub Pages passes the site through Jekyll. The pages are plain HTML, so this file only
 # keeps working notes and tools off the public site, and serves the .md files as written.
+# A name here also hides every file that starts with it: "research" took research.html off the site.
 exclude:
   - CLAUDE.md
   - tools
-  - research
+  - research-notes
 optional_front_matter:
   enabled: false
