@@ -240,6 +240,7 @@ def read_projects(doc):
             "year": times(item)[0],
             "tags": [t.text() for t in item.one("div", "project-tags").all("span") if t.text().lower() not in SKIP_STACK.get(name, set())],
             "links": [(a.text(), absolute(a.attrs["href"])) for a in item.one("div", "project-links").all("a")],
+            "store": next((a.attrs["href"] for a in item.all("a") if a.attrs["href"].startswith("https://apps.apple.com/")), None),
             "partners": partners,
             "group": name in CONTRIBUTOR or bool(re.search(r"\b(team of|Group|co-founded|IIT)\b", text)),
         })
@@ -318,11 +319,11 @@ def llms_txt(doc, facts):
     """The llmstxt.org format: details may use ### headings, and every ## section is a list of links."""
     contact, jobs, schools = facts["contact"], facts["jobs"], facts["schools"]
     desc = {p: head(doc[p], "description") for p in PAGES}
-    names = {"index": "Home", "projects": "Projects", "experience": "Experience", "research": "Research and creative work", "contact": "Contact", "chika": "Chika for Android"}
+    names = {"index": "Home", "projects": "Projects", "experience": "Experience", "research": "Research and creative work", "contact": "Contact", "chika": "Chika for iPhone and Android"}
     lines = [
         "# Sai Eeshwar D", "",
         f"> {desc['index']}", "",
-        "This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so \"I\" and \"me\" mean Sai.", "",
+        "This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so \"I\" and \"me\" mean Sai, and \"we\" means him and the people he built it with.", "",
         f"Contact: {contact['email']}. {doc['index'].one('p', 'hero-ask').text()}", "",
         "### Experience", "",
     ]
@@ -337,8 +338,8 @@ def llms_txt(doc, facts):
         "", "### Notes for accurate summaries", "",
         "- His current role is AI Engineer at Napkin Studio. The site does not give a start date.",
         "- The patent is an application that has been filed, not a granted patent.",
-        "- CLAN, Chika and VITT are built with Shreyansh Soni, Solkeeper with yjay and ghostnet, and Shellock in a team at Trinity. \"My part\" on a project is what he did himself.",
-        "- Chika's 2,900+ figure counts APK downloads on GitHub, not users.",
+        "- Shared projects were built together, so credit everyone named and do not say who did which part: CLAN, Chika and VITT with Shreyansh Soni, Solkeeper with yjay and ghostnet, Shellock in a team at Trinity, Lucene in a team of four, Fencer-PRO in a group of six, and the heart murmur classifiers with IIT Madras.",
+        "- Chika's 2,900+ figure counts Android APK downloads on GitHub, not users. It does not include the iPhone app, which is on the App Store.",
         "- The 66x figure compares his layout engine with plain top-to-bottom ordering, on 16 two-column pages.",
         "- The site does not say whether he is looking for a new role. Ask him.", "",
         "## Pages", "",
@@ -360,7 +361,7 @@ def llms_txt(doc, facts):
     lines += ["", "## Selected projects", ""]
     for p in facts["projects"][:6]:
         code = next((u for _, u in p["links"] if u.startswith("https://github.com/")), None)
-        lines.append(f"- [{p['name']}]({p['links'][0][1]}): {p['short']}" + (f" Code: {code}" if code and code != p["links"][0][1] else ""))
+        lines.append(f"- [{p['name']}]({p['links'][0][1]}): {p['short']}" + (f" App Store: {p['store']}" if p["store"] else "") + (f" Code: {code}" if code and code != p["links"][0][1] else ""))
     lines += ["", "## Profiles", ""]
     lines += [f"- [{name}]({url})" for name, url in contact["profiles"]]
     return "\n".join(lines) + "\n"
@@ -530,7 +531,7 @@ def jsonld(page, doc, facts):
             person_full(doc, facts),
         ]
         return graph
-    names = {"projects": "Projects", "experience": "Experience", "research": "Research", "contact": "Contact", "chika": "Chika for Android"}
+    names = {"projects": "Projects", "experience": "Experience", "research": "Research", "contact": "Contact", "chika": "Chika for iPhone and Android"}
     trail = [("Home", SITE)] + ([("Projects", SITE + "projects.html")] if page == "chika" else []) + [(names[page], url)]
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]}
@@ -557,9 +558,11 @@ def jsonld(page, doc, facts):
     apk = next(a.attrs["href"] for a in doc["chika"].all("a") if a.attrs["href"].endswith(".apk"))
     version = re.search(r"Version ([\d.]+ \w+)", doc["chika"].one("main").text()).group(1)
     chika = next(p for p in facts["projects"] if p["name"].startswith("Chika"))
-    app = {"@type": "MobileApplication", "name": "Chika", "description": chika["short"], "operatingSystem": "Android",
-           "softwareVersion": version, "downloadUrl": apk, "url": url, **people(chika)}
-    return [{"@type": "WebPage", **base, "mainEntity": app}, crumbs]
+    app = {"@type": "MobileApplication", "name": "Chika", "url": url, **people(chika)}
+    android = {**app, "description": chika["short"], "operatingSystem": "Android", "softwareVersion": version, "downloadUrl": apk}
+    # first sentence only: the download count after it is for the APK
+    iphone = {**app, "description": chika["short"].partition(". ")[0] + ".", "operatingSystem": "iOS", "installUrl": chika["store"]}
+    return [{"@type": "WebPage", **base, "mainEntity": [android, iphone]}, crumbs]
 
 
 def with_jsonld(source, graph):

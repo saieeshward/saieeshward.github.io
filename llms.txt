@@ -2,7 +2,7 @@
 
 > Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds agent systems that people approve step by step. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
 
-This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so "I" and "me" mean Sai.
+This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so "I" and "me" mean Sai, and "we" means him and the people he built it with.
 
 Contact: saieeshwar03@gmail.com. Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.
 
@@ -17,7 +17,7 @@ Contact: saieeshwar03@gmail.com. Write to me about agent systems, research colla
   - Built per-client workspaces with the team, with role-based access and version history, covered by 53 automated end-to-end tests.
 - Sous Chef, Koffee & Kale, Dublin (Part-time): Cooked brunch services of 100+ covers while earning an MSc with Distinction. Turns out a kitchen is a good place to think.
 - ML Research Intern, Virginia Tech India, Chennai (Mar – May 2025): Built classifiers, with IIT Madras, that listen to a heart and tell if it is normal or has one of four valve conditions. Trained SVM, KNN and deep neural network models on MFCC and wavelet features from 1,000 public recordings. The goal: low-cost screening with a digital stethoscope.
-- Co-founder / Data Scientist, Syncwave Automation (Jan – Sep 2025): Co-founded the company and built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources.
+- Co-founder / Data Scientist, Syncwave Automation (Jan – Sep 2025): Co-founded the company. We built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources.
 - Generative AI Intern, GoWarm, Hyderabad (Oct 2024 – Jan 2025): Built a multi-agent LLM system (Python, CrewAI) that automated lead qualification: it matched LinkedIn users to the client products that suited them.
 - AI Research Intern, OSCOWL & Co, Hyderabad (Dec 2023 – May 2024): Built StreamLingo, a speech-to-speech translator. Whisper turns speech into text, Bark speaks the translation, and the voice approximates the original speaker's. My first real internship, and where I got hooked on research.
 
@@ -38,8 +38,8 @@ Contact: saieeshwar03@gmail.com. Write to me about agent systems, research colla
 
 - His current role is AI Engineer at Napkin Studio. The site does not give a start date.
 - The patent is an application that has been filed, not a granted patent.
-- CLAN, Chika and VITT are built with Shreyansh Soni, Solkeeper with yjay and ghostnet, and Shellock in a team at Trinity. "My part" on a project is what he did himself.
-- Chika's 2,900+ figure counts APK downloads on GitHub, not users.
+- Shared projects were built together, so credit everyone named and do not say who did which part: CLAN, Chika and VITT with Shreyansh Soni, Solkeeper with yjay and ghostnet, Shellock in a team at Trinity, Lucene in a team of four, Fencer-PRO in a group of six, and the heart murmur classifiers with IIT Madras.
+- Chika's 2,900+ figure counts Android APK downloads on GitHub, not users. It does not include the iPhone app, which is on the App Store.
 - The 66x figure compares his layout engine with plain top-to-bottom ordering, on 16 two-column pages.
 - The site does not say whether he is looking for a new role. Ask him.
 
@@ -53,7 +53,7 @@ Markdown copies of the pages. Drop the final .md from a link to get the web page
 - [Experience](https://saieeshward.github.io/experience.html.md): Where Sai Eeshwar D has worked and studied: AI Engineer at Napkin Studio in Dublin, research and AI internships in India, and an MSc in Computer Science with Distinction from Trinity College Dublin.
 - [Research and creative work](https://saieeshward.github.io/research.html.md): Research by Sai Eeshwar D: two first-author IEEE papers (identifying whale species by sound, and time series forecasting), an Indian patent application and an MSc dissertation with Distinction. Also plates from the kitchen and video edits.
 - [Contact](https://saieeshward.github.io/contact.html.md): Get in touch with Sai Eeshwar D, AI Engineer at Napkin Studio in Dublin. Email, LinkedIn, GitHub, X, Medium and resume.
-- [Chika for Android](https://saieeshward.github.io/chika.html.md): Download Chika, a comic reader for Android that takes you through each page panel by panel. It works fully offline. An iPhone version is written but not in the App Store yet.
+- [Chika for iPhone and Android](https://saieeshward.github.io/chika.html.md): Download Chika, a comic reader for iPhone and Android that takes you through each page panel by panel, fully offline. On the App Store, and as an APK.
 
 ## Resume
 
@@ -70,9 +70,9 @@ Markdown copies of the pages. Drop the final .md from a link to get the web page
 ## Selected projects
 
 - [seanc-has - Fixes Shuffled Transcripts](https://saieeshward.github.io/seanc-has/): Transcription tools often read straight across two-column pages and shuffle the lines. My MSc dissertation puts them back, with no training data and no GPU: 66x less reading-order error than plain top-to-bottom reading, over 16 two-column test pages. Code: https://github.com/saieeshward/Disseration
-- [CLAN - Agent Handoff Format](https://saieeshward.github.io/clan/): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. My part: the original spec, Rust SDK, CLI and desktop viewer. Code: https://github.com/saieeshward/clan
-- [Chika - Smart Comic Reader](https://saieeshward.github.io/chika.html): An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. My part: moving the reading logic into a core both phones share, and the iPhone app, not in the App Store yet. Code: https://github.com/batunii/chika
-- [Solkeeper - Mars Outpost Game](https://randoms.games/mars/outpost/): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet. My part: the NASA rovers and the scan you run on them.
+- [CLAN - Agent Handoff Format](https://saieeshward.github.io/clan/): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. It comes with a spec, a Rust SDK, a CLI and a desktop viewer. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. Code: https://github.com/saieeshward/clan
+- [Chika - Smart Comic Reader](https://saieeshward.github.io/chika.html): A comic reader for iPhone and Android that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. On the App Store for iPhone. Built with Shreyansh Soni. App Store: https://apps.apple.com/app/id6839192163 Code: https://github.com/batunii/chika
+- [Solkeeper - Mars Outpost Game](https://randoms.games/mars/outpost/): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to scan the machines NASA left behind. Built with yjay and ghostnet.
 - [VITT - Very Interesting Transaction Tracking](https://saieeshward.github.io/vitt/): An expense tracker for people with money in more than one currency. No server and no bank logins: your data lives in a Google Sheet you own. Feature-complete for 1.0, with 881 automated tests, and not in the stores yet. Built with Shreyansh Soni. Code: https://github.com/saieeshward/vitt
 - [Shellock CLI](https://github.com/saieeshward/Shellock): A command-line tool that sets up Python and Node projects from a plain-English description. It writes a plan file, runs nothing until you approve it, and can roll back. Team project at Trinity.
 

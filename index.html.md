@@ -38,9 +38,9 @@ Average Relative Distance over 16 two-column pages, lower is better. The test pa
 
 [Try the tool](https://saieeshward.github.io/seanc-has/) · [Case study](https://saieeshward.github.io/projects.html#seanc-has) · [Read the dissertation](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf)
 
-- [CLAN - Agent Handoff Format](https://saieeshward.github.io/projects.html#clan): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. My part: the original spec, Rust SDK, CLI and desktop viewer.
-- [Chika - Smart Comic Reader](https://saieeshward.github.io/projects.html#chika): An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. My part: moving the reading logic into a core both phones share, and the iPhone app, not in the App Store yet.
-- [Solkeeper - Mars Outpost Game](https://saieeshward.github.io/projects.html#solkeeper): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet. My part: the NASA rovers and the scan you run on them.
+- [CLAN - Agent Handoff Format](https://saieeshward.github.io/projects.html#clan): An open file format that lets one AI agent hand work to another with the task, decisions and history intact. It comes with a spec, a Rust SDK, a CLI and a desktop viewer. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni.
+- [Chika - Smart Comic Reader](https://apps.apple.com/app/id6839192163): A comic reader for iPhone and Android that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. On the App Store for iPhone. Built with Shreyansh Soni.
+- [Solkeeper - Mars Outpost Game](https://saieeshward.github.io/projects.html#solkeeper): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to scan the machines NASA left behind. Built with yjay and ghostnet.
 
 ## Experience
 

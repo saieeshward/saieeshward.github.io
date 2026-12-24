@@ -70,7 +70,7 @@
       "position": "Co-founder / Data Scientist",
       "startDate": "2025-01",
       "endDate": "2025-09",
-      "summary": "Co-founded the company and built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources."
+      "summary": "Co-founded the company. We built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources."
     },
     {
       "name": "GoWarm",
@@ -208,11 +208,11 @@
     },
     {
       "name": "CLAN - Agent Handoff Format",
-      "description": "An open file format that lets one AI agent hand work to another with the task, decisions and history intact. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni. My part: the original spec, Rust SDK, CLI and desktop viewer.",
+      "description": "An open file format that lets one AI agent hand work to another with the task, decisions and history intact. It comes with a spec, a Rust SDK, a CLI and a desktop viewer. Backed by a €10,000 Enterprise Ireland Innovation Voucher. Built with Shreyansh Soni.",
       "highlights": [
         "The problem: An agent's work lives in memory, or in a database tied to one framework. Hand it to another model, tool or team and you are starting over.",
         "Key decision: Fix the file, not the runtime. A .clan file is an ordinary ZIP with the task, the decisions so far and a page people can read. By default, the CLI rejects a change that does not say who made it and what they did.",
-        "Result: Our tests ran 258 agents, with and without CLAN. When four agents wrote to the same fields, plain files kept only the last answer. CLAN kept all four and flagged every conflict. Merging and conflict reports are Shreyansh's work.",
+        "Result: Our tests ran 258 agents, with and without CLAN. When four agents wrote to the same fields, plain files kept only the last answer. CLAN kept all four and flagged every conflict.",
         "Where it loses: On short chains, three handoffs or so, it is overhead with no payoff. And the history is only as honest as the agents writing it."
       ],
       "keywords": [
@@ -227,16 +227,17 @@
     },
     {
       "name": "Chika - Smart Comic Reader",
-      "description": "An Android comic reader that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. Built with Shreyansh Soni. My part: moving the reading logic into a core both phones share, and the iPhone app, not in the App Store yet.",
+      "description": "A comic reader for iPhone and Android that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. On the App Store for iPhone. Built with Shreyansh Soni.",
       "highlights": [
         "Key decision: Everything runs on the phone. A YOLO model finds the panels and speech balloons there, so it works fully offline. If it finds nothing on a page, you get the whole page.",
         "One core, two phones: The iPhone app is written in Swift, on the same Kotlin core and with the same model as the Android app, so both find and order the panels the same way.",
-        "What went wrong: My iPhone code fed the model every page upside down. The count of panels was right, but every box came back mirrored, so the reader zoomed in on the wrong parts of the page."
+        "What went wrong: An early iPhone build fed the model every page upside down. The count of panels was right, but every box came back mirrored, so the reader zoomed in on the wrong parts of the page."
       ],
       "keywords": [
         "Kotlin",
         "Swift",
         "Android",
+        "iOS",
         "On-Device ML",
         "YOLO",
         "Computer Vision"

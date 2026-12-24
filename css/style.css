@@ -2001,6 +2001,8 @@ a.clickable-card :is(h2, h3, h4) {
    Publication cards open their first link (the whole card is the link). */
 .project-card.has-more { cursor: pointer; }
 .project-links a, .project-links button { position: relative; z-index: 2; }
+:is(.project-card, .case-head) p a { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; } /* padding: easier to tap. Whole pixels, or the word moves by one */
+.project-card p a { position: relative; z-index: 3; } /* above the cover that makes the whole card a link (below) */
 
 .pub-card:has(.pub-actions a), .picks .project-card { cursor: pointer; }
 .pub-actions a { position: relative; z-index: 2; }

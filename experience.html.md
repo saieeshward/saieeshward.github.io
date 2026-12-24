@@ -43,7 +43,7 @@ Built classifiers, with IIT Madras, that listen to a heart and tell if it is nor
 
 Syncwave Automation
 
-Co-founded the company and built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources.
+Co-founded the company. We built the AI backend for its legal guidance platform: retrieval over Indian statutes and judgments, with summaries that cite their sources.
 
 ### Generative AI Intern
 

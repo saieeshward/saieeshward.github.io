@@ -25,7 +25,7 @@ It reads PAGE XML from tools like Transkribus, on the desktop or in the browser.
 
 ### CLAN - Agent Handoff Format
 
-An open file format that lets one AI agent **hand work to another** with the task, decisions and history intact. Backed by a **€10,000 Enterprise Ireland Innovation Voucher**. Built with Shreyansh Soni. **My part:** the original spec, Rust SDK, CLI and desktop viewer.
+An open file format that lets one AI agent **hand work to another** with the task, decisions and history intact. It comes with a spec, a Rust SDK, a CLI and a desktop viewer. Backed by a **€10,000 Enterprise Ireland Innovation Voucher**. Built with Shreyansh Soni.
 
 year: 2026 · status: active
 
@@ -35,26 +35,26 @@ Rust, AI Agents, Multi-Agent, File Format, CLI
 
 - **The problem:** An agent's work lives in memory, or in a database tied to one framework. Hand it to another model, tool or team and you are starting over.
 - **Key decision:** Fix the file, not the runtime. A **.clan** file is an ordinary ZIP with the task, the decisions so far and a page people can read. By default, the CLI rejects a change that does not say who made it and what they did.
-- **Result:** Our tests ran 258 agents, with and without CLAN. When four agents wrote to the same fields, plain files kept only the last answer. CLAN **kept all four and flagged every conflict**. Merging and conflict reports are Shreyansh's work.
+- **Result:** Our tests ran 258 agents, with and without CLAN. When four agents wrote to the same fields, plain files kept only the last answer. CLAN **kept all four and flagged every conflict**.
 - **Where it loses:** On short chains, three handoffs or so, it is overhead with no payoff. And the history is only as honest as the agents writing it.
 
 ### Chika - Smart Comic Reader
 
-An Android comic reader that takes you through a page **panel by panel**, instead of pinching and zooming around it. **2,900+ APK downloads**. Built with Shreyansh Soni. **My part:** moving the reading logic into a core both phones share, and the iPhone app, not in the App Store yet.
+A comic reader for iPhone and Android that takes you through a page **panel by panel**, instead of pinching and zooming around it. **2,900+ APK downloads**. On the [App Store](https://apps.apple.com/app/id6839192163) for iPhone. Built with Shreyansh Soni.
 
 year: 2026 · status: active
 
-Kotlin, Swift, Android, On-Device ML, YOLO, Computer Vision
+Kotlin, Swift, Android, iOS, On-Device ML, YOLO, Computer Vision
 
 [Download](https://saieeshward.github.io/chika.html) · [Website](https://batunii.github.io/chika/) · [GitHub](https://github.com/batunii/chika)
 
 - **Key decision:** Everything runs on the phone. A YOLO model finds the panels and speech balloons there, so it works fully offline. If it finds nothing on a page, you get the whole page.
 - **One core, two phones:** The iPhone app is written in Swift, on the same Kotlin core and with the same model as the Android app, so both find and order the panels the same way.
-- **What went wrong:** My iPhone code fed the model every page upside down. The count of panels was right, but every box came back mirrored, so the reader zoomed in on the wrong parts of the page.
+- **What went wrong:** An early iPhone build fed the model every page upside down. The count of panels was right, but every box came back mirrored, so the reader zoomed in on the wrong parts of the page.
 
 ### Solkeeper - Mars Outpost Game
 
-A 3D browser game **built in two days**. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to the machines NASA left behind. Built with yjay and ghostnet. **My part:** the NASA rovers and the scan you run on them.
+A 3D browser game **built in two days**. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to scan the machines NASA left behind. Built with yjay and ghostnet.
 
 year: 2026 · status: live
 
@@ -62,7 +62,7 @@ three.js, WebGL, 3D Meshes, NASA Data, Geospatial, Game Design
 
 [Play](https://randoms.games/mars/outpost/)
 
-- **The rovers:** They are **3D meshes generated from NASA photos** and scaled to NASA's published dimensions. I also animated the airlock hatches, the astronaut at work, the weather and the dusk.
+- **The rovers:** They are **3D meshes generated from NASA photos** and scaled to NASA's published dimensions. The airlock hatches, the astronaut, the weather and the dusk are animated.
 - **The ground:** It streams from a 1.8 GB NASA/USGS elevation map, of which the browser fetches about 6 MB.
 - **The facts:** The Earth to Mars signal delay is computed from planet positions and matches NASA JPL Horizons. Every fact on screen names its NASA source.
 
@@ -146,7 +146,7 @@ Protégé, SPARQL, RML, SHACL, Knowledge Graphs, Semantic Web
 
 ### Fencer-PRO Innovation Pitch
 
-Research pitch for fencing performance tech: motion capture, real-time feedback and market sizing. Group of six. **My part:** the product idea, the evidence behind it and the value propositions, with two teammates.
+Research pitch for fencing performance tech: motion capture, real-time feedback and market sizing. The report covers the product idea, the evidence behind it and the value propositions. Group of six.
 
 year: 2025 · status: shipped
 
@@ -156,9 +156,9 @@ Research, Ideation, Product Discovery
 
 ### Heart Murmur Detection
 
-Classifiers I built with IIT Madras during my Virginia Tech India internship. They listen to a heart and tell if it is normal or has one of **four valve conditions**. The goal: low-cost screening with a digital stethoscope.
+Classifiers built with IIT Madras during my Virginia Tech India internship. They listen to a heart and tell if it is normal or has one of **four valve conditions**. The goal: low-cost screening with a digital stethoscope.
 
-I trained three kinds of model (SVM, KNN and a deep neural network) on three sets of sound features: MFCC, wavelets, and both together. The data is 1,000 public recordings, 200 for each class.
+Three kinds of model (SVM, KNN and a deep neural network) were each trained on three sets of sound features: MFCC, wavelets, and both together. The data is 1,000 public recordings, 200 for each class.
 
 year: 2025 · status: private
 
@@ -168,7 +168,7 @@ Private
 
 ### Is It Legal To
 
-A legal guidance platform I co-founded. I built the AI backend: an ingestion pipeline over Indian statutes and judgments, plus retrieval and **LLM summaries that cite their sources**.
+A legal guidance platform I co-founded. We built its AI backend: an ingestion pipeline over Indian statutes and judgments, plus retrieval and **LLM summaries that cite their sources**.
 
 year: 2025 · status: archived
 

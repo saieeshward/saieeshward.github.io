@@ -33,7 +33,7 @@ projects.html      Four case studies, then More Projects (filter tags, cards, Ea
 experience.html    Featured current role + work timeline, education, skills, certifications
 research.html      Dissertation, publications, patent application, articles, dish turntable, video portfolio
 contact.html       Contact card + social grid
-chika.html         Chika download page
+chika.html         Chika download page (App Store for iPhone, APK for Android)
 404.html           Not-found page (a kitchen docket: the missing address is "86'd"; root-relative paths; loads style.css + components.js for the theme)
 robots.txt         Allows every crawler; names the AI ones (written by hand)
 llms.txt, llms-full.txt, resume.json, sitemap.xml, *.html.md   GENERATED from the pages, do not edit by hand
@@ -65,7 +65,7 @@ vendor/            bootstrap, jquery, typed.js
 - **Open Graph:** `og:image` and `twitter:image` must be absolute on every page: `https://saieeshward.github.io/assets/profile.jpg`.
 - **Featured role card:** Napkin Studio is shown once, as `<div class="featured-role">` (label "Now", h3 "AI Engineer", `.featured-role-company` "Napkin Studio &middot; Dublin", descriptor, `ul.role-points` with results; three on the home page, six on experience.html) directly above `.h-timeline-wrapper` on index.html and experience.html. It is NOT repeated inside the timeline. Styles live in css/style.css.
 - **Separators in prose:** no pipes `|`; use periods or `&middot;`.
-- **External links:** always `target="_blank" rel="noopener noreferrer"`.
+- **External links:** always `target="_blank" rel="noopener noreferrer"`. Only the two download buttons on chika.html open in the same tab. A link inside a card's text is underlined.
 - Separators in meta lines use `&middot;` (·).
 - **Labels in sentence case.** Only the navbar is in capitals. Capitals turned "MSc" into "MSC" and "iOS" into "IOS".
 - **Sizes:** no text under 12px (the drawings inside the 3D scenes are the exception), and everything you can tap is at least 44px high on phones and touch screens (the TOUCH block at the end of style.css; add new kinds of link or button there).
@@ -80,7 +80,7 @@ Badges: `badge-current` (In Progress), `badge-live` (Live), `badge-published` (P
 **A case study says what was hard and what went wrong,** not only what worked. Every fact comes from a report, a README or the git history. Ask Sai before adding one.
 Add-a-project template is in an HTML comment under the three open cards.
 **Card text:** the first `<p>` is one or two sentences anyone can follow. More goes in one or two short `<p class="card-more">` after it: they show in the Details view (main.js adds the button and makes the card clickable) and in place when JavaScript is off. The first link is the main one; the picture opens it.
-**Shared projects:** the first `<p>` ends with who built it and what Sai did: `Built with Shreyansh Soni. <strong>My part:</strong> ...` (the generator reads the names after "Built with", so keep that a sentence of its own). See "Who did what" for the facts.
+**Shared projects:** the first `<p>` ends with the plain partner credit, `Built with Shreyansh Soni.` (the generator reads the names after "Built with", so keep that a sentence of its own). Nothing about who did which part. See "Shared credit".
 **Home:** the dissertation has its own block in Selected Work (with the `.folio` scene). The other three case studies are copied under it as cards by the generator (picture, lead, tags, three links). Do not edit them in index.html.
 
 Current projects (the table is newest first; the page order is under "Two tiers"):
@@ -89,7 +89,7 @@ Current projects (the table is newest first; the page order is under "Two tiers"
 | Solkeeper - Mars Outpost Game (built in two days; do NOT mention the hackathon/Space Apps on the site (owner); browser three.js game; local source `~/Projects/DevTools/Developer/Hackathlone/junior-astronaut-mission-trainer`, private repo yjay18/junior-astronaut-mission-trainer) | creative | Live | https://randoms.games/mars/outpost/ |
 | seanc-has - Fixes Shuffled Transcripts (the MSc dissertation and its app, 2026; official title "Improvement of Image to Transcription Process for Documents"; reading-order layout engine for multi-column PAGE XML, ARD 22.49 to 0.34) | ai | Live | live tool `seanc-has/`, `assets/reports/image-to-transcription-dissertation.pdf`, github.com/saieeshward/Disseration |
 | CLAN - Agent Handoff Format (Context and Live Agent Notation; Rust, MPL-2.0) | systems | - | github.com/saieeshward/clan |
-| Chika - Smart Comic Reader (Android/Kotlin, on-device YOLO) | ai | - | chika.html, github.com/batunii/chika |
+| Chika - Smart Comic Reader (Android in Kotlin, iPhone in Swift, one shared Kotlin core, on-device YOLO; on the App Store since 2026-11-28) | ai | - | chika.html, https://apps.apple.com/app/id6839192163, github.com/batunii/chika |
 | VITT - Very Interesting Transaction Tracking (multi-currency expense tracker; Kotlin Multiplatform, Apache-2.0; feature-complete for 1.0, not in the stores yet) | systems | In Progress | saieeshward.github.io/vitt/ + github.com/saieeshward/vitt |
 | Shellock CLI (team project for an MSc module) | systems | shipped | github.com/saieeshward/Shellock |
 | Spotify Audio Feature Viz | creative | - | report on the site (repo not public) |
@@ -151,7 +151,7 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **Latest Work (home)** was the first four cards of projects.html. Replaced by Selected Work in the portfolio pass, see "Projects page".
 - **Syncwave / Is It Legal To** is deliberately de-emphasised: not on the home page, not in the bio, one short line on experience.html, card kept lower on projects.html. Do not add "live legal product" claims to the bio or meta tags.
 - **Virtual Record Treasury of Ireland:** say only that the dissertation's test pages draw on it (that is the dissertation's wording). Do not call it a partner.
-- **chika.html** is a standalone Android download page: pinned APK link `https://github.com/batunii/chika/releases/download/v0.2.2-beta/app-release.apk` (GitHub `releases/latest` points at an iOS tag, so it is pinned; bump the tag when a newer Android build ships). Chika upstream is `batunii/chika` (another GitHub user, Shreyansh Soni); `saieeshward/chika` is only a fork. Website: https://batunii.github.io/chika/. GitHub reports 3,134 total release downloads (checked Nov 2026).
+- **chika.html** is the download page for both phones: the App Store link for iPhone, and a pinned APK link for Android, `https://github.com/batunii/chika/releases/download/v0.2.2-beta/app-release.apk` (GitHub `releases/latest` points at an iOS tag, so it is pinned; bump the tag when a newer Android build ships). The markup is in phone order with the short card first, so neither download is far down on a phone; floats put them side by side on wide screens. Chika upstream is `batunii/chika` (another GitHub user, Shreyansh Soni); `saieeshward/chika` is only a fork. Website: https://batunii.github.io/chika/. GitHub reports 3,134 total release downloads (checked Nov 2026).
 - **CLAN:** website https://saieeshward.github.io/clan/; backed by a EUR 10,000 Enterprise Ireland Innovation Voucher (stated by owner, unverified).
 - **VITT:** public repo saieeshward/vitt, website https://saieeshward.github.io/vitt/.
 - **Dissertation code:** github.com/saieeshward/Disseration (sic). Live tool is the `seanc-has/` folder of this site. No separate Pages site.
@@ -159,10 +159,10 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **Napkin card** includes the Deck Maker outcome line (supplied by owner; "client-by-client home" is worded as built, not shipped, because the source notes said it awaited approval).
 - **Resume:** navbar links `assets/reports/Resume_Sai_Eeshwar_D.pdf`, a public version built from the Master (no phone number, no immigration status, no job-search line; Napkin entry has no dates). Do NOT publish `assets/reports/resumes/` (tailored private versions with phone number and work-authorisation/visa details; untracked on purpose). `assets/reports/resume.pdf` is an unlinked copy of it, for old links; update both together.
 - **Dissertation PDF** replaced with the owner-supplied final version (125 pages, Aug 2026, supervisor Declan O'Sullivan), same path `assets/reports/image-to-transcription-dissertation.pdf`.
-- **Co-author:** CLAN, Chika and VITT are built with Shreyansh Soni (GitHub `batunii`); the credit "Built with Shreyansh Soni" appears on all three cards and on chika.html. Keep it when editing those cards.
-- **Chika download stat:** site says "2,900+ APK downloads" (GitHub API, Nov 2026: APK 2,984, .aab 58, IPA 92, total 3,134). These are raw download counts, not users (1,998 are the v0.1.0 APK; all releases dated 2026-07-08). Dec 23 2026: APK 3,363. The site and the resume both say 2,900+; change them together. Do not imply user counts.
+- **Co-author:** the credit "Built with Shreyansh Soni" appears on CLAN, Chika and VITT and on chika.html. Keep it when editing those. See "Shared credit".
+- **Chika download stat:** site says "2,900+ APK downloads" (GitHub API, Nov 2026: APK 2,984, .aab 58, IPA 92, total 3,134). These are raw download counts, not users (1,998 are the v0.1.0 APK; all releases dated 2026-07-08). Dec 23 2026: APK 3,363. The site and the resume both say 2,900+; change them together. Do not imply user counts. **The figure is for the Android APK only:** keep the word APK next to it, and never word it so that it covers the iPhone app.
 - **Round 3:** projects.html had the first 6 cards in the main grid and the rest inside a collapsed `<details class="earlier-work">`. Now four case studies, three open cards and 13 in Earlier work. Filter buttons open the Earlier work section when a category is chosen.
-- **Chika iOS:** the site says the iPhone app is "not in the App Store yet". No "coming soon" and no date. The unsigned IPA download and sideload steps were removed from chika.html. Never word it as available until it is out.
+- **Chika on the App Store:** released 2026-11-28, https://apps.apple.com/app/id6839192163 (use this form, with no country in it). It is free, and listed as "Chika – Chitra Katha" (the site writes the name with a hyphen). About the iPhone app, say only what the site already says or what the listing's own description states: panel by panel, CBZ and CBR including RAR5, panels found on the device, nothing uploaded, works offline, free and open source. No ratings, download counts or iOS version. The unsigned IPA download and sideload steps were removed from chika.html.
 - **Napkin cost figures** (60% per-call cost cut via Sonnet 5.5 + prompt caching, ~93% cache hits in testing, cheaper model dropped ~75% of facts so stronger model kept, 82% saving traded for quality) were supplied by the owner and confirmed OK to publish by Napkin. Since Round 5, don't name Sonnet 5.5 or say the default model was switched (owner's call); the 82% figure is dropped.
 - **Lucene figures** keep four decimals on the site (0.2652 to 0.3676): the rounded ones give 38.9%, not the 38.6% in the report.
 - **Average Relative Distance** is explained wherever it appears: how many places the average line sits from where it belongs.
@@ -175,18 +175,33 @@ Kept: HACCP Food Safety, Postman API Fundamentals Student Expert. Removed: Joy o
 - **Solkeeper (Nov 23 2026):** described as "built in two days", no hackathon or Space Apps mention (owner). Added as the newest card (top of projects.html, Live badge, link https://randoms.games/mars/outpost/, page title "Solkeeper"). Spotify Viz moved into Earlier work (now 14) to keep 6 cards in the main grid. Team credit: "Built with yjay and ghostnet" (owner-confirmed handles; keep it in the card's first paragraph). Any Space Apps result is unconfirmed; don't add one. Portfolio only: Solkeeper is deliberately NOT on the resume.
 - **Review (Nov 23 2026):** owner keeps the portfolio skills lists as they are (Go, Java, Distributed Systems, Evals stay; the resume differs on purpose). Wav2Lip card no longer claims "Productionised" or 30 FPS / 4K (unverified). Experience order (Virginia Tech above Syncwave) is fine as is. Contact social grid is 2x2; gallery photos have descriptive alt text.
 
-## Who did what (Dec 2026)
-Every role and project says what Sai did and ends with a result. Lead with his action ("Built", "Cut", "I replaced"). Shared work names the others first, then **My part:**. Ask Sai when his part or a result is missing. Never guess.
-- **Napkin:** "with the team" for the platform and the workspaces, "I" for the model choice, the caching and the allow-list, as on the resume.
-- **CLAN** (public git history): Sai wrote the original spec, the first Rust SDK and CLI, the desktop viewer and the release pipeline. Shreyansh added fork, merge and conflict reports, and the patch commands. Test facts on the card: 258 agents, with and without CLAN; four agents writing the same four fields. Use only those, no percentages.
-- **Chika** (public git history): Shreyansh wrote most of the Android app and the panel planner. Sai moved the reading logic into a shared Kotlin module and wrote the iPhone app in Swift. The YOLO model is a ready-made one, so do not say he trained it.
-- **VITT:** its README and website credit both of them. 881 `@Test` functions, run in CI (counted Dec 2026).
-- **Shellock:** team project at Trinity. What it does was checked in its code: approval prompt, allow-list, rollback, templates, known errors.
-- **Solkeeper:** his part is the NASA rovers, the scan, and animation of the hatches, the astronaut, the weather and the dusk.
+## Shared credit (Dec 2026)
+**Owner's rule: shared projects were built together, and the site does not divide the credit between people.** Name the partners in one plain line and stop there. No "My part", no "X added ...", and no "I built", "I wrote" or "my" for a part of a shared project. Keep the facts about the project and word them without a person ("The iPhone app is written in Swift ...") or with "we". This covers the cards, the case studies, the Details text, the home page, chika.html, experience.html and the notes in `tools/build_agent_files.py`. The resume says "Co-built with" in the same way.
+
+Shared projects, and with whom:
+| Project | Credit on the site |
+|---|---|
+| CLAN, Chika, VITT | "Built with Shreyansh Soni" (GitHub `batunii`) |
+| Solkeeper | "Built with yjay and ghostnet" |
+| Shellock | "Team project at Trinity" |
+| Lucene Search Engine | "Built in a team of four" |
+| Fencer-PRO | "Group of six" |
+| Heart Murmur Detection | "with IIT Madras", during the Virginia Tech India internship |
+| Is It Legal To (Syncwave) | "I co-founded", then "we" |
+| Napkin's platform and its workspaces | "with the team" |
+
+First person is right for Sai's own work: the dissertation and seanc-has, Transformers, Spotify, ShutterBoxd, and his results at Napkin and in the internships. The papers keep "first author" next to the full author list. Ask Sai before adding a partner credit to CRISP, Wav2Lip-HQ, VISU-NG, V-SAT or HackAP.
+
+## Facts behind the project texts (Dec 2026)
+Every role and project says what was built and what came of it. Never guess: ask Sai before adding a result for GoWarm or OSCOWL, or any new comparison or percentage.
+- **CLAN:** a spec, a Rust SDK, a CLI and a desktop viewer (all in its repository). Test facts: 258 agents, with and without CLAN; four agents writing the same four fields. Use only those, no percentages.
+- **Chika:** both phones share one Kotlin core for finding and ordering panels, and the iPhone app is written in Swift. The YOLO model is a ready-made one, so do not say it was trained for the app. The upside-down pages were in an early iPhone build, fixed on 2026-07-07, well before the App Store release, so keep the word "early".
+- **VITT:** 881 `@Test` functions, run in CI (counted Dec 2026).
+- **Shellock:** what it does was checked in its code: approval prompt, allow-list, rollback, templates, known errors.
+- **Solkeeper:** rovers as 3D meshes made from NASA photos, a scan you run on them, and animated hatches, astronaut, weather and dusk.
 - **Dissertation:** chapters 1, 5, 6 and 7. From the user study, use only: five historians and archivists, four finished both tasks fully, three would consider using it at work.
-- **From the reports in `assets/reports/`:** Lucene, the final system's P@20 of 0.5360 (10.7 of the first 20); Transformers, 20,000 problems and 0.855 / 0.542 on addition / multiplication; Spotify, 1,500 tracks from each of 10 genres; ShutterBoxd, 10 classes; Fencer-PRO, the group's own work table; Forecasting, gold MAE 162.72 against 224.14 for the best single model (27% lower).
+- **From the reports in `assets/reports/`:** Lucene, the final system's P@20 of 0.5360 (10.7 of the first 20); Transformers, 20,000 problems and 0.855 / 0.542 on addition / multiplication; Spotify, 1,500 tracks from each of 10 genres; ShutterBoxd, 10 classes; Fencer-PRO, the product idea, the evidence and the value propositions are its main sections; Forecasting, gold MAE 162.72 against 224.14 for the best single model (27% lower).
 - **Heart sounds:** the experiment (three models, three feature sets, 200 recordings a class) is on the diagram on its card.
-- **Ask Sai before adding:** his part in the Lucene team, CRISP, Wav2Lip-HQ, VISU-NG, V-SAT and HackAP; results for GoWarm and OSCOWL; any new comparison or percentage.
 
 ## Dec 2026: wording, 3D scroll scenes, personality
 - **Wording pass** for recruiters: same facts, plainer sentences. "First author" is stated on both IEEE papers (author order, and the resume says so). "Patent" is now "patent application" everywhere. Lucene says "Built in a team of four" and Fencer-PRO says "Group of six" (both from their reports).
