@@ -3,5 +3,6 @@
 exclude:
   - CLAUDE.md
   - tools
+  - research
 optional_front_matter:
   enabled: false
