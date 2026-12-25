@@ -21,7 +21,7 @@ AI Agents, RAG, Evals, Prompt Caching, Human-in-the-Loop
 - **The problem:** Client briefs arrive loose, and four pieces of work have to come out of each one. If agents draft them, people need a way to check them.
 - **Key decision:** Nothing passes on trust. A pitch deck stops at three gates, and a person signs off at each. A brief cites a source for every claim. Client data reaches a model only if an allow-list says so.
 - **What went wrong:** On one step, a cheaper model dropped about 75% of the facts. Side-by-side tests showed it, so the stronger model stayed.
-- **Result:** The redesigned Deck Maker has shipped. The model price per token is down by about 60%, and 53 automated end-to-end tests cover the per-client workspaces. There is no figure here for usage or time saved, so I claim neither.
+- **Result:** The redesigned Deck Maker has shipped, and 53 automated end-to-end tests cover the per-client workspaces. There is no figure here for usage or time saved, so I claim neither.
 
 ### seanc-has - Fixes Shuffled Transcripts
 
