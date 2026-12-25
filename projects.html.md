@@ -2,9 +2,26 @@
 
 Source: https://saieeshward.github.io/projects.html
 
-Four I'd show you first, then [the other 16](https://saieeshward.github.io/projects.html#more). Most link to code, a report or a live demo.
+Four I'd show you first, then [the other 17](https://saieeshward.github.io/projects.html#more). Most link to code, a report or a live demo.
 
 ## Selected work
+
+### Napkin - Agency Platform
+
+Napkin is an Irish AI creative studio. Its agency platform turns a client brief into research, a structured brief, a pitch deck and a production plan. Agents do the drafting, and **people approve every step**. Built with the Napkin team.
+
+This is the high-level version. It leaves out client names, internal details and screenshots.
+
+year: now · status: active
+
+AI Agents, RAG, Evals, Prompt Caching, Human-in-the-Loop
+
+[More Napkin results](https://saieeshward.github.io/experience.html)
+
+- **The problem:** Client briefs arrive loose, and four pieces of work have to come out of each one. If agents draft them, people need a way to check them.
+- **Key decision:** Nothing passes on trust. A pitch deck stops at three gates, and a person signs off at each. A brief cites a source for every claim. Client data reaches a model only if an allow-list says so.
+- **What went wrong:** On one step, a cheaper model dropped about 75% of the facts. Side-by-side tests showed it, so the stronger model stayed.
+- **Result:** The redesigned Deck Maker has shipped. The model price per token is down by about 60%, and 53 automated end-to-end tests cover the per-client workspaces. There is no figure here for usage or time saved, so I claim neither.
 
 ### seanc-has - Fixes Shuffled Transcripts
 
@@ -14,7 +31,7 @@ year: 2026 · status: live
 
 Python, Layout Analysis, OCR / HTR, PAGE XML, Human-in-the-Loop
 
-[Try the tool](https://saieeshward.github.io/seanc-has/) · [Read the dissertation](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf) · [GitHub](https://github.com/saieeshward/Disseration)
+[Try the tool](https://saieeshward.github.io/seanc-has/) · [Read the dissertation](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf) · [GitHub](https://github.com/saieeshward/Dissertation)
 
 - **The problem:** Every line is there, in the wrong order. There were no labelled pages to train on, no GPU to count on, and the people using it would be historians and archivists, not engineers.
 - **Key decision:** Keep a person in the loop, because a wrong fix that nobody notices becomes the record. The engine has four ways to find the columns, and you can switch between them on screen.
@@ -52,21 +69,23 @@ Kotlin, Swift, Android, iOS, On-Device ML, YOLO, Computer Vision
 - **One core, two phones:** The iPhone app is written in Swift, on the same Kotlin core and with the same model as the Android app, so both find and order the panels the same way.
 - **What went wrong:** An early iPhone build fed the model every page upside down. The count of panels was right, but every box came back mirrored, so the reader zoomed in on the wrong parts of the page.
 
+## More Projects
+
 ### Solkeeper - Mars Outpost Game
 
+*Live*
+
 A 3D browser game **built in two days**. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to scan the machines NASA left behind. Built with yjay and ghostnet.
+
+The rovers are 3D meshes generated from NASA photos and scaled to NASA's published dimensions. The airlock hatches, the astronaut, the weather and the dusk are animated. The ground streams from a 1.8 GB NASA/USGS elevation map, of which the browser fetches about 6 MB.
+
+The Earth to Mars signal delay is computed from planet positions and matches NASA JPL Horizons. Every fact on screen names its NASA source.
 
 year: 2026 · status: live
 
 three.js, WebGL, 3D Meshes, NASA Data, Geospatial, Game Design
 
 [Play](https://randoms.games/mars/outpost/)
-
-- **The rovers:** They are **3D meshes generated from NASA photos** and scaled to NASA's published dimensions. The airlock hatches, the astronaut, the weather and the dusk are animated.
-- **The ground:** It streams from a 1.8 GB NASA/USGS elevation map, of which the browser fetches about 6 MB.
-- **The facts:** The Earth to Mars signal delay is computed from planet positions and matches NASA JPL Horizons. Every fact on screen names its NASA source.
-
-## More Projects
 
 ### VITT - Very Interesting Transaction Tracking
 
@@ -94,6 +113,8 @@ Python, CLI, Developer Tooling, Automation
 
 [GitHub](https://github.com/saieeshward/Shellock) · [Report](https://saieeshward.github.io/assets/reports/shellock-outline.pdf)
 
+## Earlier projects
+
 ### Transformers from Scratch
 
 Small GPT-style transformers I trained from scratch in PyTorch to do arithmetic and Boolean logic. The 6.3M-parameter arithmetic model gets **about 75% of held-out problems exactly right**.
@@ -105,8 +126,6 @@ year: 2025 · status: shipped
 PyTorch, NLP, Transformers, Deep Learning
 
 [Report](https://saieeshward.github.io/assets/reports/transformers-report.pdf)
-
-## Earlier projects
 
 ### Spotify Audio Feature Viz
 

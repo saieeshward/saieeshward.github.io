@@ -21,6 +21,8 @@ Napkin is an Irish AI creative studio. I build its agency platform with the team
 - **Changed how confidential client data reaches the models.** I replaced redaction with an allow-list, so nothing is sent unless it is on the list.
 - **Built per-client workspaces with the team,** with role-based access and version history, covered by 53 automated end-to-end tests.
 
+[Case study](https://saieeshward.github.io/projects.html#napkin)
+
 ### Sous Chef
 
 *Part-time*
@@ -89,13 +91,18 @@ Bangalore, India
 
 ## Skills
 
+- **Evals:** Side-by-side model tests at [Napkin](https://saieeshward.github.io/projects.html#napkin), a [public scorecard for CLAN](https://saieeshward.github.io/clan/#benchmarks), and test pages I checked by eye for my [dissertation](https://saieeshward.github.io/projects.html#seanc-has).
+- **RAG:** A [brief generator at Napkin](https://saieeshward.github.io/projects.html#napkin) that cites a source for every claim.
+- **Information retrieval:** A [search engine in Java](https://saieeshward.github.io/projects.html#lucene), built in a team of four. Mean average precision rose 38.6% over a BM25 baseline.
+- **On-device ML:** [Chika](https://saieeshward.github.io/projects.html#chika) finds the panels on a comic page on the phone itself, fully offline.
+
 ### AI & Machine Learning
 
-Deep Learning, LLM Optimization, RAG, Evals, Computer Vision, NLP, On-Device ML, Agent Systems
+Deep Learning, LLM Optimization, RAG, Evals, Computer Vision, NLP, On-Device ML, Agent Systems, Claude API
 
 ### Systems & Engineering
 
-Distributed Systems, Information Retrieval, Node.js, Knowledge Graphs, Product
+Distributed Systems, Information Retrieval, Vector Search, Node.js, Knowledge Graphs, AWS, Docker, Product
 
 ### Languages & Tools
 

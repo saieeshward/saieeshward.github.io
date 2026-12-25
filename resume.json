@@ -149,7 +149,8 @@
         "Computer Vision",
         "NLP",
         "On-Device ML",
-        "Agent Systems"
+        "Agent Systems",
+        "Claude API"
       ]
     },
     {
@@ -157,8 +158,11 @@
       "keywords": [
         "Distributed Systems",
         "Information Retrieval",
+        "Vector Search",
         "Node.js",
         "Knowledge Graphs",
+        "AWS",
+        "Docker",
         "Product"
       ]
     },

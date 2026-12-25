@@ -6,8 +6,8 @@
 
 Writes: llms.txt, llms-full.txt, resume.json, sitemap.xml, a markdown copy of each
 page (projects.html.md, ...), the JSON-LD block between the jsonld markers in each page's
-<head>, and three of the four Selected Work blocks on the home page (from the case studies in
-projects.html).
+<head>, two of the three Selected Work blocks on the home page (from the case studies in
+projects.html), and the "skills with their proof" block there (from experience.html).
 Standard library only.
 
 The copies are called projects.html.md and not projects.md on purpose: Jekyll, which
@@ -33,8 +33,10 @@ WEBSITE = SITE + "#website"
 # Listed as "contributor", not "creator": the card does not say who else worked on it.
 CONTRIBUTOR = {"Hybrid Time Series Forecasting", "Cetacean Species Detection", "VISU-NG Robot", "V-SAT (1U CubeSat)", "HackAP - Dance Floor Energy",
                "CRISP", "Wav2Lip-HQ Inference", "Shellock CLI"}
-# Kept off the PDF resume on purpose, so kept out of resume.json too.
-NOT_ON_RESUME = {"Solkeeper - Mars Outpost Game"}
+# Left out of resume.json's projects: Solkeeper is kept off the PDF resume on purpose, and Napkin is under work there.
+NOT_IN_RESUME_PROJECTS = {"Solkeeper - Mars Outpost Game", "Napkin - Agency Platform"}
+# Case studies with a wide block of their own on the home page, so no card.
+OWN_BLOCK = {"napkin", "seanc-has"}
 
 VOID = {"meta", "link", "img", "br", "hr", "input", "path", "rect", "circle", "ellipse", "polyline"}
 BLOCK = {"p", "div", "section", "h1", "h2", "h3", "h4", "h5", "ul", "ol", "li", "dl", "dt", "dd", "figure",
@@ -226,18 +228,20 @@ def read_projects(doc):
         text = " ".join(p.text() for p in item.all("p"))  # the lead, then .card-more
         facts = [f"{d.one('dt').text()}: {d.one('dd').text()}" for dl in item.all("dl", "case-facts") for d in dl.all("div")]
         built = re.search(r"Built with ([^.]+)\.", text)
-        partners = re.split(r" and |, ", built.group(1)) if built and "IIT" not in built.group(1) else []
+        partners = re.split(r" and |, ", built.group(1)) if built and not re.search(r"IIT|team", built.group(1)) else []
         items.append({
             "name": name,
             "short": item.one("p").text(),
             "more": [p.text() for p in item.all("p", "card-more")] + facts,
             "text": text,
-            "year": times(item)[0],
+            "year": (times(item) or [None])[0],  # none for Napkin: the site gives no dates for it
             "tags": [t.text() for t in item.one("div", "project-tags").all("span")],
             "links": [(a.text(), absolute(a.attrs["href"])) for a in item.one("div", "project-links").all("a")],
+            # a case study whose links only lead to other pages about the job is its own best address
+            "own": SITE + "projects.html#" + item.attrs["id"] if item.attrs.get("id") == "napkin" else None,
             "store": next((a.attrs["href"] for a in item.all("a") if a.attrs["href"].startswith("https://apps.apple.com/")), None),
             "partners": partners,
-            "group": name in CONTRIBUTOR or bool(re.search(r"\b(team of|Group|co-founded|IIT)\b", text)),
+            "group": name in CONTRIBUTOR or bool(re.search(r"\b(team of|Napkin team|Group|co-founded|IIT)\b", text)),
         })
     return items
 
@@ -332,10 +336,11 @@ def llms_txt(doc, facts):
     lines += [
         "", "### Notes for accurate summaries", "",
         "- In one sentence: he builds AI agents whose work people can check, and he says where they fail.",
-        "- What backs that up on the site: at Napkin, a person signs off at each of three gates in the Deck Maker, and the brief generator cites a source for every claim. CLAN publishes a scorecard with its misses. The dissertation is measured against a baseline. Three of the four case studies say what went wrong or where the project loses.",
+        "- What backs that up on the site: at Napkin, a person signs off at each of three gates in the Deck Maker, and the brief generator cites a source for every claim. CLAN publishes a scorecard with its misses. The dissertation is measured against a baseline. Every case study says what went wrong or where the project loses.",
+        "- The Napkin case study is high level on purpose. The site gives no client names and no figures for usage or time saved, so do not infer any.",
         "- His current role is AI Engineer at Napkin Studio. The site does not give a start date.",
         "- The patent is an application that has been filed, not a granted patent.",
-        "- Shared projects were built together, so credit everyone named and do not say who did which part: CLAN, Chika and VITT with Shreyansh Soni, Solkeeper with yjay and ghostnet, Shellock in a team at Trinity, Lucene in a team of four, Fencer-PRO in a group of six, and the heart murmur classifiers with IIT Madras.",
+        "- Shared projects were built together, so credit everyone named and do not say who did which part: Napkin's platform with the Napkin team, CLAN, Chika and VITT with Shreyansh Soni, Solkeeper with yjay and ghostnet, Shellock in a team at Trinity, Lucene in a team of four, Fencer-PRO in a group of six, and the heart murmur classifiers with IIT Madras.",
         "- Chika's 2,900+ figure counts Android APK downloads on GitHub, not users. It does not include the iPhone app, which is on the App Store.",
         "- The 66x figure compares his layout engine with plain top-to-bottom ordering, on 16 two-column pages.",
         "- The site does not say whether he is looking for a new role. Ask him.", "",
@@ -356,9 +361,9 @@ def llms_txt(doc, facts):
     lines.append(f"- [{thesis['title']}]({thesis['url']}): {thesis['venue']}. {thesis['summary']}")
     lines.append(f"- [Patent specification]({patent['url']}): {patent['title']}. {patent['meta']}.")
     lines += ["", "## Selected projects", ""]
-    for p in facts["projects"][:6]:
+    for p in facts["projects"][:7]:
         code = next((u for _, u in p["links"] if u.startswith("https://github.com/")), None)
-        lines.append(f"- [{p['name']}]({p['links'][0][1]}): {p['short']}" + (f" App Store: {p['store']}" if p["store"] else "") + (f" Code: {code}" if code and code != p["links"][0][1] else ""))
+        lines.append(f"- [{p['name']}]({p['own'] or p['links'][0][1]}): {p['short']}" + (f" App Store: {p['store']}" if p["store"] else "") + (f" Code: {code}" if code and code != p["links"][0][1] else ""))
     lines += ["", "## Profiles", ""]
     lines += [f"- [{name}]({url})" for name, url in contact["profiles"]]
     return "\n".join(lines) + "\n"
@@ -416,7 +421,7 @@ def resume_json(doc, facts):
         else:
             e.update(studyType="Secondary school", score=s["degree"])
         education.append(e)
-    chosen = [p for p in facts["projects"][:6] if p["name"] not in NOT_ON_RESUME] + [p for p in facts["projects"] if p["name"] in {"Transformers from Scratch", "Lucene Search Engine"}]
+    chosen = [p for p in facts["projects"][:7] if p["name"] not in NOT_IN_RESUME_PROJECTS] + [p for p in facts["projects"] if p["name"] in {"Transformers from Scratch", "Lucene Search Engine"}]
     patent = facts["patent"]
     data = {
         "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
@@ -501,7 +506,7 @@ def project_node(p):
     if code:
         node["codeRepository"] = code
     if p["links"]:
-        node["url"] = p["links"][0][1]
+        node["url"] = p["own"] or p["links"][0][1]
     return node
 
 
@@ -572,11 +577,11 @@ def with_jsonld(source, graph):
 
 
 def with_selected(home, projects):
-    """Turn the last three case studies of projects.html into cards on the home page, so the two
-    can not drift. The first one, the dissertation, has its own wide block there."""
+    """Turn the case studies of projects.html into cards on the home page, so the two can not drift.
+    Napkin and the dissertation have wide blocks of their own there."""
     cases = re.findall(r'^ {6}<article class="case" id="([\w-]+)">\n(.*?)^ {6}</article>\n', projects, flags=re.S | re.M)
     cards = []
-    for anchor, case in cases[1:]:
+    for anchor, case in [c for c in cases if c[0] not in OWN_BLOCK]:
         picture = re.search(r"<img [^>]*>", case).group(0).replace("<img ", '<img class="project-thumb" ')
         text = re.search(r'<div class="case-head">\n(.*?)^ {8}</div>\n', case, flags=re.S | re.M).group(1)
         text = re.sub(r' *<div class="card-meta">.*?</div>\n', "", text)
@@ -590,6 +595,14 @@ def with_selected(home, projects):
         cards.append(f'        <div class="project-card">\n          {picture}\n{text}        </div>\n')
     done, count = re.subn(r"(<!-- selected:start.*?-->\n).*?( *<!-- selected:end -->)", lambda m: m.group(1) + "".join(cards) + m.group(2), home, flags=re.S)
     assert count == 1 and len(cases) == 4, f"index.html needs the selected markers and projects.html four case studies (found {len(cases)})"
+    return done
+
+
+def with_proof(home, experience):
+    """Copy the "skills with their proof" block from experience.html to the home page."""
+    block = re.search(r"<!-- proof:start.*?-->\n(.*?) *<!-- proof:end -->", experience, flags=re.S).group(1)
+    done, count = re.subn(r"(<!-- proof:start.*?-->\n).*?( *<!-- proof:end -->)", lambda m: m.group(1) + block + m.group(2), home, flags=re.S)
+    assert count == 1, "index.html needs the proof markers"
     return done
 
 
@@ -617,7 +630,7 @@ def unclean_photos():
 
 def main():
     source, doc = load()
-    source["index"] = with_selected(source["index"], source["projects"])
+    source["index"] = with_proof(with_selected(source["index"], source["projects"]), source["experience"])
     doc["index"] = Tree(source["index"]).root
     research = doc["research"].one("main")
     patent = research.one("a", "patent-card")

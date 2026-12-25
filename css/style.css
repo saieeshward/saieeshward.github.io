@@ -628,7 +628,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 }
 
 /* ===== CASE STUDIES (projects.html) =====
-   The four projects to see first. No card, no dialog: everything is in the open, so the block
+   The four to see first. No card, no dialog: everything is in the open, so the block
    looks different from the grid of smaller projects under it. */
 
 .cases-section { padding: 0 0 1rem; }
@@ -645,6 +645,37 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 .case-pic { position: relative; align-self: start; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; }
 .case-pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
 
+/* Napkin: a drawn order ticket, because there are no screenshots. Left, what agents draft. Right, what people check. */
+.case-ticket {
+  align-self: start;
+  padding: 0 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 60%, rgba(var(--accent-rgb), 0.16), transparent 65%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 24px 24px,
+    #101010;
+}
+.ct {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1.5rem 1.1rem 1.6rem;
+  background: linear-gradient(rgba(29, 27, 22, 0.28), transparent 26px), var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
+}
+.ct > div { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 46px; }
+.ct > .ct-head { min-height: 0; padding-bottom: 0.6rem; margin-bottom: 0.3rem; border-bottom: 1px dashed var(--paper-ink); font-size: 0.75rem; }
+.ct small { display: block; font-size: 0.75rem; font-weight: 400; }
+.ct b { display: flex; gap: 0.35rem; }
+.ct em { padding: 1px 7px; border: 2px solid var(--rust); border-radius: 4px; color: var(--rust); font-size: 0.75rem; font-style: normal; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; transform: rotate(-5deg); }
+
 .case h3 { margin-bottom: 0.7rem; font-size: 1.6rem; line-height: 1.25; }
 .case-head > p { margin-bottom: 1rem; font-size: 1rem; line-height: 1.7; color: var(--text-secondary); }
 .case strong { color: var(--text-primary); font-weight: 600; }
@@ -653,6 +684,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 .case-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1.4rem 2.2rem; margin: 0; }
 .case-facts dt { margin-bottom: 0.3rem; font-family: var(--font-head); font-size: 0.98rem; font-weight: 600; color: var(--text-primary); }
 .case-facts dd { margin: 0; font-size: 0.94rem; line-height: 1.65; color: var(--text-secondary); }
+.skill-proof { margin-bottom: 2.6rem; } /* Home and Experience: four skills with their proof, above the lists */
 .case-note { grid-column: 1 / -1; margin: 0; max-width: 100ch; font-size: 0.82rem; line-height: 1.6; color: var(--text-muted); }
 
 @media (max-width: 767px) {
@@ -1574,10 +1606,10 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 
 .section-note { margin: 0; font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); text-align: center; }
 
-/* Three case studies as cards, copied from projects.html. The first link covers the whole card. */
+/* Two case studies as cards, copied from projects.html. The first link covers the whole card. */
 .picks { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
 .picks .project-card { height: auto; }
-@media (min-width: 992px) { .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; } }
+@media (min-width: 992px) { .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; } }
 @media (min-width: 576px) and (max-width: 991px) { /* tablets: picture beside the text */
   .picks .project-card { padding-left: calc(40% + 1.5rem); }
   .picks .project-thumb { position: absolute; inset: 1.5rem auto auto 1.5rem; width: calc(40% - 1.5rem); margin: 0; border: 1px solid var(--border); border-radius: 8px; }
@@ -2789,8 +2821,8 @@ a.clickable-card :is(h2, h3, h4) {
   padding: 0.9rem 1.4rem 1.5rem;
   background: var(--paper);
   color: var(--paper-ink);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
 }
 .receipt-head { display: flex; justify-content: space-between; margin: 0 0 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--paper-ink); font-family: var(--font-mono); font-size: 0.75rem; }
 .receipt ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
@@ -2812,8 +2844,9 @@ a.clickable-card :is(h2, h3, h4) {
 /* ===== HOME: the Napkin card, then the earlier jobs ===== */
 .featured-role-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: center; }
 .featured-role-text p:not(.featured-role-company) { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); margin: 0; }
-.featured-role-text p.role-more { margin: 0.6rem 0 0 1.2rem; } /* in line with the text of the list above it */
+.featured-role p.role-more { margin: 0.6rem 0 0 1.2rem; } /* in line with the text of the list above it */
 .role-more .text-link { padding: 0; }
+.role-more .text-link + .text-link { margin-left: 1.6rem; }
 @media (max-width: 991px) { .featured-role-text { grid-template-columns: 1fr; gap: 1rem; } }
 .featured-role > p.pass-line { max-width: 74ch; margin: 1.7rem 0 0; font-size: 1.1rem; line-height: 1.65; } /* the argument, so it is not small print */
 .pass-line strong { color: var(--text-primary); font-weight: 600; }
@@ -2858,8 +2891,8 @@ main:focus { outline: none; }
   font-size: 0.85rem;
   line-height: 1.7;
   transform: rotate(-1.6deg);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
 }
 .docket p { margin-top: 0; margin-bottom: 0; }
 .docket .docket-head { display: flex; justify-content: space-between; padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 1px dashed var(--paper-ink); }
