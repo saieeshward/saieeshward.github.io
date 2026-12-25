@@ -6,7 +6,7 @@
     "image": "https://saieeshward.github.io/assets/profile.jpg",
     "email": "saieeshwar03@gmail.com",
     "url": "https://saieeshward.github.io/",
-    "summary": "With the Napkin team, I build the platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step. Before Napkin: two first-author IEEE papers, an MSc with Distinction from Trinity College Dublin, and brunch services of 100+ covers. Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.",
+    "summary": "I build AI agents whose work people can check. At Napkin, our agents take a client brief and draft research, a pitch deck and a production plan. People approve every step. Before Napkin: two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin. Write to me about AI agents, how to test them, or research on documents and archives. Or just coffee in Dublin.",
     "location": {
       "city": "Dublin",
       "countryCode": "IE"
@@ -212,7 +212,7 @@
       "highlights": [
         "The problem: An agent's work lives in memory, or in a database tied to one framework. Hand it to another model, tool or team and you are starting over.",
         "Key decision: Fix the file, not the runtime. A .clan file is an ordinary ZIP with the task, the decisions so far and a page people can read. By default, the CLI rejects a change that does not say who made it and what they did.",
-        "Result: Our tests ran 258 agents, with and without CLAN. When four agents wrote to the same fields, plain files kept only the last answer. CLAN kept all four and flagged every conflict.",
+        "Result: Our tests ran 258 agents, with and without CLAN, and the scorecard lists the misses too. When four agents wrote to the same fields, plain files kept only the last answer. CLAN kept all four and flagged every conflict.",
         "Where it loses: On short chains, three handoffs or so, it is overhead with no payoff. And the history is only as honest as the agents writing it."
       ],
       "keywords": [
@@ -269,6 +269,7 @@
         "A language model can draft the plan, but it never runs anything: every command is checked against an allow-list and shown to you first. With no model and no internet, it falls back to templates. When a setup fails, it checks the system and a list of known errors before it asks a model."
       ],
       "keywords": [
+        "Python",
         "CLI",
         "Developer Tooling",
         "Automation"

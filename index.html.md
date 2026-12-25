@@ -4,24 +4,42 @@ Source: https://saieeshward.github.io/
 
 AI Engineer at **Napkin Studio**, Dublin
 
-With the Napkin team, I build the platform that turns a client brief into research, a pitch deck and a production plan. Agents draft, people approve every step.
+I build AI agents whose work people can check.
 
-I build agents you can check, comic readers, page unshufflers, whale song classifiers and a decent eggs benedict.
+At Napkin, our agents take a client brief and draft research, a pitch deck and a production plan. People approve every step.
 
-Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.
+Write to me about AI agents, how to test them, or research on documents and archives. Or just coffee in Dublin.
 
 Results, each linked to its details:
 
-- [3 human sign-offs per agent-drafted pitch deck at Napkin](https://saieeshward.github.io/experience.html)
+- [3 human checks on every agent-drafted pitch deck at Napkin](https://saieeshward.github.io/experience.html)
+- [66x less reading-order error than plain top-to-bottom reading, in my MSc](https://saieeshward.github.io/projects.html#seanc-has)
 - [2,900+ APK downloads of Chika, a comic reader for Android](https://saieeshward.github.io/chika.html)
-- [2 first-author IEEE papers, plus a patent application](https://saieeshward.github.io/research.html#publications)
 - [€10,000 innovation voucher behind CLAN, a handoff format for agents](https://saieeshward.github.io/projects.html#clan)
 
-Before Napkin: two first-author IEEE papers, an MSc with Distinction from **Trinity College Dublin**, and brunch services of 100+ covers.
+Before Napkin: two first-author IEEE papers, a patent application, and an MSc with Distinction from **Trinity College Dublin**.
+
+## What I Do at Napkin
+
+### AI Engineer
+
+*Now*
+
+Napkin Studio · Dublin
+
+Napkin is an Irish AI creative studio. I build its agency platform with the team, from client brief to production plan.
+
+- **Shipped the redesigned Deck Maker.** It drafts a pitch deck, with sourced market data, and a person signs off at each of three gates.
+- **Built the RAG brief generator.** It turns a loose client brief into a strategy brief, with a source cited for every claim.
+- **Cut the model price per token by about 60%** by testing models side by side for each step and caching prompts. Where the cheaper one dropped facts, I kept the stronger one.
+
+[More Napkin results](https://saieeshward.github.io/experience.html)
+
+I cooked brunch services of 100+ covers while earning my MSc. In a kitchen, someone checks every plate before it goes out. **I build AI agents the same way.**
 
 ## Selected Work
 
-Four I'd show you first. Each has something you can open.
+Four I'd show you first. Each has something you can open, and most say where they fail.
 
 ### Teaching software to read down the column
 
@@ -42,19 +60,7 @@ Average Relative Distance over 16 two-column pages, lower is better. The test pa
 - [Chika - Smart Comic Reader](https://apps.apple.com/app/id6839192163): A comic reader for iPhone and Android that takes you through a page panel by panel, instead of pinching and zooming around it. 2,900+ APK downloads. On the App Store for iPhone. Built with Shreyansh Soni.
 - [Solkeeper - Mars Outpost Game](https://saieeshward.github.io/projects.html#solkeeper): A 3D browser game built in two days. Keep a Mars outpost alive for five sols on real Jezero crater terrain, and drive out to scan the machines NASA left behind. Built with yjay and ghostnet.
 
-## Experience
-
-### AI Engineer
-
-*Now*
-
-Napkin Studio · Dublin
-
-Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
-
-- **Shipped the redesigned Deck Maker.** It drafts a pitch deck, with sourced market data, and a person signs off at each of three gates.
-- **Cut the model price per token by about 60%** by testing models side by side for each step and caching prompts. Where the cheaper one dropped facts, I kept the stronger one.
-- **Built the RAG brief generator.** It turns a loose client brief into a strategy brief, with a source cited for every claim.
+## Before Napkin
 
 ### ML Research Intern
 
@@ -102,7 +108,7 @@ Sai Eeshwar D (first author), Sagar Dhanraj Pande
 
 [Read on IEEE](https://ieeexplore.ieee.org/abstract/document/10333321)
 
-I also cook, edit videos and write. [The plates and the cuts are here](https://saieeshward.github.io/research.html#kitchen).
+I also edit videos and write. And yes, [there are photos of the food](https://saieeshward.github.io/research.html#kitchen).
 
 ## What I Work With
 
@@ -135,7 +141,6 @@ How I got here
 
 - CS degree from VIT, MSc at TCD with Distinction
 - Research on whale songs, heartbeats, and handwriting
-- One busy brunch kitchen
 - DaVinci Resolve and too many hours on timelines
 - A need to ship things, not just study them
 - Way too much coffee, and just enough kale
@@ -148,10 +153,10 @@ How I got here
 
 3. Move to Dublin for an **MSc at Trinity College**. Cook brunch at **Koffee & Kale** through it, graduate with Distinction, then join **Napkin Studio** to work on the agency platform. Keep editing videos in **DaVinci Resolve** because you can't help it.
 
-4. Plate it up. Code on GitHub, papers on IEEE Xplore, food on the plate. Serve warm.
+4. Plate it up: code on GitHub, papers on IEEE Xplore. Have someone check it before it goes out. Serve warm.
 
 ## Let's Talk
 
-Research collaborations, agent systems, product ideas, or just coffee in Dublin. My inbox is open.
+AI agents, how to test them, research on documents and archives, or just coffee in Dublin. My inbox is open.
 
 [saieeshwar03@gmail.com](mailto:saieeshwar03@gmail.com) · [All contact links](https://saieeshward.github.io/contact.html)

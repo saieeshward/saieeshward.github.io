@@ -4,6 +4,8 @@ Source: https://saieeshward.github.io/chika.html
 
 A comic reader for iPhone and Android. It finds the panels on a page and takes you through them one at a time, so there is no pinching and zooming. Works fully offline. 2,900+ APK downloads so far. Built with Shreyansh Soni.
 
+[Case study: how it was built](https://saieeshward.github.io/projects.html#chika)
+
 ## Download for iPhone
 
 *iOS · on the App Store*
@@ -32,7 +34,6 @@ It is a beta, so expect rough edges. The APK is served straight from the project
 
 ## Website, source and older versions
 
-- [Case study: how it was built](https://saieeshward.github.io/projects.html#chika)
 - [Project website](https://batunii.github.io/chika/)
 - [Source and all releases, on Shreyansh's GitHub](https://github.com/batunii/chika/releases)
 

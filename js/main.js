@@ -8,28 +8,6 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) $.fx.off = true; // jQuery fades become instant
 
-  // --- Typed.js (Home page only) ---
-  // The markup already says "agents you can check". Type through the list once, then rest there.
-  if (document.getElementById("typed") && !reduceMotion) {
-    new Typed("#typed", {
-      strings: [
-        "agents you can check",
-        "comic readers",
-        "page unshufflers",
-        "whale song classifiers",
-        "a decent eggs benedict",
-        "agents you can check"
-      ],
-      showCursor: false, // .status-cursor in the markup is the cursor
-      startDelay: 3000, // hold the words that are already in the markup, then start typing
-      typeSpeed: 55,
-      backSpeed: 30,
-      backDelay: 2000,
-      smartBackspace: true,
-      onComplete: function () { $(".status-cursor").addClass("is-done"); }
-    });
-  }
-
   // --- Navbar shrink on scroll ---
   $(window).on("scroll", function () {
     if ($(this).scrollTop() > 50) {

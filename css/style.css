@@ -192,7 +192,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 .hero-name {
   font-size: 3.8rem;
   line-height: 1.1;
-  margin-bottom: 1rem;
+  margin-bottom: 0.6rem;
 }
 
 .hero-role {
@@ -201,10 +201,22 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   font-weight: 600;
   line-height: 1.35;
   color: var(--accent);
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.1rem;
   text-wrap: balance;
 }
 .hero-role strong { font-weight: 700; }
+
+/* The one sentence about him. The largest text on the first screen after his name. */
+.hero-claim {
+  max-width: 580px;
+  margin-bottom: 0.8rem;
+  font-family: var(--font-head);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
 
 .hero-bio {
   font-size: 1.1rem;
@@ -212,6 +224,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   color: var(--text-secondary);
   max-width: 580px;
   margin-bottom: 1.1rem;
+  text-wrap: pretty;
 }
 
 .hero-bio strong { color: var(--text-primary); }
@@ -1894,29 +1907,6 @@ a.clickable-card :is(h2, h3, h4) {
 
 /* ===== SYSTEM DETAILS (mono accents) ===== */
 
-.status-line {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  letter-spacing: 0.01em;
-  margin-bottom: 1.25rem;
-}
-
-.status-prompt { color: var(--accent); }
-
-.status-cursor {
-  display: inline-block;
-  width: 0.55em;
-  height: 1em;
-  margin-left: 0.3em;
-  background: var(--accent);
-  vertical-align: text-bottom;
-  animation: blink 1.2s steps(1) infinite;
-}
-
-.status-cursor.is-done { animation: none; }
-@keyframes blink { 50% { opacity: 0; } }
-
 .card-meta {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -2001,7 +1991,7 @@ a.clickable-card :is(h2, h3, h4) {
    Publication cards open their first link (the whole card is the link). */
 .project-card.has-more { cursor: pointer; }
 .project-links a, .project-links button { position: relative; z-index: 2; }
-:is(.project-card, .case-head) p a { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; } /* padding: easier to tap. Whole pixels, or the word moves by one */
+:is(.project-card, .case-head) p a, .case-facts a { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; } /* padding: easier to tap. Whole pixels, or the word moves by one */
 .project-card p a { position: relative; z-index: 3; } /* above the cover that makes the whole card a link (below) */
 
 .pub-card:has(.pub-actions a), .picks .project-card { cursor: pointer; }
@@ -2454,14 +2444,32 @@ a.clickable-card :is(h2, h3, h4) {
 @media (max-width: 767px) {
   .hero-section { padding-top: 82px; }
   .hero-name { margin-bottom: 0.35rem; font-size: 2.2rem; }
-  .hero-role { margin-bottom: 0.7rem; font-size: 1.1rem; }
+  .hero-role { margin-bottom: 0.6rem; font-size: 1.1rem; }
+  .hero-claim { margin-bottom: 0.4rem; font-size: 1.25rem; }
   .hero-bio { margin-bottom: 0.7rem; font-size: 1rem; line-height: 1.6; }
-  .hero-act .status-line { margin-bottom: 0.8rem; }
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.9rem; }
   .hero-actions .btn { padding-left: 0.4rem; padding-right: 0.4rem; }
   .hero-actions .btn:first-child { grid-column: 1 / -1; }
   .hero-ask { display: none; } /* said again in Let's Talk, at the end of the page */
-  .hero-grid .receipt { margin: 1.1rem 0 1.4rem; }
+  .hero-grid .receipt { margin: 1.1rem 0 1.4rem; padding-left: 1rem; padding-right: 1rem; }
+}
+@media (max-width: 374px) { .hero-bio { font-size: 0.95rem; } } /* three lines on a 360px phone too */
+
+/* Laptops with a short window: the same hero, a little smaller, so the receipts still fit at 1440 x 790 */
+@media (min-width: 992px) and (max-height: 840px) {
+  .hero-section { padding-top: 90px; }
+  .hero-name { margin-bottom: 0.4rem; font-size: 3.2rem; }
+  .hero-role { margin-bottom: 0.8rem; font-size: 1.3rem; }
+  .hero-claim { margin-bottom: 0.5rem; font-size: 1.7rem; }
+  .hero-bio { margin-bottom: 0.8rem; font-size: 1.05rem; line-height: 1.6; }
+  .hero-ask { margin-bottom: 0.8rem; line-height: 1.5; }
+  .hero-grid .strata { --size: 250px; }
+  .hero-grid .receipt { margin: 0.8rem 0 1.2rem; padding: 0.7rem 1.4rem 1.3rem; }
+}
+@media (min-width: 992px) and (max-height: 700px) {
+  .hero-ask { display: none; } /* as on phones: Let's Talk says it again */
+  .hero-grid .strata { --size: 200px; }
+  .strata-ticket em { display: none; }
 }
 
 /* ===== SCROLL 3D SCENES =====
@@ -2522,10 +2530,10 @@ a.clickable-card :is(h2, h3, h4) {
 .strata-band path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
 .strata-ticket { background: var(--paper); border-color: var(--paper); }
 .strata-ticket .strata-band { color: var(--paper-ink); }
-.strata figcaption { margin-top: 2.2rem; text-align: center; }
+.strata figcaption { margin: 2.2rem -24px 0; text-align: center; } /* wider than the photo, so the caption keeps to one line */
 
-/* --- Fig. 3. Home, Experience: tickets on the pass --- */
-.pass { margin: 2rem 0 0; }
+/* --- Fig. 2. Home, Napkin card: tickets on the pass --- */
+.pass { margin: 1.4rem 0 0; }
 .pass-rail { display: grid; grid-template-columns: repeat(5, 1fr); perspective: 1000px; perspective-origin: 50% 40%; }
 .tk { position: relative; padding: 5px 8px 12px; }
 .tk::before { /* the rail: each slot draws its piece */
@@ -2583,7 +2591,7 @@ a.clickable-card :is(h2, h3, h4) {
 }
 .pass figcaption { margin-top: 0.9rem; }
 
-/* --- Fig. 2. Home, Selected Work: the two-column page --- */
+/* --- Fig. 3. Home, Selected Work: the two-column page --- */
 .feature3d {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2602,6 +2610,8 @@ a.clickable-card :is(h2, h3, h4) {
 .feature3d-links .btn { padding: 0.6rem 1.3rem; }
 .text-link { display: inline-flex; align-items: center; padding: 0 0.4rem; font-family: var(--font-head); font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .text-link:hover { text-decoration: underline; }
+.page-more { margin: 0; }
+.page-more .text-link { padding: 0; }
 @media (max-width: 767px) { .text-link { padding: 0; } }
 .ard { display: flex; gap: 2.5rem; margin: 1.3rem 0 0.5rem; }
 .ard dt { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
@@ -2799,10 +2809,15 @@ a.clickable-card :is(h2, h3, h4) {
   .receipt strong { order: 2; flex-shrink: 0; font-size: 1.45rem; }
 }
 
-/* ===== HOME EXPERIENCE ===== */
+/* ===== HOME: the Napkin card, then the earlier jobs ===== */
 .featured-role-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: center; }
 .featured-role-text p:not(.featured-role-company) { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); margin: 0; }
+.featured-role-text p.role-more { margin: 0.6rem 0 0 1.2rem; } /* in line with the text of the list above it */
+.role-more .text-link { padding: 0; }
 @media (max-width: 991px) { .featured-role-text { grid-template-columns: 1fr; gap: 1rem; } }
+.featured-role > p.pass-line { max-width: 74ch; margin: 1.7rem 0 0; font-size: 1.1rem; line-height: 1.65; } /* the argument, so it is not small print */
+.pass-line strong { color: var(--text-primary); font-weight: 600; }
+.section-header + .is-row { margin-top: -1.5rem; }
 /* Three earlier roles that fit the row, so nothing to scroll sideways */
 @media (min-width: 769px) {
   .is-row .h-timeline { width: 100%; padding: 1rem 0 0; gap: 1.5rem; }

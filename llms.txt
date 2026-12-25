@@ -1,10 +1,10 @@
 # Sai Eeshwar D
 
-> Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds agent systems that people approve step by step. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
+> Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds AI agents whose work people can check. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
 
 This is an overview of his personal portfolio. AI agents and assistants are welcome to read, quote and summarise it. The text is taken from the site, so "I" and "me" mean Sai, and "we" means him and the people he built it with.
 
-Contact: saieeshwar03@gmail.com. Write to me about agent systems, research collaborations, product ideas, or just coffee in Dublin.
+Contact: saieeshwar03@gmail.com. Write to me about AI agents, how to test them, or research on documents and archives. Or just coffee in Dublin.
 
 ### Experience
 
@@ -36,6 +36,8 @@ Contact: saieeshwar03@gmail.com. Write to me about agent systems, research colla
 
 ### Notes for accurate summaries
 
+- In one sentence: he builds AI agents whose work people can check, and he says where they fail.
+- What backs that up on the site: at Napkin, a person signs off at each of three gates in the Deck Maker, and the brief generator cites a source for every claim. CLAN publishes a scorecard with its misses. The dissertation is measured against a baseline. Three of the four case studies say what went wrong or where the project loses.
 - His current role is AI Engineer at Napkin Studio. The site does not give a start date.
 - The patent is an application that has been filed, not a granted patent.
 - Shared projects were built together, so credit everyone named and do not say who did which part: CLAN, Chika and VITT with Shreyansh Soni, Solkeeper with yjay and ghostnet, Shellock in a team at Trinity, Lucene in a team of four, Fencer-PRO in a group of six, and the heart murmur classifiers with IIT Madras.
@@ -48,11 +50,11 @@ Contact: saieeshwar03@gmail.com. Write to me about agent systems, research colla
 Markdown copies of the pages. Drop the final .md from a link to get the web page.
 
 - [All pages in one file](https://saieeshward.github.io/llms-full.txt): The full text of the site.
-- [Home](https://saieeshward.github.io/index.html.md): Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds agent systems that people approve step by step. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
+- [Home](https://saieeshward.github.io/index.html.md): Sai Eeshwar D is an AI Engineer at Napkin Studio in Dublin. He builds AI agents whose work people can check. Two first-author IEEE papers, a patent application, and an MSc with Distinction from Trinity College Dublin.
 - [Projects](https://saieeshward.github.io/projects.html.md): 20 projects by Sai Eeshwar D, AI Engineer: a file format for agent handoffs, a comic reader with 2,900+ APK downloads, a tool that fixes shuffled transcripts, a Mars game and more. Most link to code, a report or a live demo.
 - [Experience](https://saieeshward.github.io/experience.html.md): Where Sai Eeshwar D has worked and studied: AI Engineer at Napkin Studio in Dublin, research and AI internships in India, and an MSc in Computer Science with Distinction from Trinity College Dublin.
 - [Research and creative work](https://saieeshward.github.io/research.html.md): Research by Sai Eeshwar D: two first-author IEEE papers (identifying whale species by sound, and time series forecasting), an Indian patent application and an MSc dissertation with Distinction. Also plates from the kitchen and video edits.
-- [Contact](https://saieeshward.github.io/contact.html.md): Get in touch with Sai Eeshwar D, AI Engineer at Napkin Studio in Dublin. Email, LinkedIn, GitHub, X, Medium and resume.
+- [Contact](https://saieeshward.github.io/contact.html.md): Get in touch with Sai Eeshwar D, AI Engineer at Napkin Studio in Dublin. He builds AI agents whose work people can check. Email, LinkedIn, GitHub, X, Medium and resume.
 - [Chika for iPhone and Android](https://saieeshward.github.io/chika.html.md): Download Chika, a comic reader for iPhone and Android that takes you through each page panel by panel, fully offline. On the App Store, and as an APK.
 
 ## Resume
