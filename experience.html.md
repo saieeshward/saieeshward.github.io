@@ -14,12 +14,10 @@ Napkin Studio · Dublin
 
 Napkin is an Irish AI creative studio. I build its agency platform with the team. A client brief goes in; research, a structured brief, a pitch deck and a production plan come out. Agents do the drafting, and people approve every step.
 
-- **Shipped the redesigned Deck Maker.** It drafts a pitch deck, with sourced market data, and a person signs off at each of three gates.
-- **Built the RAG brief generator.** It turns a loose client brief into a structured strategy brief, grounded in award-winning case studies, and cites a source for every claim so people can check it.
-- **Cut the model price per token by about 60%.** I compared models side by side, gave each step the cheapest one that held up, and cached prompts. In testing, about 93% of input tokens came from cache.
-- **Turned down a cheaper model that lost facts.** On one step it dropped about 75% of them in side-by-side tests, so the stronger model stayed.
-- **Changed how confidential client data reaches the models.** I replaced redaction with an allow-list, so nothing is sent unless it is on the list.
-- **Built per-client workspaces with the team,** with role-based access and version history, covered by 53 automated end-to-end tests.
+- **Agent systems:** Building agents that draft, stop, and wait for a person before the next step.
+- **Retrieval:** Finding the right material first, so an agent has something real to draft from.
+- **Testing models:** Running models side by side on the same step before one of them gets the job.
+- **Client data:** Careful handling of what clients share, before any model sees it.
 
 ### Sous Chef
 
@@ -89,13 +87,18 @@ Bangalore, India
 
 ## Skills
 
+- **Agent systems:** [CLAN](https://saieeshward.github.io/projects.html#clan), our open file format for handing work from one agent to another. At GoWarm, a multi-agent system that matched LinkedIn users to client products.
+- **Evals:** A [public scorecard for CLAN](https://saieeshward.github.io/clan/#benchmarks) that lists the misses too, and test pages I checked by eye for my [dissertation](https://saieeshward.github.io/projects.html#seanc-has).
+- **Information retrieval:** A [search engine in Java](https://saieeshward.github.io/projects.html#lucene), built in a team of four. Mean average precision rose 38.6% over a BM25 baseline.
+- **On-device ML:** [Chika](https://saieeshward.github.io/projects.html#chika) finds the panels on a comic page on the phone itself, fully offline.
+
 ### AI & Machine Learning
 
-Deep Learning, LLM Optimization, RAG, Evals, Computer Vision, NLP, On-Device ML, Agent Systems
+Deep Learning, LLM Optimization, RAG, Evals, Computer Vision, NLP, On-Device ML, Agent Systems, Claude API
 
 ### Systems & Engineering
 
-Distributed Systems, Information Retrieval, Node.js, Knowledge Graphs, Product
+Distributed Systems, Information Retrieval, Vector Search, Node.js, Knowledge Graphs, AWS, Docker, Product
 
 ### Languages & Tools
 

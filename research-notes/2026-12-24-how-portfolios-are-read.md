@@ -11,7 +11,7 @@
 
 ## The short answer
 
-**View.** This site has the proof, but no line says what the proof adds up to. The thread is already in the work: agents whose work people can check, and plain words about where they fail. Three sign-offs on a pitch deck. A source for every claim. A cheaper model turned down because it lost facts. A test of his own that turned out to be wrong.
+**View.** This site has the proof, but no line says what the proof adds up to. The thread is already in the work: agents whose work people can check, and plain words about where they fail. A scorecard that lists the misses too. A test of his own that turned out to be wrong.
 
 ## What the 25 sites have in common
 
@@ -80,7 +80,7 @@ Each suggested sentence uses only facts already on the site.
 
 1. **One sentence about the work, used everywhere.** "I build AI agents whose work people can check." Home, the share preview, the resume and the GitHub profile describe the same person in five different ways today.
 2. **The current job straight after the first screen.** It starts on the third screen on a desktop and about the sixth on a phone.
-3. **A case study of the current job, at a high level.** No client names, no internal details, no amounts of money. Jansma's page is the model.
+3. **The current job told through how the work is done:** what it is for, who checks it, and what kinds of problem are in it. No results, no client names, no internal details.
 4. **A GitHub profile that matches the site.** Current city, the same sentence, the main projects pinned.
 5. **Testing made easy to find.** The CLAN case study mentions its test run without linking to the scorecard it publishes. The dissertation's story of a score that was wrong deserves its own short article.
 6. **The best measured result on the first screen.** 66x less reading-order error on two-column pages, with its baseline one click away.

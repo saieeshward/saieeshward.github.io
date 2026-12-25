@@ -44,6 +44,20 @@
     }
   });
 
+  // --- A link to a card inside "Earlier work" (projects.html#lucene) opens that section first ---
+  // Newer browsers do this on their own. In older ones the link would do nothing.
+  function openForHash() {
+    var id = location.hash.slice(1);
+    var card = id && document.getElementById(id);
+    var box = card && card.closest("details");
+    if (box && !box.open) {
+      box.open = true;
+      card.scrollIntoView();
+    }
+  }
+  $(window).on("hashchange", openForHash);
+  openForHash();
+
   // --- Dialogs ---
   // While one is open the rest of the page is inert, so Tab and screen readers stay inside it.
   // Returns the function that undoes it. They can stack: a PDF opens on top of a details view.

@@ -14,7 +14,7 @@ year: 2026 · status: live
 
 Python, Layout Analysis, OCR / HTR, PAGE XML, Human-in-the-Loop
 
-[Try the tool](https://saieeshward.github.io/seanc-has/) · [Read the dissertation](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf) · [GitHub](https://github.com/saieeshward/Disseration)
+[Try the tool](https://saieeshward.github.io/seanc-has/) · [Read the dissertation](https://saieeshward.github.io/assets/reports/image-to-transcription-dissertation.pdf) · [GitHub](https://github.com/saieeshward/Dissertation)
 
 - **The problem:** Every line is there, in the wrong order. There were no labelled pages to train on, no GPU to count on, and the people using it would be historians and archivists, not engineers.
 - **Key decision:** Keep a person in the loop, because a wrong fix that nobody notices becomes the record. The engine has four ways to find the columns, and you can switch between them on screen.

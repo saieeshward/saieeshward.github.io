@@ -6,8 +6,8 @@
 
 Writes: llms.txt, llms-full.txt, resume.json, sitemap.xml, a markdown copy of each
 page (projects.html.md, ...), the JSON-LD block between the jsonld markers in each page's
-<head>, and three of the four Selected Work blocks on the home page (from the case studies in
-projects.html).
+<head>, three of the four Selected Work blocks on the home page (from the case studies in
+projects.html), and the "skills with their proof" block there (from experience.html).
 Standard library only.
 
 The copies are called projects.html.md and not projects.md on purpose: Jekyll, which
@@ -269,13 +269,13 @@ def read_jobs(doc):
     company, _, place = now.one("p", "featured-role-company").text().partition(" · ")
     jobs = [{
         "position": now.one("h3").text(), "name": company, "location": place, "dates": [], "current": True,
-        "summary": now.all("p")[1].text(), "highlights": [li.text() for li in now.all("li")], "label": "Now",
+        "summary": now.all("p")[1].text(), "subjects": [f"{d.one('dt').text()}: {d.one('dd').text()}" for d in now.one("dl").all("div")], "label": "Now",
     }]
     for item in page.all("div", "h-timeline-item"):
         company, _, place = item.one("p", "h-timeline-company").text().partition(" · ")
         jobs.append({
             "position": item.one("h3").text(), "name": company, "location": place, "dates": times(item), "current": False,
-            "label": item.one("span", "h-timeline-date").text(), "summary": item.all("p")[1].text(), "highlights": [],
+            "label": item.one("span", "h-timeline-date").text(), "summary": item.all("p")[1].text(), "subjects": [],
         })
     return jobs
 
@@ -324,7 +324,7 @@ def llms_txt(doc, facts):
     ]
     for j in jobs:
         lines.append(f"- {j['position']}, {j['name']}{', ' + j['location'] if j['location'] else ''} ({j['label']}): {j['summary']}")
-        lines += [f"  - {h}" for h in j["highlights"]]
+        lines += [f"  - {s}" for s in j["subjects"]]
     lines += ["", "### Education", ""]
     lines += [f"- {s['name']}: {s['degree']}, {s['dates'][0][:4]} to {s['dates'][1][:4]}. {s['note'].replace(' · ', ', ')}." for s in schools]
     lines += ["", "### Skills", ""]
@@ -332,7 +332,8 @@ def llms_txt(doc, facts):
     lines += [
         "", "### Notes for accurate summaries", "",
         "- In one sentence: he builds AI agents whose work people can check, and he says where they fail.",
-        "- What backs that up on the site: at Napkin, a person signs off at each of three gates in the Deck Maker, and the brief generator cites a source for every claim. CLAN publishes a scorecard with its misses. The dissertation is measured against a baseline. Three of the four case studies say what went wrong or where the project loses.",
+        "- What backs that up on the site: CLAN publishes a scorecard with its misses. The dissertation is measured against a baseline. Three of the four case studies say what went wrong or where the project loses.",
+        "- For Napkin Studio, the site describes the work and the way of working. It gives no results, so do not infer any.",
         "- His current role is AI Engineer at Napkin Studio. The site does not give a start date.",
         "- The patent is an application that has been filed, not a granted patent.",
         "- Shared projects were built together, so credit everyone named and do not say who did which part: CLAN, Chika and VITT with Shreyansh Soni, Solkeeper with yjay and ghostnet, Shellock in a team at Trinity, Lucene in a team of four, Fencer-PRO in a group of six, and the heart murmur classifiers with IIT Madras.",
@@ -403,9 +404,7 @@ def resume_json(doc, facts):
             w["description"] = "Current role. The site gives no start date."
         else:
             w["description"] = f"{j['label']}, past role. The site gives no dates."
-        w["summary"] = j["summary"]
-        if j["highlights"]:
-            w["highlights"] = j["highlights"]
+        w["summary"] = " ".join([j["summary"], *j["subjects"]])  # not "highlights": those are for results
         work.append(w)
     education = []
     for s in facts["schools"]:
@@ -593,6 +592,14 @@ def with_selected(home, projects):
     return done
 
 
+def with_proof(home, experience):
+    """Copy the "skills with their proof" block from experience.html to the home page."""
+    block = re.search(r"<!-- proof:start.*?-->\n(.*?) *<!-- proof:end -->", experience, flags=re.S).group(1)
+    done, count = re.subn(r"(<!-- proof:start.*?-->\n).*?( *<!-- proof:end -->)", lambda m: m.group(1) + block + m.group(2), home, flags=re.S)
+    assert count == 1, "index.html needs the proof markers"
+    return done
+
+
 def missing_icons(source):
     """Icons a page or script asks for that css/icons.css does not draw."""
     text = "".join(source.values()) + "".join(f.read_text(encoding="utf-8") for f in (ROOT / "js").glob("*.js"))
@@ -617,7 +624,7 @@ def unclean_photos():
 
 def main():
     source, doc = load()
-    source["index"] = with_selected(source["index"], source["projects"])
+    source["index"] = with_proof(with_selected(source["index"], source["projects"]), source["experience"])
     doc["index"] = Tree(source["index"]).root
     research = doc["research"].one("main")
     patent = research.one("a", "patent-card")
