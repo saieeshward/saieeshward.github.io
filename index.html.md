@@ -12,10 +12,10 @@ Write to me about AI agents, how to test them, or research on documents and arch
 
 Results, each linked to its details:
 
-- [3 human checks on every agent-drafted pitch deck at Napkin](https://saieeshward.github.io/experience.html)
+- [258 agents in our tests of CLAN, a handoff format. Misses published.](https://saieeshward.github.io/projects.html#clan)
 - [66x less reading-order error than plain top-to-bottom reading, in my MSc](https://saieeshward.github.io/projects.html#seanc-has)
 - [2,900+ APK downloads of Chika, a comic reader for Android](https://saieeshward.github.io/chika.html)
-- [€10,000 innovation voucher behind CLAN, a handoff format for agents](https://saieeshward.github.io/projects.html#clan)
+- [€10,000 Enterprise Ireland innovation voucher behind CLAN](https://saieeshward.github.io/projects.html#clan)
 
 Before Napkin: two first-author IEEE papers, a patent application, and an MSc with Distinction from **Trinity College Dublin**.
 
@@ -27,13 +27,7 @@ Before Napkin: two first-author IEEE papers, a patent application, and an MSc wi
 
 Napkin Studio · Dublin
 
-Napkin is an Irish AI creative studio. I build its agency platform with the team, from client brief to production plan.
-
-- **Shipped the redesigned Deck Maker.** It drafts a pitch deck, with sourced market data, and a person signs off at each of three gates.
-- **Built the RAG brief generator.** It turns a loose client brief into a strategy brief, with a source cited for every claim.
-- **Cut the model price per token by about 60%** by testing models side by side for each step and caching prompts. Where the cheaper one dropped facts, I kept the stronger one.
-
-[More Napkin results](https://saieeshward.github.io/experience.html)
+Napkin is an Irish AI creative studio. I build its agency platform with the team, from client brief to production plan. I work on the **agents**, the **retrieval** behind their drafts, the **tests** that show which model suits which step, and the careful handling of **client data**. Nothing moves on until a person says yes.
 
 I cooked brunch services of 100+ covers while earning my MSc. In a kitchen, someone checks every plate before it goes out. **I build AI agents the same way.**
 
@@ -112,13 +106,18 @@ I also edit videos and write. And yes, [there are photos of the food](https://sa
 
 ## What I Work With
 
+- **Agent systems:** [CLAN](https://saieeshward.github.io/projects.html#clan), our open file format for handing work from one agent to another. At GoWarm, a multi-agent system that matched LinkedIn users to client products.
+- **Evals:** A [public scorecard for CLAN](https://saieeshward.github.io/clan/#benchmarks) that lists the misses too, and test pages I checked by eye for my [dissertation](https://saieeshward.github.io/projects.html#seanc-has).
+- **Information retrieval:** A [search engine in Java](https://saieeshward.github.io/projects.html#lucene), built in a team of four. Mean average precision rose 38.6% over a BM25 baseline.
+- **On-device ML:** [Chika](https://saieeshward.github.io/projects.html#chika) finds the panels on a comic page on the phone itself, fully offline.
+
 ### AI & Machine Learning
 
-Deep Learning, LLM Optimization, RAG, Evals, Agent Systems, On-Device ML, Computer Vision, NLP
+Deep Learning, LLM Optimization, RAG, Evals, Agent Systems, Claude API, On-Device ML, Computer Vision, NLP
 
 ### Systems & Engineering
 
-Distributed Systems, Information Retrieval, Node.js, Knowledge Graphs, Product
+Distributed Systems, Information Retrieval, Vector Search, Node.js, Knowledge Graphs, AWS, Docker, Product
 
 ### Languages & Tools
 

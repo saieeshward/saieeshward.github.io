@@ -653,6 +653,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
 .case-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1.4rem 2.2rem; margin: 0; }
 .case-facts dt { margin-bottom: 0.3rem; font-family: var(--font-head); font-size: 0.98rem; font-weight: 600; color: var(--text-primary); }
 .case-facts dd { margin: 0; font-size: 0.94rem; line-height: 1.65; color: var(--text-secondary); }
+.skill-proof { margin-bottom: 2.6rem; } /* Home and Experience: four skills with their proof, above the lists */
 .case-note { grid-column: 1 / -1; margin: 0; max-width: 100ch; font-size: 0.82rem; line-height: 1.6; color: var(--text-muted); }
 
 @media (max-width: 767px) {
@@ -852,6 +853,7 @@ a:hover { color: var(--accent-hover); text-decoration: none; }
   max-width: 70ch;
 }
 .featured-role > p:last-child { margin-bottom: 0; }
+.featured-role > .case-facts { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--border); } /* what the work is about */
 
 @media (max-width: 768px) {
   .featured-role {
@@ -2157,26 +2159,6 @@ a.clickable-card :is(h2, h3, h4) {
   .h-timeline-wrapper.is-vertical .h-timeline-date { white-space: normal; padding-top: 2px; }
 }
 
-/* ===== STAT CHIPS (Napkin card) ===== */
-.stat-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 1.1rem; }
-.stat-chip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.4rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  background: var(--accent-dim);
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-.stat-chip strong {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent);
-  font-weight: 600;
-}
-
 /* ===== FILTER COUNTS ===== */
 .filter-count {
   margin-left: 0.35rem;
@@ -2413,28 +2395,6 @@ a.clickable-card :is(h2, h3, h4) {
 }
 
 /* ===== WORDING HELPERS ===== */
-.role-points { margin: 0; padding: 0; list-style: none; max-width: 74ch; }
-.role-points li {
-  position: relative;
-  padding: 0.35rem 0 0.35rem 1.2rem;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-.role-points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.95rem;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.role-points strong { color: var(--text-primary); font-weight: 600; }
-@media (min-width: 992px) { /* experience.html: the full list, two across */
-  .featured-role:not(.featured-role-wide) .role-points { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 3rem; max-width: none; }
-}
 .pub-card .pub-summary { color: var(--text-secondary); line-height: 1.65; margin: 0.5rem 0 0; max-width: 80ch; }
 .pub-summary + .pub-authors { margin-top: 0.6rem; }
 .hero-actions { flex-wrap: wrap; }
@@ -2789,8 +2749,8 @@ a.clickable-card :is(h2, h3, h4) {
   padding: 0.9rem 1.4rem 1.5rem;
   background: var(--paper);
   color: var(--paper-ink);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
 }
 .receipt-head { display: flex; justify-content: space-between; margin: 0 0 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--paper-ink); font-family: var(--font-mono); font-size: 0.75rem; }
 .receipt ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
@@ -2810,13 +2770,14 @@ a.clickable-card :is(h2, h3, h4) {
 }
 
 /* ===== HOME: the Napkin card, then the earlier jobs ===== */
-.featured-role-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: center; }
-.featured-role-text p:not(.featured-role-company) { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); margin: 0; }
-.featured-role-text p.role-more { margin: 0.6rem 0 0 1.2rem; } /* in line with the text of the list above it */
-.role-more .text-link { padding: 0; }
-@media (max-width: 991px) { .featured-role-text { grid-template-columns: 1fr; gap: 1rem; } }
-.featured-role > p.pass-line { max-width: 74ch; margin: 1.7rem 0 0; font-size: 1.1rem; line-height: 1.65; } /* the argument, so it is not small print */
-.pass-line strong { color: var(--text-primary); font-weight: 600; }
+/* Left, the job. Right, the argument in larger type. The tickets under both are its picture. */
+.featured-role-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+.featured-role-text p:not(.featured-role-company) { font-size: 0.98rem; line-height: 1.75; color: var(--text-secondary); margin: 0; }
+.featured-role-text p.pass-line { font-family: var(--font-head); font-size: 1.3rem; font-weight: 500; line-height: 1.55; text-wrap: balance; }
+.featured-role-text strong { color: var(--text-primary); font-weight: 600; }
+.pass-line strong { display: block; margin-top: 0.5rem; }
+@media (max-width: 991px) { .featured-role-text { grid-template-columns: 1fr; gap: 1.4rem; } }
+@media (max-width: 767px) { .featured-role-text p.pass-line { font-size: 1.1rem; } } /* the last sentence stays on one line */
 .section-header + .is-row { margin-top: -1.5rem; }
 /* Three earlier roles that fit the row, so nothing to scroll sideways */
 @media (min-width: 769px) {
@@ -2858,8 +2819,8 @@ main:focus { outline: none; }
   font-size: 0.85rem;
   line-height: 1.7;
   transform: rotate(-1.6deg);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px calc(100% - 1px) repeat-x;
 }
 .docket p { margin-top: 0; margin-bottom: 0; }
 .docket .docket-head { display: flex; justify-content: space-between; padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 1px dashed var(--paper-ink); }
